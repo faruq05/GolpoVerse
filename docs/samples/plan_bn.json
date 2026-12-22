@@ -1,0 +1,200 @@
+{
+  "language": "bn",
+  "analysis": {
+    "premise": "After the rain stops, Rin refuses to leave her window and hides a letter from her father while her younger brother announces his father's arrival.",
+    "atmosphere": "The scene is quiet and intimate, tinged with melancholy by the lingering rain and the hidden secret of the old letter.",
+    "perspective": "third_person",
+    "scene": "A dimly lit room inside a house where it has just stopped raining outside.",
+    "characters": [
+      {
+        "name": "Rina",
+        "gender": "female",
+        "description": "An adult woman who is hiding an old letter from her father and pretending not to cry when asked by her brother."
+      },
+      {
+        "name": "Tutul",
+        "gender": "male",
+        "description": "Rina's younger brother who notices her tears and then runs out to announce that their father has arrived in a car."
+      }
+    ],
+    "emotional_arc": "The story begins with suppressed grief and moves toward sudden, joyful anticipation as the brother discovers the news of the father's return."
+  },
+  "segments": [
+    {
+      "segment_id": "seg_0001",
+      "source_text": "বৃষ্টি থামার পরও রিনা জানালার পাশ থেকে উঠল না। টেবিলের ওপর পড়ে ছিল বাবার পাঠানো পুরোনো চিঠিটা।",
+      "start": 0,
+      "end": 95,
+      "paragraph": 0,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "narrator",
+      "emotion": "sad",
+      "subtext": "stillness and hidden sorrow",
+      "delivery": "quiet, lingering",
+      "pace": "slow",
+      "intensity": 0.4,
+      "emphasis": [
+        "বৃষ্টি থামার পরও"
+      ],
+      "pause_before_ms": 2000,
+      "pause_after_ms": 1500,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0002",
+      "source_text": "\"আপা, তুমি কি কাঁদছ?\"",
+      "start": 97,
+      "end": 118,
+      "paragraph": 1,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "narrator",
+      "emotion": "tender",
+      "subtext": "concern masked by innocence",
+      "delivery": "soft, curious",
+      "pace": "slow",
+      "intensity": 0.3,
+      "emphasis": [
+        "কাঁদছ"
+      ],
+      "pause_before_ms": 1000,
+      "pause_after_ms": 2000,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0003",
+      "source_text": "ছোট ভাই তুতুল দরজায় দাঁড়িয়ে জিজ্ঞেস করল।",
+      "start": 119,
+      "end": 162,
+      "paragraph": 1,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "Tutul",
+      "emotion": "tender",
+      "subtext": "confusion turning to realization",
+      "delivery": "gentle, hesitant",
+      "pace": "slow",
+      "intensity": 0.3,
+      "emphasis": [],
+      "pause_before_ms": 1500,
+      "pause_after_ms": 2000,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0004",
+      "source_text": "রিনা তাড়াতাড়ি চোখ মুছে হাসল।",
+      "start": 164,
+      "end": 194,
+      "paragraph": 2,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "Rina",
+      "emotion": "tense",
+      "subtext": "forced composure cracking under pressure",
+      "delivery": "quick, tight-lipped",
+      "pace": "fast",
+      "intensity": 0.5,
+      "emphasis": [
+        "হাসল"
+      ],
+      "pause_before_ms": 1000,
+      "pause_after_ms": 1000,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0005",
+      "source_text": "\"আরে না, চোখে কী যেন পড়েছে।\"",
+      "start": 195,
+      "end": 224,
+      "paragraph": 2,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "Rina",
+      "emotion": "tense",
+      "subtext": "lying to hide tears",
+      "delivery": "light, dismissive",
+      "pace": "fast",
+      "intensity": 0.4,
+      "emphasis": [
+        "চোখে"
+      ],
+      "pause_before_ms": 1000,
+      "pause_after_ms": 1500,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0006",
+      "source_text": "হঠাৎ বাইরে গাড়ির হর্ন বেজে উঠল। তুতুল দৌড়ে বারান্দায় গেল।",
+      "start": 226,
+      "end": 286,
+      "paragraph": 3,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "narrator",
+      "emotion": "excited",
+      "subtext": "sudden shift from grief to joy",
+      "delivery": "sharp, energetic",
+      "pace": "fast",
+      "intensity": 0.7,
+      "emphasis": [
+        "হর্ন বেজে উঠল"
+      ],
+      "pause_before_ms": 500,
+      "pause_after_ms": 1000,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0007",
+      "source_text": "\"আপা! আপা! বাবা এসেছে!\"",
+      "start": 288,
+      "end": 311,
+      "paragraph": 4,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "Tutul",
+      "emotion": "excited",
+      "subtext": "joyful shock",
+      "delivery": "shouting with wide eyes",
+      "pace": "fast",
+      "intensity": 0.8,
+      "emphasis": [
+        "বাবা এসেছে"
+      ],
+      "pause_before_ms": 150,
+      "pause_after_ms": 200,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0008",
+      "source_text": "সে চিৎকার করে উঠল।",
+      "start": 312,
+      "end": 330,
+      "paragraph": 4,
+      "language": "bn",
+      "language_confidence": 1.0,
+      "speaker": "narrator",
+      "emotion": "neutral",
+      "subtext": "sudden movement",
+      "delivery": "quick and sharp",
+      "pace": "fast",
+      "intensity": 0.3,
+      "emphasis": [
+        "চিৎকার করে"
+      ],
+      "pause_before_ms": 50,
+      "pause_after_ms": 100,
+      "confidence": 0.9,
+      "supported_controls": []
+    }
+  ],
+  "model": "qwen3.5:4b",
+  "warnings": []
+}

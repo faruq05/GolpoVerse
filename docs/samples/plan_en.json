@@ -1,0 +1,218 @@
+{
+  "language": "en",
+  "analysis": {
+    "premise": "A woman hides a serious medical diagnosis from her brother while waiting for him to arrive at her car.",
+    "atmosphere": "Tense and intimate, underscored by the quiet isolation of an empty clinic and the weight of a secret.",
+    "perspective": "third_person",
+    "scene": "The interior of a parked car in the late afternoon or evening, with the silence of the closed clinic looming outside.",
+    "characters": [
+      {
+        "name": "Mara",
+        "gender": "female",
+        "description": "A woman who is hiding her true condition and struggling to maintain composure while crying silently."
+      },
+      {
+        "name": "her brother",
+        "gender": "male",
+        "description": "A concerned sibling who has sensed Mara's deception and is driving toward her location."
+      }
+    ],
+    "emotional_arc": "Mara moves from forced denial to a moment of raw vulnerability as she breaks down in silence."
+  },
+  "segments": [
+    {
+      "segment_id": "seg_0001",
+      "source_text": "The clinic had closed an hour ago, but Mara was still sitting in her car with the engine off.",
+      "start": 0,
+      "end": 93,
+      "paragraph": 0,
+      "language": "en",
+      "language_confidence": 0.99,
+      "speaker": "narrator",
+      "emotion": "neutral",
+      "subtext": "isolation and stillness",
+      "delivery": "flat, observational",
+      "pace": "slow",
+      "intensity": 0.3,
+      "emphasis": [],
+      "pause_before_ms": 150,
+      "pause_after_ms": 200,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0002",
+      "source_text": "Her phone rang.",
+      "start": 95,
+      "end": 110,
+      "paragraph": 1,
+      "language": "en",
+      "language_confidence": 0.93,
+      "speaker": "narrator",
+      "emotion": "neutral",
+      "subtext": "a sudden interruption to the quiet",
+      "delivery": "sharp, brief",
+      "pace": "fast",
+      "intensity": 0.4,
+      "emphasis": [],
+      "pause_before_ms": 100,
+      "pause_after_ms": 150,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0003",
+      "source_text": "\"So? What did the doctor say?\" her brother asked.",
+      "start": 111,
+      "end": 160,
+      "paragraph": 1,
+      "language": "en",
+      "language_confidence": 0.99,
+      "speaker": "brother",
+      "emotion": "tense",
+      "subtext": "concern mixed with suspicion",
+      "delivery": "warm but probing",
+      "pace": "normal",
+      "intensity": 0.5,
+      "emphasis": [
+        "So"
+      ],
+      "pause_before_ms": 200,
+      "pause_after_ms": 300,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0004",
+      "source_text": "\"Nothing to worry about,\" she said, pressing the folded report against her knee.",
+      "start": 162,
+      "end": 242,
+      "paragraph": 2,
+      "language": "en",
+      "language_confidence": 0.91,
+      "speaker": "Mara",
+      "emotion": "tense",
+      "subtext": "forced denial hiding pain",
+      "delivery": "stiff, rehearsed",
+      "pace": "slow",
+      "intensity": 0.6,
+      "emphasis": [
+        "Nothing"
+      ],
+      "pause_before_ms": 300,
+      "pause_after_ms": 400,
+      "confidence": 0.85,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0005",
+      "source_text": "\"I'm completely fine.\"",
+      "start": 243,
+      "end": 265,
+      "paragraph": 2,
+      "language": "en",
+      "language_confidence": 0.93,
+      "speaker": "Mara",
+      "emotion": "sad",
+      "subtext": "fragile attempt to reassure",
+      "delivery": "weak, trembling slightly",
+      "pace": "slow",
+      "intensity": 0.5,
+      "emphasis": [
+        "completely"
+      ],
+      "pause_before_ms": 250,
+      "pause_after_ms": 350,
+      "confidence": 0.85,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0006",
+      "source_text": "There was a long silence on the line.",
+      "start": 267,
+      "end": 304,
+      "paragraph": 3,
+      "language": "en",
+      "language_confidence": 0.99,
+      "speaker": "narrator",
+      "emotion": "tense",
+      "subtext": "the weight of unspoken truth",
+      "delivery": "heavy, lingering",
+      "pace": "slow",
+      "intensity": 0.7,
+      "emphasis": [],
+      "pause_before_ms": 400,
+      "pause_after_ms": 500,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0007",
+      "source_text": "\"Mara. You're a terrible liar,\" he said softly.",
+      "start": 305,
+      "end": 352,
+      "paragraph": 3,
+      "language": "en",
+      "language_confidence": 0.85,
+      "speaker": "brother",
+      "emotion": "tense",
+      "subtext": "I know you're hiding something terrible.",
+      "delivery": "soft but firm, cutting through the silence",
+      "pace": "slow",
+      "intensity": 0.6,
+      "emphasis": [
+        "terrible liar"
+      ],
+      "pause_before_ms": 200,
+      "pause_after_ms": 150,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0008",
+      "source_text": "\"Stay where you are. I'm coming.\"",
+      "start": 353,
+      "end": 386,
+      "paragraph": 3,
+      "language": "en",
+      "language_confidence": 0.99,
+      "speaker": "narrator",
+      "emotion": "tense",
+      "subtext": "He is giving her no choice but to face him.",
+      "delivery": "matter-of-fact, grounding the scene",
+      "pace": "slow",
+      "intensity": 0.5,
+      "emphasis": [
+        "Stay where you are"
+      ],
+      "pause_before_ms": 100,
+      "pause_after_ms": 200,
+      "confidence": 0.9,
+      "supported_controls": []
+    },
+    {
+      "segment_id": "seg_0009",
+      "source_text": "She put the phone down, and for the first time that day, she let herself cry.",
+      "start": 388,
+      "end": 465,
+      "paragraph": 4,
+      "language": "en",
+      "language_confidence": 0.99,
+      "speaker": "Mara",
+      "emotion": "sad",
+      "subtext": "The dam has broken; I can't hold it back anymore.",
+      "delivery": "broken, ragged, overwhelmed by tears",
+      "pace": "slow",
+      "intensity": 0.8,
+      "emphasis": [
+        "cry"
+      ],
+      "pause_before_ms": 300,
+      "pause_after_ms": 400,
+      "confidence": 0.95,
+      "supported_controls": []
+    }
+  ],
+  "model": "qwen3.5:4b",
+  "warnings": []
+}

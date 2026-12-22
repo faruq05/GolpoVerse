@@ -69,6 +69,26 @@ class OriginGuard:
         await self.app(scope, receive, send)
 
 
+class BodyLimit:
+    """Refuse large request bodies before they are read into memory."""
+
+    def __init__(self, app: ASGIApp, max_bytes: int) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["method"] in ("POST", "PATCH", "PUT"):
+            length = dict(scope["headers"]).get(b"content-length")
+            # Without a declared length the size cannot be checked up front.
+            if length is None or not length.isdigit():
+                await JSONResponse({"detail": "Content-Length required"}, status_code=411)(scope, receive, send)
+                return
+            if int(length) > self.max_bytes:
+                await JSONResponse({"detail": "Request too large"}, status_code=413)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
+
+
 if __name__ == "__main__":
     from .config import get_settings
 

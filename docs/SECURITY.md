@@ -16,7 +16,7 @@
 
 ## Still to do
 
-- Request size limits and rate limiting, together with the first POST endpoint (Phase 2).
+- Rate limiting. Request bodies are now size-limited and only one story is processed at a time.
 - Token check on the WebSocket endpoint when it exists (Phase 5). Browsers cannot set
   headers on a WebSocket, so it needs a first-message or short-lived-ticket design.
 - How the web UI (Phase 4) and the extension (Phase 6) obtain the token, and the

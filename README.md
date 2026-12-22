@@ -4,8 +4,8 @@ A local-first AI story reader that narrates Bengali and English text with contex
 delivery. Everything runs on your own PC. See [PROJECT.md](PROJECT.md) for the blueprint and
 [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for progress.
 
-**Current state:** Phase 0 (feasibility) and Phase 1 (Companion backend skeleton).
-There is no story analysis endpoint, speech integration, web UI or browser extension yet.
+**Current state:** Phases 0 to 2: the Companion analyses a story and returns a narration plan.
+There is no speech integration, web UI or browser extension yet.
 
 ## Run the Companion
 
@@ -22,11 +22,15 @@ ollama pull qwen3.5:4b
 | --- | --- | --- |
 | `GET http://127.0.0.1:8765/api/v1/health` | none | liveness and version |
 | `GET http://127.0.0.1:8765/api/v1/capabilities` | Bearer token | Ollama status and models |
+| `POST http://127.0.0.1:8765/api/v1/analysis` | Bearer token | premise, characters, scene, emotional arc |
+| `POST http://127.0.0.1:8765/api/v1/plan` | Bearer token | the narration plan, line by line |
 
 ```powershell
 $token = Get-Content "$env:LOCALAPPDATA\StoryVoice\auth_token"
 Invoke-RestMethod http://127.0.0.1:8765/api/v1/capabilities -Headers @{ Authorization = "Bearer $token" }
 ```
+
+Both POST endpoints take `{"text": "..."}` (UTF-8, at most 20,000 characters).
 
 Settings are environment variables: `STORYVOICE_PORT`, `STORYVOICE_DATA_DIR`,
 `STORYVOICE_LLM_MODEL`, `STORYVOICE_OLLAMA_URL` (loopback only), `STORYVOICE_LOG_LEVEL`.

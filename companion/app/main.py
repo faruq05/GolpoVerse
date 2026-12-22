@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -12,13 +13,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .api import capabilities, health
+from .api import capabilities, health, narration
 from .config import HOST, Settings, get_settings
 from .logging_config import configure_logging
 from .ollama_client import OllamaClient, OllamaError
-from .security import OriginGuard, load_or_create_token
+from .schemas.requests import MAX_STORY_CHARS
+from .security import BodyLimit, OriginGuard, load_or_create_token
 
 log = logging.getLogger(__name__)
+# A JSON-escaped character takes at most 6 bytes.
+MAX_BODY_BYTES = MAX_STORY_CHARS * 6 + 1000
 
 
 def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None) -> FastAPI:
@@ -27,6 +31,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         configure_logging(settings.data_dir, settings.log_level)
+        app.state.llm_lock = asyncio.Lock()
         app.state.auth_token = load_or_create_token(settings.data_dir)
         app.state.ollama = ollama or OllamaClient(settings.ollama_url)
         try:
@@ -44,7 +49,9 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app.state.settings = settings
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(capabilities.router, prefix="/api/v1")
-    # Added last runs first: Host check, then Origin check, then CORS.
+    app.include_router(narration.router, prefix="/api/v1")
+    # Added last runs first: Host check, Origin check, CORS, then the size limit.
+    app.add_middleware(BodyLimit, max_bytes=MAX_BODY_BYTES)
     app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
                        allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
     app.add_middleware(OriginGuard, allowed_origins=settings.allowed_origins)

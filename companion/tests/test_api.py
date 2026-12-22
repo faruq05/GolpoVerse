@@ -19,7 +19,7 @@ def test_capabilities_reports_ollama(client, auth):
     body = client.get("/api/v1/capabilities", headers=auth).json()
     assert body["ollama"]["reachable"] is True
     assert body["ollama"]["configured_model_available"] is True
-    assert body["story_analysis"] is False
+    assert body["story_analysis"] is True
     assert body["speech_engines"] == []
 
 

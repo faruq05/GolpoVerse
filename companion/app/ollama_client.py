@@ -56,6 +56,27 @@ class OllamaClient:
         except (KeyError, TypeError) as error:
             raise OllamaError("Ollama chat reply had no content") from error
 
+    async def chat_json(self, model: str, system: str, user: str, schema: dict[str, Any],
+                        timeout: float = 600.0) -> str:
+        """One reply constrained to a JSON schema. The caller validates it."""
+        body = await self._request(
+            "POST",
+            "/api/chat",
+            json={
+                "model": model,
+                "stream": False,
+                "think": False,
+                "format": schema,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 3000},
+            },
+            timeout=timeout,
+        )
+        try:
+            return str(body["message"]["content"])
+        except (KeyError, TypeError) as error:
+            raise OllamaError("Ollama chat reply had no content") from error
+
 
 def has_model(installed: list[str], wanted: str) -> bool:
     """Ollama lists untagged models as name:latest."""

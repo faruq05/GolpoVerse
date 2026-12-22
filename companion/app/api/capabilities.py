@@ -27,5 +27,5 @@ async def capabilities(request: Request) -> CapabilitiesResponse:
     except OllamaError as error:
         log.warning("%s", error)
         ollama = OllamaStatus(reachable=False, configured_model=model)
-    # Report only what exists: analysis arrives in Phase 2, speech engines in Phase 3.
-    return CapabilitiesResponse(ollama=ollama, target_languages=["bn", "en"], story_analysis=False, speech_engines=[])
+    # Report only what exists: speech engines arrive in Phase 3.
+    return CapabilitiesResponse(ollama=ollama, target_languages=["bn", "en"], story_analysis=ollama.configured_model_available, speech_engines=[])

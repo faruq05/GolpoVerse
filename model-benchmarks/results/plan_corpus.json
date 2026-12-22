@@ -1,0 +1,118 @@
+[
+  {
+    "id": "bn_neutral",
+    "emotions": [
+      "neutral"
+    ],
+    "hit": true,
+    "language": "bn",
+    "language_ok": true
+  },
+  {
+    "id": "bn_emotional",
+    "emotions": [
+      "sad"
+    ],
+    "hit": true,
+    "language": "bn",
+    "language_ok": true
+  },
+  {
+    "id": "bn_dialogue",
+    "emotions": [
+      "tense",
+      "tense",
+      "sad"
+    ],
+    "hit": true,
+    "language": "bn",
+    "language_ok": true
+  },
+  {
+    "id": "mixed_bn_en",
+    "emotions": [
+      "happy"
+    ],
+    "hit": true,
+    "language": "mixed",
+    "language_ok": true
+  },
+  {
+    "id": "en_neutral",
+    "emotions": [
+      "neutral"
+    ],
+    "hit": true,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "en_hidden_sadness",
+    "emotions": [
+      "tense"
+    ],
+    "hit": false,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "en_sarcasm",
+    "emotions": [
+      "sarcastic",
+      "sad"
+    ],
+    "hit": true,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "en_anger",
+    "emotions": [
+      "anger",
+      "tense",
+      "anger"
+    ],
+    "hit": true,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "en_suspense",
+    "emotions": [
+      "tense"
+    ],
+    "hit": true,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "en_joy",
+    "emotions": [
+      "excited",
+      "happy",
+      "excited"
+    ],
+    "hit": true,
+    "language": "en",
+    "language_ok": true
+  },
+  {
+    "id": "bn_names",
+    "emotions": [
+      "neutral"
+    ],
+    "hit": true,
+    "language": "bn",
+    "language_ok": true
+  },
+  {
+    "id": "en_long_progression",
+    "emotions": [
+      "neutral",
+      "sad"
+    ],
+    "hit": false,
+    "language": "en",
+    "language_ok": true
+  }
+]
