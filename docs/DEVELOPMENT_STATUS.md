@@ -22,7 +22,9 @@ Phase 0 and Phase 1 are done. Phase 2 has not started.
 
 ## Remaining
 
-- **Owner:** listen to the two male voice samples.
+- **Owner:** listen to the two male voice samples and the svara emotion samples.
+- Expressive voice feasibility test done (`model-benchmarks/svara_test.py`, 8 of 8 lines
+  generated on the GPU, slower than real time).
 - Voice choice (language, male or female): adapters and router in Phase 3, controls in Phase 4.
 - Phase 2 onwards.
 

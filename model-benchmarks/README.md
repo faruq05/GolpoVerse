@@ -10,7 +10,7 @@ Model files go in `.models/` at the repository root (not committed). Setup:
 ```powershell
 uv venv -p 3.12 model-benchmarks\.venv
 $env:VIRTUAL_ENV = "$PWD\model-benchmarks\.venv"
-uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126   # or .../whl/cpu without an NVIDIA GPU
 uv pip install -r model-benchmarks\requirements.txt
 ```
 
@@ -23,3 +23,10 @@ uv pip install -r model-benchmarks\requirements.txt
 
 eSpeak NG can be unpacked without installing it:
 `msiexec /a espeak-ng.msi /qn TARGETDIR=<full path to .models\espeak\root>`
+
+`svara_test.py` also needs the model in Ollama and the SNAC decoder:
+
+- `svara-tts-v1.Q4_K_M.gguf` from `mradermacher/svara-tts-v1-GGUF`, registered with a Modelfile
+  holding `FROM <file>`, `TEMPLATE {{ .Prompt }}` and `PARAMETER stop <custom_token_2>`:
+  `ollama create svara-v1-test -f Modelfile`.
+- `config.json` and `pytorch_model.bin` from `hubertsiuzdak/snac_24khz` in `.models/expressive/snac/`.

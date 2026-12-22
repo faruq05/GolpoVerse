@@ -67,13 +67,32 @@ Memory is the resident-set increase of the benchmark process.
   the things to try in Phase 3.
 - English words inside Bengali text are only approximated by the Bengali voices.
 
+## Expressive speech test: svara-TTS v1 (2026-12-22)
+
+Added after the owner asked for as much emotion and storytelling style as free models allow.
+
+- `kenpath/svara-tts-v1` (Apache-2.0), Q4_K_M GGUF of 2.0 GB in Ollama, decoded with
+  `hubertsiuzdak/snac_24khz` (MIT).
+- Bengali and Indian English, male and female, with end-of-sentence tags such as
+  `<happy>`, `<sad>`, `<anger>` and `<fear>`.
+- Runs fully on the GPU (2.6 GB). 8 of 8 lines generated. Synthesis takes about 1.6 to 1.8
+  times the audio length, so it is slower than real time (first call about 4 times).
+- One sad female Bengali line came out 11.3 s long against 5.9 s for the male voice on the
+  same text. Check it by ear for drawn-out or repeated speech.
+- **Not yet judged by ear.** If accepted, it replaces tiny-swara and Kokoro as the main voices,
+  and they remain the fast fallback.
+
+Indic Parler-TTS was not tested: its download needs a Hugging Face login and accepting access
+terms. Orpheus Bangla (`asif00`) was not tested: its card calls it a proof of concept trained on
+955 clips and not for production.
+
 ## Candidates not run
 
 | Candidate | Why |
 | --- | --- |
 | Orus TTS 1.0 Mini Beta | Its model card says "Private beta for evaluation by Orus Research and invited testers. Not for redistribution." Needs the authors' permission first. |
 | Mithi Tiny | Apache-2.0, Bengali and English. Ships a 357 KB `run.py` that has not been reviewed, so it was not executed. |
-| F5-TTS Bengali, Indic Parler-TTS, svara-TTS, Maya 2 Native | Larger models, not evaluated. Revisit in Phase 3 if the small voices sound poor or if emotion control is required. |
+| F5-TTS Bengali, Indic Parler-TTS, Maya 2 Native | Larger models, not evaluated. Revisit in Phase 3 if the small voices sound poor or if emotion control is required. |
 
 ## Pinned versions
 

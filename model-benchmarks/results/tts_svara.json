@@ -1,0 +1,82 @@
+[
+  {
+    "id": "bn_neutral",
+    "voice": "Bengali (Female)",
+    "tag": "",
+    "audio_s": 4.86,
+    "total_s": 19.79,
+    "rtf": 4.07,
+    "tokens": 399,
+    "done": "stop"
+  },
+  {
+    "id": "bn_sad",
+    "voice": "Bengali (Female)",
+    "tag": "<sad>",
+    "audio_s": 11.26,
+    "total_s": 19.16,
+    "rtf": 1.7,
+    "tokens": 924,
+    "done": "stop"
+  },
+  {
+    "id": "bn_sad_male",
+    "voice": "Bengali (Male)",
+    "tag": "<sad>",
+    "audio_s": 5.89,
+    "total_s": 10.37,
+    "rtf": 1.76,
+    "tokens": 483,
+    "done": "stop"
+  },
+  {
+    "id": "bn_angry_male",
+    "voice": "Bengali (Male)",
+    "tag": "<anger>",
+    "audio_s": 3.84,
+    "total_s": 6.51,
+    "rtf": 1.69,
+    "tokens": 315,
+    "done": "stop"
+  },
+  {
+    "id": "bn_happy",
+    "voice": "Bengali (Female)",
+    "tag": "<happy>",
+    "audio_s": 3.84,
+    "total_s": 6.28,
+    "rtf": 1.63,
+    "tokens": 315,
+    "done": "stop"
+  },
+  {
+    "id": "en_sad",
+    "voice": "English (Indian) (Female)",
+    "tag": "<sad>",
+    "audio_s": 4.27,
+    "total_s": 6.93,
+    "rtf": 1.62,
+    "tokens": 350,
+    "done": "stop"
+  },
+  {
+    "id": "en_angry_male",
+    "voice": "English (Indian) (Male)",
+    "tag": "<anger>",
+    "audio_s": 4.86,
+    "total_s": 7.94,
+    "rtf": 1.63,
+    "tokens": 399,
+    "done": "stop"
+  },
+  {
+    "id": "en_fear",
+    "voice": "English (Indian) (Female)",
+    "tag": "<fear>",
+    "audio_s": 5.29,
+    "total_s": 8.8,
+    "rtf": 1.66,
+    "tokens": 434,
+    "done": "stop"
+  }
+]
