@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .api import capabilities, health, narration, speech
+from .api import capabilities, control, health, narration, speech
 from .config import HOST, Settings, get_settings
 from .logging_config import configure_logging
 from .ollama_client import OllamaClient, OllamaError
@@ -52,6 +52,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         configure_logging(settings.data_dir, settings.log_level)
         app.state.llm_lock = asyncio.Lock()
+        app.state.busy_task = None
         app.state.auth_token = load_or_create_token(settings.data_dir)
         app.state.ollama = ollama or OllamaClient(settings.ollama_url)
         app.state.voices = voices or VoiceRouter(
@@ -73,6 +74,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app.include_router(capabilities.router, prefix="/api/v1")
     app.include_router(narration.router, prefix="/api/v1")
     app.include_router(speech.router, prefix="/api/v1")
+    app.include_router(control.router, prefix="/api/v1")
     if (settings.web_dir / "index.html").is_file():
         app.mount("/", PageFiles(directory=settings.web_dir, html=True), name="web")
     origins = settings.allowed_origins + [f"http://{name}:{settings.port}" for name in ("127.0.0.1", "localhost")]

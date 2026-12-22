@@ -13,7 +13,7 @@ from ..security import require_token
 from ..speech.adapters.base import SpeechError, SpeechRequest
 from ..speech.language_detector import ScriptAndLangidDetector
 from ..speech.voice_router import UnsupportedLanguage
-from .narration import one_at_a_time
+from .narration import one_at_a_time, run_busy
 
 router = APIRouter(dependencies=[Depends(require_token), Depends(one_at_a_time)])
 log = logging.getLogger(__name__)
@@ -26,7 +26,7 @@ async def speech(body: SpeechBody, request: Request) -> Response:
         language = ScriptAndLangidDetector().detect(body.text).language
     try:
         adapter = await request.app.state.voices.route(language)
-        result = await adapter.synthesize(SpeechRequest(body.text, language, body.gender, body.emotion))
+        result = await run_busy(request, adapter.synthesize(SpeechRequest(body.text, language, body.gender, body.emotion)))
     except UnsupportedLanguage as error:
         raise HTTPException(422, str(error)) from error
     except (SpeechError, OllamaError) as error:

@@ -1,17 +1,29 @@
-# Stops the Companion started by dev-start.ps1 (and only that process tree).
+# Stops the Companion started by dev-start.ps1. It finds the process by its PID file or by whatever
+# listens on its port, so a restart works even when the PID file is missing.
 $dataDir = if ($env:STORYVOICE_DATA_DIR) { $env:STORYVOICE_DATA_DIR } else { Join-Path $env:LOCALAPPDATA "StoryVoice" }
+$port = if ($env:STORYVOICE_PORT) { [int]$env:STORYVOICE_PORT } else { 8765 }
 $pidFile = Join-Path $dataDir "companion.pid"
-if (-not (Test-Path $pidFile)) { "Companion is not running (no PID file)."; exit 0 }
 
-$id = [int](Get-Content $pidFile)
-$process = Get-CimInstance Win32_Process -Filter "ProcessId = $id"
-if ($process -and $process.CommandLine -like "*app.main*") {
-    # The venv python.exe is a launcher; the server is its child.
-    Get-CimInstance Win32_Process -Filter "ParentProcessId = $id" |
-        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-    Stop-Process -Id $id -Force -ErrorAction SilentlyContinue
-    "Companion stopped."
-} else {
-    "Companion was not running (stale PID file)."
+function Get-Tree([int]$id) {
+    $id
+    Get-CimInstance Win32_Process -Filter "ParentProcessId = $id" | ForEach-Object { Get-Tree $_.ProcessId }
 }
-Remove-Item $pidFile
+
+$candidates = @()
+if (Test-Path $pidFile) { $candidates += [int](Get-Content $pidFile) }
+$candidates += @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | ForEach-Object { [int]$_.OwningProcess })
+
+$stop = @()
+foreach ($id in ($candidates | Sort-Object -Unique)) {
+    $process = Get-CimInstance Win32_Process -Filter "ProcessId = $id"
+    if (-not $process) { continue }
+    if ($process.CommandLine -like "*app.main*") { $stop += Get-Tree $id; continue }
+    # The venv python.exe is a launcher; the server is its child.
+    $parent = Get-CimInstance Win32_Process -Filter "ProcessId = $($process.ParentProcessId)"
+    if ($parent -and $parent.CommandLine -like "*app.main*") { $stop += Get-Tree $parent.ProcessId }
+}
+
+$stop = @($stop | Sort-Object -Unique)
+foreach ($id in $stop) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
+if ($stop.Count -gt 0) { "Companion stopped." } else { "Companion was not running." }
+if (Test-Path $pidFile) { Remove-Item $pidFile }
