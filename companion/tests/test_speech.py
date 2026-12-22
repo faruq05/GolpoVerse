@@ -36,7 +36,7 @@ def adapter(tmp_path, replies, seen=None):
 
     (tmp_path / "decoder.onnx").write_bytes(b"x")
     client = OllamaClient("http://127.0.0.1:11434", transport=httpx.MockTransport(handle))
-    return SvaraAdapter(client, "voice", tmp_path / "decoder.onnx", FakeDecoder())
+    return SvaraAdapter(client, "voice", tmp_path / "decoder.onnx", FakeDecoder(), decoder_sha256=None)
 
 
 def test_tokens_become_three_code_levels():

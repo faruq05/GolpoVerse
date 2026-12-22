@@ -74,6 +74,20 @@ delivery for thoughts, a longer expressive test set (long stories with changing 
 Tests: 91 Python tests pass. Two sample stories were planned and rendered with the local models.
 Nobody has judged the audio by ear yet.
 
+## Phase 7 (started): model verification
+
+Done:
+
+- Checksums for the two speech files (`app/speech/model_files.py`): the SNAC decoder and the svara
+  GGUF. The voice reports the decoder as damaged if it changes.
+- `scripts/setup-speech.ps1` checks each file's SHA-256 and downloads again when it differs, so a
+  bad download is never kept.
+- Verified on this machine: the decoder matches, and setup reports speech ready.
+
+Not yet: the installer itself (packaging, launch at login, uninstall, upgrade tests). That needs a
+packaging decision first. Next milestone: PyInstaller (one folder) for the Companion, then an Inno
+Setup installer that runs the dependency checks and the model setup.
+
 ## Remaining
 
 - **Owner:** try a long story and judge the wait and the voices.
@@ -122,7 +136,7 @@ Nobody has judged the audio by ear yet.
   context menu, service worker and selection capture are untested in a real browser.
 - Extension: the player polls, so a Companion restart shows an error rather than resuming.
 
-## Next exact task (after Phase 6)
+## Next exact task (Phase 7)
 
 Load `extension/dist` as an unpacked extension in Chrome (or Edge), run the Companion with
 `scripts\start-app.ps1`, paste the token on the options page, select a sentence on a web page and

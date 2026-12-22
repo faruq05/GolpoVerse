@@ -12,6 +12,7 @@ import numpy as np
 
 from ...ollama_client import OllamaClient, OllamaError, has_model
 from ..text import speakable
+from ..model_files import DECODER_SHA256, matches
 from .base import SpeechError, SpeechRequest, SpeechResult
 
 log = logging.getLogger(__name__)
@@ -68,15 +69,18 @@ class SvaraAdapter:
     emotions = tuple(TAGS)
 
     def __init__(self, ollama: OllamaClient, model: str, decoder_path: Path,
-                 decoder: Decoder | None = None) -> None:
+                 decoder: Decoder | None = None, decoder_sha256: str | None = DECODER_SHA256) -> None:
         self.ollama = ollama
         self.model = model
         self.decoder_path = decoder_path
+        self.decoder_sha256 = decoder_sha256  # None skips the check, for tests with a stand-in decoder
         self.decoder = decoder or SnacDecoder(decoder_path)
 
     async def problem(self) -> str | None:
         if not self.decoder_path.is_file():
             return "audio decoder file is missing (run scripts\\setup-speech.ps1)"
+        if self.decoder_sha256 and not matches(self.decoder_path, self.decoder_sha256):
+            return "audio decoder file is damaged or changed (run scripts\\setup-speech.ps1 again)"
         try:
             if not has_model(await self.ollama.list_models(), self.model):
                 return f"Ollama model {self.model} is missing (run scripts\\setup-speech.ps1)"

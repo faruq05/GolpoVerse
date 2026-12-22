@@ -7,20 +7,29 @@ $modelDir = if ($env:STORYVOICE_MODEL_DIR) { $env:STORYVOICE_MODEL_DIR } else {
 }
 $name = if ($env:STORYVOICE_SPEECH_MODEL) { $env:STORYVOICE_SPEECH_MODEL } else { "storyvoice-svara" }
 
-function Get-ModelFile($url, $path) {
-    if (Test-Path $path) { "Already there: $path"; return }
+function Get-ModelFile($url, $path, $sha256) {
+    # A file is kept only if its SHA-256 matches; anything else is downloaded again.
+    if (Test-Path $path) {
+        if ((Get-FileHash $path -Algorithm SHA256).Hash -eq $sha256) { "Verified: $path"; return }
+        "Damaged or changed, downloading again: $path"
+        Remove-Item $path -Force
+    }
     New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
     "Downloading $url"
     Invoke-WebRequest $url -OutFile "$path.part" -UseBasicParsing
-    Move-Item "$path.part" $path
+    if ((Get-FileHash "$path.part" -Algorithm SHA256).Hash -ne $sha256) {
+        Remove-Item "$path.part" -Force
+        throw "Download of $url does not match its checksum. Try again later."
+    }
+    Move-Item "$path.part" $path -Force
 }
 
-Get-ModelFile "https://huggingface.co/onnx-community/snac_24khz-ONNX/resolve/main/onnx/decoder_model.onnx" (Join-Path $modelDir "snac\decoder_model.onnx")
+Get-ModelFile "https://huggingface.co/onnx-community/snac_24khz-ONNX/resolve/main/onnx/decoder_model.onnx" (Join-Path $modelDir "snac\decoder_model.onnx") "9E2991FCE96C3B49C508304E656052F4F6B860FE8432164FCD976EEE195FD4F0"
 
 if ((ollama list | Select-String -SimpleMatch "${name}:") -eq $null) {
     $voiceDir = Join-Path $modelDir "svara"
     $gguf = Join-Path $voiceDir "svara-v1.Q4_K_M.gguf"
-    Get-ModelFile "https://huggingface.co/mradermacher/svara-tts-v1-GGUF/resolve/main/svara-tts-v1.Q4_K_M.gguf" $gguf
+    Get-ModelFile "https://huggingface.co/mradermacher/svara-tts-v1-GGUF/resolve/main/svara-tts-v1.Q4_K_M.gguf" $gguf "1326A7EA31DC44AC85BCD3726405D715B72619496E23D5D031A1DE6FF2A6A496"
     $modelfile = Join-Path $voiceDir "Modelfile"
     Set-Content $modelfile -Encoding ascii -Value @("FROM $gguf", "TEMPLATE {{ .Prompt }}", "PARAMETER stop <custom_token_2>")
     $ErrorActionPreference = "Continue"  # ollama writes progress to stderr
