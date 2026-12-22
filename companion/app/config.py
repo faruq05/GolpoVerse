@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from functools import lru_cache
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -15,6 +16,13 @@ HOST = "127.0.0.1"
 LOOPBACK_NAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 # The Chrome extension's fixed id (its manifest carries the matching public key).
 EXTENSION_ORIGIN = "chrome-extension://cojdcmggahgcjhfikfpoahdeganmefll"
+
+
+def default_web_dir() -> Path:
+    """The page sits beside the program when installed, and in web-ui/dist when run from the repository."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent / "web"
+    return Path(__file__).resolve().parents[2] / "web-ui" / "dist"
 
 
 def default_data_dir() -> Path:
@@ -31,7 +39,7 @@ class Settings(BaseSettings):
     llm_model: str = "qwen3.5:4b"
     speech_model: str = "storyvoice-svara"
     model_dir: Path | None = None  # speech model files; defaults to <data_dir>/models
-    web_dir: Path = Path(__file__).resolve().parents[2] / "web-ui" / "dist"  # the built page
+    web_dir: Path = Field(default_factory=lambda: default_web_dir())  # the built page
     # Extra browser origins that may call the API (the Vite dev server). The Companion's own
     # page is always allowed.
     allowed_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]

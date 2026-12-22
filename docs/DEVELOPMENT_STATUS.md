@@ -84,6 +84,13 @@ Done:
   bad download is never kept.
 - Verified on this machine: the decoder matches, and setup reports speech ready.
 
+Packaging spike (`packaging/`): the Companion builds with PyInstaller into one folder with the page
+in `web\`. The packaged program starts, reports Ollama and speech ready, and serves the page (tested on
+port 8766). `STORYVOICE_PORT` is read from the environment.
+
+Decisions from the owner: Companion does not start at login by default; uninstall keeps the models by
+default, with an optional checkbox to remove models and data.
+
 Not yet: the installer itself (packaging, launch at login, uninstall, upgrade tests). That needs a
 packaging decision first. Next milestone: PyInstaller (one folder) for the Companion, then an Inno
 Setup installer that runs the dependency checks and the model setup.
