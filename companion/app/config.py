@@ -13,6 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # Deliberately a constant: the Companion must never listen beyond loopback.
 HOST = "127.0.0.1"
 LOOPBACK_NAMES = frozenset({"127.0.0.1", "localhost", "::1"})
+# The Chrome extension's fixed id (its manifest carries the matching public key).
+EXTENSION_ORIGIN = "chrome-extension://cojdcmggahgcjhfikfpoahdeganmefll"
 
 
 def default_data_dir() -> Path:

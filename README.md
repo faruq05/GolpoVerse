@@ -63,3 +63,10 @@ work at any time. Stop the Companion with `scripts\dev-stop.ps1`.
 
 For UI development: `cd web-ui`, `npm run dev` (with the Companion running), `npm test`. The dev
 server is a separate origin, so paste the token from the `auth_token` file when it asks.
+
+## Chrome extension (Phase 6)
+
+`extension/` is a Chrome Manifest V3 extension. Build it with `npm install && npm run build` in
+`extension/`, then in Chrome open `chrome://extensions`, turn on Developer mode, choose "Load
+unpacked" and pick `extension/dist`. Paste the Companion token on the options page. Select text on
+a page and choose "Listen with StoryVoice". The Companion must be running.

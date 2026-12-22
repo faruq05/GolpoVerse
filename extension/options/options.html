@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryVoice options</title>
+    <style>
+      body { font: 15px/1.5 system-ui, "Segoe UI", sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+      h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+      label { display: block; margin-top: 1rem; font-weight: 600; }
+      input, select, button { font: inherit; padding: 0.4rem 0.7rem; margin-top: 0.3rem; }
+      input, select { width: 100%; box-sizing: border-box; }
+      .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+      p { margin: 0.6rem 0; }
+      #report { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>StoryVoice</h1>
+    <p>Start the Companion with <code>scripts\start-app.ps1</code>, then copy its token from <code>%LOCALAPPDATA%\StoryVoice\auth_token</code> into the box below.</p>
+    <label for="token">Companion token</label>
+    <input id="token" type="password" autocomplete="off" />
+    <label for="narrator">Narrator</label>
+    <select id="narrator"><option value="female">Female</option><option value="male">Male</option></select>
+    <label for="language">Language</label>
+    <select id="language"><option value="auto">Automatic</option><option value="bn">Bangla</option><option value="en">English</option></select>
+    <div class="row">
+      <button id="save">Save</button>
+      <button id="test">Test connection</button>
+      <button id="sample">Listen to a sample</button>
+    </div>
+    <p id="report" role="status"></p>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

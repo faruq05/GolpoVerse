@@ -4,7 +4,7 @@ Last updated: 2026-12-22
 
 ## Current phase
 
-Phases 0 to 5 are done. Phase 6 (Chrome extension) has not started.
+Phases 0 to 5 are done. Phase 6 (Chrome extension) is built; the live load test in Chrome is still to do by hand.
 
 ## Completed
 
@@ -37,11 +37,28 @@ within a budget (`STORYVOICE_JOB_CACHE_MINUTES`, default 60) and finished jobs f
 each line's audio as it is made, and resumes after a refresh. Progress is polled, not pushed:
 no WebSocket yet, which the blueprint allowed as an alternative.
 
+**Phase 6:** Chrome MV3 extension in `extension/`. A context menu "Listen with StoryVoice" on a
+selection sends the text to the Companion (`POST /api/v1/jobs`) with the token from the options page,
+then opens a player window that polls the job, fetches each line's WAV, pads it with the planned
+pauses and plays it with play/pause, speed, seek, previous/next, and stop. The extension has a
+fixed id (`cojdcmggahgcjhfikfpoahdeganmefll`) so the Companion allows only its origin
+(`EXTENSION_ORIGIN` in `companion/app/config.py`). Offline, token, empty and over-long
+selections each get a message and, where useful, a Retry or Options button. The player keeps
+its own state, so it keeps playing when the user changes tabs. Extension and Companion must
+share major.minor version, checked on the options page.
+
+Tested: 78 Python tests (one new for the extension origin); `npm run build` in `extension/`
+type checks and bundles; the player and options pages were run in the built-in browser against
+the real Companion (job of two lines finished, Play moved the time forward, Test connection
+reported a match). Not done: loading the unpacked extension in Chrome itself, which this machine
+could not do (see Known limitations).
+
 ## Remaining
 
 - **Owner:** try a long story and judge the wait and the voices.
 - Jobs are lost when the Companion restarts; no audio cache on disk yet.
-- Phase 6 (Chrome extension), then Phase 7 (installer) and Phase 8 (release).
+- Phase 6: load `extension/dist` unpacked in Chrome, select text on a normal page, and check the
+  player. Then Phase 7 (installer) and Phase 8 (release).
 
 ## Files
 
@@ -79,8 +96,13 @@ no WebSocket yet, which the blueprint allowed as an alternative.
 - Generated audio lives in the page: reloading loses it.
 - One voice engine; speaker attribution and emotion choice are still weak (EVALUATION.md).
 - The Paste button and the dev server's page were not tried by hand.
+- Extension: could not start a Chromium with the unpacked extension on this machine. The Playwright
+  Chromium fails to start (side-by-side config error) and Edge and Chrome did not load it. The
+  context menu, service worker and selection capture are untested in a real browser.
+- Extension: the player polls, so a Companion restart shows an error rather than resuming.
 
-## Next exact task (after Phase 5)
+## Next exact task (after Phase 6)
 
-Phase 6, step 1: a Chrome Manifest V3 extension that sends selected text to the Companion
-with the token and plays the result.
+Load `extension/dist` as an unpacked extension in Chrome (or Edge), run the Companion with
+`scripts\start-app.ps1`, paste the token on the options page, select a sentence on a web page and
+use the context menu. Report what the player shows. Then Phase 7.

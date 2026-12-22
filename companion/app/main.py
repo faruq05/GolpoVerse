@@ -15,7 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
 from .api import capabilities, control, health, jobs, narration, speech
-from .config import HOST, Settings, get_settings
+from .config import EXTENSION_ORIGIN, HOST, Settings, get_settings
 from .intelligence.narration_planner import create_plan
 from .jobs.manager import JobManager
 from .logging_config import configure_logging
@@ -91,6 +91,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     if (settings.web_dir / "index.html").is_file():
         app.mount("/", PageFiles(directory=settings.web_dir, html=True), name="web")
     origins = settings.allowed_origins + [f"http://{name}:{settings.port}" for name in ("127.0.0.1", "localhost")]
+    origins.append(EXTENSION_ORIGIN)
     # Added last runs first: Host check, Origin check, CORS, then the size limit.
     app.add_middleware(BodyLimit, max_bytes=MAX_BODY_BYTES)
     app.add_middleware(CORSMiddleware, allow_origins=origins,

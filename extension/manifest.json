@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "StoryVoice",
+  "version": "0.1.0",
+  "description": "Listen to selected text with the StoryVoice Companion on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkaRXODu0Ps7QkXKFUPhj7CLiQyMc/ReS+P0eRHO0baBslOdYLxdoM/hcf9qyzHiKkF5SElYVRteRJgKBnuwvo7NU2mBbV+mW8zhbn40PoyXsAfe47qemAHHH0m4zW4m94FavO+60gH1PgjkmtZXlwoOAOOKUAOxZDiqCRGXrUL0v3Z8x63RF63M/4lz5Hunc3gBkEdGyFl5WbolCagwWkMYU3EAXBXn6AN5r420beV/jKW+EYdFJkXArocmCgAcF17CbrOCzQJfFTeXWAWyxP+C0IdlQzDQDFxzV/aX6va2FHFz471nSN+7WaT4L7BBG6LZhFhAH2zFi6KgYRLBUcQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html"
+}
