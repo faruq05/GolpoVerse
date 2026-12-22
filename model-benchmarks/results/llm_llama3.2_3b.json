@@ -1,0 +1,197 @@
+{
+  "summary": {
+    "model": "llama3.2:3b",
+    "cold_first_reply_s": 60.65,
+    "cold_load_s": 57.58,
+    "warm_mean_reply_s": 1.39,
+    "warm_mean_tokens_per_s": 83.7,
+    "loaded_size_gb": 2.55,
+    "vram_gb": 2.55,
+    "valid_json": 12,
+    "language_ok": 9,
+    "emotion_match": 3,
+    "total": 12
+  },
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "আবেগপূর্ণ",
+        "delivery": "গতিশীল",
+        "reasoning": "এই পর্যায়ে যাত্রীরা তাদের গন্তব্যের দিকে হাঁটতে শুরু করেন, যা তাদের পরবর্তী পরিবর্তনের প্রত্যাশা জাগিয়ে তোলে"
+      },
+      "seconds": 60.65,
+      "load_s": 57.58,
+      "tokens_per_s": 81.7
+    },
+    {
+      "id": "bn_emotional",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "আবেগপূর্ণ",
+        "delivery": "আবেগপূর্ণভাবে বলুন",
+        "reasoning": "পাঠককে মায়ের প্রেম এবং প্রতিরক্ষার অনুভূতি প্রকাশ করতে হবে"
+      },
+      "seconds": 2.14,
+      "load_s": 0.01,
+      "tokens_per_s": 82.0
+    },
+    {
+      "id": "bn_dialogue",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "নিন্দা",
+        "delivery": "কোন প্রত্যাশা ছাড়া",
+        "reasoning": "নীলা অয়নের কথা বলার পরিবর্তে তার প্রতি অভিন্নতার অভাব দেখাচ্ছে"
+      },
+      "seconds": 2.02,
+      "load_s": 0.01,
+      "tokens_per_s": 82.5
+    },
+    {
+      "id": "mixed_bn_en",
+      "valid_json": true,
+      "language_ok": false,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "আশ্চর্য",
+        "delivery": "Surprised tone",
+        "reasoning": "The speaker is expressing surprise at the cancellation of the meeting, which allows them to suggest a casual outing instead."
+      },
+      "seconds": 1.05,
+      "load_s": 0.01,
+      "tokens_per_s": 84.8
+    },
+    {
+      "id": "en_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "neutral",
+        "delivery": " straightforward information",
+        "reasoning": "The passage is written in a formal tone, providing clear and concise information about the library's opening hours and borrowing policies."
+      },
+      "seconds": 0.8,
+      "load_s": 0.01,
+      "tokens_per_s": 85.6
+    },
+    {
+      "id": "en_hidden_sadness",
+      "valid_json": true,
+      "language_ok": false,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "অস্বস্তি",
+        "delivery": "একটা হাস্যবাদী মুখচিত্র",
+        "reasoning": "তার মনে একটা অনিশ্চয়তা ছিল যা তার শ্বাস পরিবর্তন করছিল"
+      },
+      "seconds": 1.68,
+      "load_s": 0.01,
+      "tokens_per_s": 84.7
+    },
+    {
+      "id": "en_sarcasm",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "Sarcastic",
+        "delivery": "Dry tone",
+        "reasoning": "He's unhappy about his situation"
+      },
+      "seconds": 0.62,
+      "load_s": 0.01,
+      "tokens_per_s": 85.6
+    },
+    {
+      "id": "en_anger",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "anger",
+        "delivery": "with emphasis",
+        "reasoning": "He's expressing frustration and accusation towards someone who he feels was aware of a situation and deliberately misled him."
+      },
+      "seconds": 0.74,
+      "load_s": 0.01,
+      "tokens_per_s": 84.5
+    },
+    {
+      "id": "en_suspense",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "Suspenseful",
+        "delivery": "Slowly, it turns",
+        "reasoning": "The use of 'Slowly' and the phrase 'it turns' creates a sense of anticipation and tension, hinting that something ominous is about to happen."
+      },
+      "seconds": 0.95,
+      "load_s": 0.01,
+      "tokens_per_s": 82.8
+    },
+    {
+      "id": "en_joy",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "excited",
+        "delivery": "with enthusiasm",
+        "reasoning": "The use of the exclamation mark and the phrase 'all four years' convey a sense of triumph and relief, emphasizing Priya's excitement and relief at receiving the scholarship."
+      },
+      "seconds": 0.93,
+      "load_s": 0.01,
+      "tokens_per_s": 84.4
+    },
+    {
+      "id": "bn_names",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "আকর্ষণীয়",
+        "delivery": "আমার মনে হচ্ছে ব্রহ্মপুত্রের কথা",
+        "reasoning": "ব্রহ্মপুত্র হল বাংলাদেশের একটি প্রধান নদী যা ময়মনসিংহ এবং খাগড়াছড়ির মধ্যে দ্বীপকল্প দ্বারা পৃথক করে"
+      },
+      "seconds": 3.19,
+      "load_s": 0.01,
+      "tokens_per_s": 79.3
+    },
+    {
+      "id": "en_long_progression",
+      "valid_json": true,
+      "language_ok": false,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "উত্তেজনা",
+        "delivery": "The suspense builds up",
+        "reasoning": "The narrator's use of the phrase 'the last evening' creates a sense of anticipation and tension, making the reader feel that something important is about to happen."
+      },
+      "seconds": 1.13,
+      "load_s": 0.01,
+      "tokens_per_s": 84.2
+    }
+  ]
+}

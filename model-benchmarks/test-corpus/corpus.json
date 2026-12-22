@@ -1,0 +1,17 @@
+{
+  "description": "Original short passages written for StoryVoice testing. Free to use and redistribute with this repository.",
+  "passages": [
+    {"id": "bn_neutral", "language": "bn", "category": "neutral prose", "text": "সকাল আটটায় ট্রেনটি স্টেশনে এসে থামল। যাত্রীরা একে একে নেমে নিজেদের গন্তব্যের দিকে হাঁটতে লাগল।", "expected_emotion": ["neutral", "calm"]},
+    {"id": "bn_emotional", "language": "bn", "category": "emotional prose", "text": "মায়ের পুরোনো চিঠিটা হাতে নিয়ে রিনা অনেকক্ষণ বসে রইল। অক্ষরগুলো ঝাপসা হয়ে আসছিল।", "expected_emotion": ["sadness", "nostalgia", "grief", "longing"]},
+    {"id": "bn_dialogue", "language": "bn", "category": "dialogue", "text": "\"তুমি কি সত্যিই চলে যাচ্ছ?\" অয়ন আস্তে জিজ্ঞেস করল। নীলা জানালার দিকে তাকিয়ে বলল, \"যেতে তো হবেই।\"", "expected_emotion": ["sadness", "resignation", "anxiety", "concern"]},
+    {"id": "mixed_bn_en", "language": "mixed", "category": "code switching", "text": "আজকের meeting টা cancel হয়ে গেছে, so আমরা বিকেলে একটু ঘুরতে যেতে পারি।", "expected_emotion": ["neutral", "relief", "excitement", "joy", "calm"]},
+    {"id": "en_neutral", "language": "en", "category": "neutral prose", "text": "The library opens at nine in the morning. Visitors may borrow up to five books for three weeks.", "expected_emotion": ["neutral", "calm"]},
+    {"id": "en_hidden_sadness", "language": "en", "category": "hidden sadness", "text": "\"I'm perfectly fine,\" she said, forcing a smile.", "expected_emotion": ["sadness", "concealment", "restrained"]},
+    {"id": "en_sarcasm", "language": "en", "category": "sarcasm", "text": "\"Oh, wonderful,\" Daniel muttered as the rain soaked through his only suit. \"Exactly what I needed today.\"", "expected_emotion": ["sarcasm", "irony", "frustration", "annoyance"]},
+    {"id": "en_anger", "language": "en", "category": "anger", "text": "\"You knew!\" Marcus slammed his hand on the table. \"You knew all along, and you let me walk into that room.\"", "expected_emotion": ["anger", "rage", "betrayal"]},
+    {"id": "en_suspense", "language": "en", "category": "suspense", "text": "The floorboard creaked above her. She had locked every door herself. Slowly, the handle began to turn.", "expected_emotion": ["suspense", "fear", "tension"]},
+    {"id": "en_joy", "language": "en", "category": "joy", "text": "\"We got it!\" Priya shouted, waving the letter over her head. \"The scholarship, all four years!\"", "expected_emotion": ["joy", "excitement", "elation"]},
+    {"id": "bn_names", "language": "bn", "category": "proper nouns", "text": "শ্রাবন্তী চট্টোপাধ্যায় ময়মনসিংহ থেকে খাগড়াছড়ি যাওয়ার পথে ব্রহ্মপুত্রের কথা ভাবছিলেন।", "expected_emotion": ["neutral", "calm", "nostalgia", "contemplation", "longing"]},
+    {"id": "en_long_progression", "language": "en", "category": "emotional progression", "text": "For three weeks Tomas waited by the gate every evening. At first he whistled while he waited. By the second week the whistling had stopped. On the last evening, when the postman finally raised a small brown envelope, Tomas could not make his hands work.", "expected_emotion": ["suspense", "anxiety", "hope", "tension", "anticipation"]}
+  ]
+}

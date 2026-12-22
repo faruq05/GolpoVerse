@@ -1,0 +1,197 @@
+{
+  "summary": {
+    "model": "qwen3.5:4b",
+    "cold_first_reply_s": 15.35,
+    "cold_load_s": 13.25,
+    "warm_mean_reply_s": 1.77,
+    "warm_mean_tokens_per_s": 53.8,
+    "loaded_size_gb": 3.14,
+    "vram_gb": 3.14,
+    "valid_json": 12,
+    "language_ok": 11,
+    "emotion_match": 5,
+    "total": 12
+  },
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "bn",
+        "emotion": "calm, observational",
+        "delivery": "steady and clear",
+        "reasoning": "The passage describes a routine morning event with a neutral tone, requiring a calm delivery to match the atmosphere."
+      },
+      "seconds": 15.35,
+      "load_s": 13.25,
+      "tokens_per_s": 52.1
+    },
+    {
+      "id": "bn_emotional",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "melancholic, nostalgic",
+        "delivery": "slow and soft",
+        "reasoning": "The passage describes a quiet, reflective moment of looking at an old letter with fading ink, suggesting sadness and longing."
+      },
+      "seconds": 1.84,
+      "load_s": 0.01,
+      "tokens_per_s": 52.7
+    },
+    {
+      "id": "bn_dialogue",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "melancholic, hesitant",
+        "delivery": "slow and soft",
+        "reasoning": "The dialogue conveys a sense of finality and sadness, requiring a gentle tone to reflect the characters' emotional state."
+      },
+      "seconds": 2.04,
+      "load_s": 0.01,
+      "tokens_per_s": 51.1
+    },
+    {
+      "id": "mixed_bn_en",
+      "valid_json": true,
+      "language_ok": false,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "relaxed, happy",
+        "delivery": "casual and conversational",
+        "reasoning": "The speaker is sharing good news about a cancelled meeting to suggest a fun afternoon activity."
+      },
+      "seconds": 1.66,
+      "load_s": 0.01,
+      "tokens_per_s": 53.8
+    },
+    {
+      "id": "en_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "neutral, informative",
+        "delivery": "Clear and direct statement",
+        "reasoning": "The text provides factual rules about library hours and borrowing limits, requiring a straightforward tone suitable for narration."
+      },
+      "seconds": 1.68,
+      "load_s": 0.01,
+      "tokens_per_s": 54.8
+    },
+    {
+      "id": "en_hidden_sadness",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "tense, forced",
+        "delivery": "slow and strained",
+        "reasoning": "The speaker is lying about her condition while trying to appear happy, creating an underlying tension."
+      },
+      "seconds": 1.57,
+      "load_s": 0.01,
+      "tokens_per_s": 54.5
+    },
+    {
+      "id": "en_sarcasm",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "bitter sarcasm, resignation",
+        "delivery": "slow, dry, with a hint of exhaustion",
+        "reasoning": "The character's tone conveys deep disappointment and self-deprecation rather than genuine happiness."
+      },
+      "seconds": 1.81,
+      "load_s": 0.02,
+      "tokens_per_s": 54.4
+    },
+    {
+      "id": "en_anger",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "angry, accusatory",
+        "delivery": "Forceful and sharp",
+        "reasoning": "The character is expressing intense frustration and betrayal through a sudden physical action and direct accusation."
+      },
+      "seconds": 1.67,
+      "load_s": 0.01,
+      "tokens_per_s": 53.7
+    },
+    {
+      "id": "en_suspense",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "tense, suspenseful",
+        "delivery": "Slow and deliberate pacing",
+        "reasoning": "The passage builds immediate tension through sensory details and a slow reveal of danger."
+      },
+      "seconds": 1.64,
+      "load_s": 0.01,
+      "tokens_per_s": 54.5
+    },
+    {
+      "id": "en_joy",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "excited, triumphant",
+        "delivery": "energetic and loud",
+        "reasoning": "The character is celebrating a major victory with high energy."
+      },
+      "seconds": 1.56,
+      "load_s": 0.01,
+      "tokens_per_s": 53.5
+    },
+    {
+      "id": "bn_names",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "bn",
+        "emotion": "reflective, calm",
+        "delivery": "slow and contemplative",
+        "reasoning": "The sentence describes a quiet moment of internal thought during travel, requiring a gentle and unhurried tone to convey the character's introspection."
+      },
+      "seconds": 1.89,
+      "load_s": 0.01,
+      "tokens_per_s": 54.2
+    },
+    {
+      "id": "en_long_progression",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "melancholic, resigned",
+        "delivery": "Slow and somber pacing",
+        "reasoning": "The passage describes a gradual loss of hope and physical paralysis in the face of inevitable news, requiring a tone that reflects quiet despair rather than active emotion."
+      },
+      "seconds": 2.11,
+      "load_s": 0.01,
+      "tokens_per_s": 54.2
+    }
+  ]
+}

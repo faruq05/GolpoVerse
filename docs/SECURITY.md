@@ -1,0 +1,27 @@
+# Local API security
+
+## In place (Phase 1)
+
+| Protection | How |
+| --- | --- |
+| Loopback only | The bind address is the constant `127.0.0.1`; it is not configurable. |
+| Token | 256-bit random token in `%LOCALAPPDATA%\StoryVoice\auth_token`, sent as `Authorization: Bearer`. Constant-time comparison. Only `/api/v1/health` is open. |
+| Rotation | `python -m app.security rotate` from `companion\`, then restart. |
+| Origin check | A request with an `Origin` not in `allowed_origins` gets 403 before it runs. Also applies to WebSocket handshakes. |
+| CORS | Exact origins only; `*` and `null` are rejected at startup. |
+| DNS rebinding | Only `127.0.0.1` and `localhost` are accepted as `Host`. |
+| Ollama | Must be a loopback `http://` URL. Environment proxies are ignored. Browsers never reach Ollama through the Companion directly. |
+| No CDN content | `/docs`, `/redoc` and `/openapi.json` are disabled. |
+| Logs | No story text, no token. |
+
+## Still to do
+
+- Request size limits and rate limiting, together with the first POST endpoint (Phase 2).
+- Token check on the WebSocket endpoint when it exists (Phase 5). Browsers cannot set
+  headers on a WebSocket, so it needs a first-message or short-lived-ticket design.
+- How the web UI (Phase 4) and the extension (Phase 6) obtain the token, and the
+  extension's origin in `allowed_origins`.
+- Any local program running as the same Windows user can read the token file. That is
+  accepted for now.
+- Ollama has its own port (11434) that the Companion does not control. Do not set
+  `OLLAMA_HOST` or `OLLAMA_ORIGINS` to widen it.

@@ -1,0 +1,44 @@
+{
+  "engine": "tiny-swara",
+  "device": "cpu",
+  "load_s": 2.34,
+  "rss_mb": 85,
+  "peak_working_set_mb": 116,
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "audio_s": 7.14,
+      "synth_s": 4.991,
+      "rtf": 0.699,
+      "sample_rate": 24000
+    },
+    {
+      "id": "bn_emotional",
+      "audio_s": 6.43,
+      "synth_s": 0.474,
+      "rtf": 0.074,
+      "sample_rate": 24000
+    },
+    {
+      "id": "bn_dialogue",
+      "audio_s": 7.81,
+      "synth_s": 0.814,
+      "rtf": 0.104,
+      "sample_rate": 24000
+    },
+    {
+      "id": "mixed_bn_en",
+      "audio_s": 5.72,
+      "synth_s": 1.163,
+      "rtf": 0.203,
+      "sample_rate": 24000
+    },
+    {
+      "id": "bn_names",
+      "audio_s": 6.53,
+      "synth_s": 0.367,
+      "rtf": 0.056,
+      "sample_rate": 24000
+    }
+  ]
+}

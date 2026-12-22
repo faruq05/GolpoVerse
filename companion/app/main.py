@@ -1,0 +1,62 @@
+"""StoryVoice Companion entry point: `python -m app.main`."""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+import uvicorn
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from . import __version__
+from .api import capabilities, health
+from .config import HOST, Settings, get_settings
+from .logging_config import configure_logging
+from .ollama_client import OllamaClient, OllamaError
+from .security import OriginGuard, load_or_create_token
+
+log = logging.getLogger(__name__)
+
+
+def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None) -> FastAPI:
+    settings = settings or get_settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        configure_logging(settings.data_dir, settings.log_level)
+        app.state.auth_token = load_or_create_token(settings.data_dir)
+        app.state.ollama = ollama or OllamaClient(settings.ollama_url)
+        try:
+            log.info("Ollama %s reachable", await app.state.ollama.version())
+        except OllamaError as error:
+            log.warning("Starting without Ollama: %s", error)
+        log.info("Companion %s ready", __version__)
+        yield
+        await app.state.ollama.aclose()
+        log.info("Companion stopped")
+
+    # Interactive docs are off: they load scripts from a CDN.
+    app = FastAPI(title="StoryVoice Companion", version=__version__, lifespan=lifespan,
+                  docs_url=None, redoc_url=None, openapi_url=None)
+    app.state.settings = settings
+    app.include_router(health.router, prefix="/api/v1")
+    app.include_router(capabilities.router, prefix="/api/v1")
+    # Added last runs first: Host check, then Origin check, then CORS.
+    app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
+                       allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
+    app.add_middleware(OriginGuard, allowed_origins=settings.allowed_origins)
+    # An unexpected Host header means DNS rebinding.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    return app
+
+
+def main() -> None:
+    settings = get_settings()
+    uvicorn.run(create_app(settings), host=HOST, port=settings.port, log_config=None, server_header=False)
+
+
+if __name__ == "__main__":
+    main()

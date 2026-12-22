@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Models, generated audio, runtime data, secrets
+.models/
+*.onnx
+*.safetensors
+*.gguf
+*.pt
+*.wav
+*.mp3
+auth_token
+*.log
+*.pid
+.env
+.env.*

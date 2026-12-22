@@ -1,0 +1,44 @@
+{
+  "engine": "piper-bn",
+  "device": "cpu",
+  "load_s": 2.61,
+  "rss_mb": 231,
+  "peak_working_set_mb": 260,
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "audio_s": 5.84,
+      "synth_s": 1.796,
+      "rtf": 0.308,
+      "sample_rate": 22050
+    },
+    {
+      "id": "bn_emotional",
+      "audio_s": 5.53,
+      "synth_s": 0.605,
+      "rtf": 0.11,
+      "sample_rate": 22050
+    },
+    {
+      "id": "bn_dialogue",
+      "audio_s": 6.25,
+      "synth_s": 0.789,
+      "rtf": 0.126,
+      "sample_rate": 22050
+    },
+    {
+      "id": "mixed_bn_en",
+      "audio_s": 3.92,
+      "synth_s": 0.57,
+      "rtf": 0.145,
+      "sample_rate": 22050
+    },
+    {
+      "id": "bn_names",
+      "audio_s": 5.14,
+      "synth_s": 0.646,
+      "rtf": 0.126,
+      "sample_rate": 22050
+    }
+  ]
+}

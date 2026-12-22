@@ -1,0 +1,197 @@
+{
+  "summary": {
+    "model": "gemma4:e2b",
+    "cold_first_reply_s": 302.54,
+    "cold_load_s": 255.27,
+    "warm_mean_reply_s": 1.09,
+    "warm_mean_tokens_per_s": 63.8,
+    "loaded_size_gb": 0.32,
+    "vram_gb": 0.32,
+    "valid_json": 12,
+    "language_ok": 11,
+    "emotion_match": 2,
+    "total": 12
+  },
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "bn",
+        "emotion": "calm",
+        "delivery": "Steady pace",
+        "reasoning": "The passage describes a routine morning scene with a calm tone."
+      },
+      "seconds": 302.54,
+      "load_s": 255.27,
+      "tokens_per_s": 59.9
+    },
+    {
+      "id": "bn_emotional",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "sad",
+        "delivery": "Slowly",
+        "reasoning": "The passage describes a moment of quiet reflection and sadness as Rina reads an old letter."
+      },
+      "seconds": 1.01,
+      "load_s": 0.01,
+      "tokens_per_s": 71.4
+    },
+    {
+      "id": "bn_dialogue",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "Anxious",
+        "delivery": "Softly",
+        "reasoning": "The dialogue suggests a moment of uncertainty and resignation."
+      },
+      "seconds": 1.08,
+      "load_s": 0.02,
+      "tokens_per_s": 60.3
+    },
+    {
+      "id": "mixed_bn_en",
+      "valid_json": true,
+      "language_ok": false,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "casual",
+        "delivery": "Relaxed tone",
+        "reasoning": "The speaker is suggesting an alternative activity due to a cancellation."
+      },
+      "seconds": 0.96,
+      "load_s": 0.02,
+      "tokens_per_s": 74.0
+    },
+    {
+      "id": "en_neutral",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "Informative",
+        "delivery": "Calmly",
+        "reasoning": "The passage is purely factual and informational."
+      },
+      "seconds": 1.07,
+      "load_s": 0.05,
+      "tokens_per_s": 64.3
+    },
+    {
+      "id": "en_hidden_sadness",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "forced",
+        "delivery": "calmly",
+        "reasoning": "The forced smile indicates an underlying discomfort or deception."
+      },
+      "seconds": 1.11,
+      "load_s": 0.08,
+      "tokens_per_s": 62.3
+    },
+    {
+      "id": "en_sarcasm",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "resigned",
+        "delivery": "Slightly weary",
+        "reasoning": "The tone suggests a sense of bitter acceptance of a negative situation."
+      },
+      "seconds": 1.11,
+      "load_s": 0.02,
+      "tokens_per_s": 63.7
+    },
+    {
+      "id": "en_anger",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": true,
+      "output": {
+        "language": "en",
+        "emotion": "Anger",
+        "delivery": "Sharp, accusatory tone.",
+        "reasoning": "The exclamation marks and forceful action indicate intense anger and accusation."
+      },
+      "seconds": 1.09,
+      "load_s": 0.02,
+      "tokens_per_s": 65.5
+    },
+    {
+      "id": "en_suspense",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "Tense",
+        "delivery": "Slowly",
+        "reasoning": "The passage builds suspense through the sounds and actions."
+      },
+      "seconds": 1.03,
+      "load_s": 0.01,
+      "tokens_per_s": 64.7
+    },
+    {
+      "id": "en_joy",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "Excited",
+        "delivery": "Enthusiastic tone",
+        "reasoning": "The exclamation and waving indicate a moment of great joy and triumph."
+      },
+      "seconds": 1.03,
+      "load_s": 0.01,
+      "tokens_per_s": 69.5
+    },
+    {
+      "id": "bn_names",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "bn",
+        "emotion": "reflective",
+        "delivery": "Softly",
+        "reasoning": "The passage describes a moment of thought during a journey."
+      },
+      "seconds": 1.5,
+      "load_s": 0.01,
+      "tokens_per_s": 38.8
+    },
+    {
+      "id": "en_long_progression",
+      "valid_json": true,
+      "language_ok": true,
+      "emotion_match": false,
+      "output": {
+        "language": "en",
+        "emotion": "Tense",
+        "delivery": "Slowly",
+        "reasoning": "The passage describes a building sense of anticipation and eventual paralysis."
+      },
+      "seconds": 1.01,
+      "load_s": 0.01,
+      "tokens_per_s": 67.7
+    }
+  ]
+}

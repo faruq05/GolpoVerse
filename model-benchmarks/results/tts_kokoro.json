@@ -1,0 +1,65 @@
+{
+  "engine": "kokoro",
+  "device": "cpu",
+  "load_s": 5.3,
+  "rss_mb": 721,
+  "peak_working_set_mb": 756,
+  "passages": [
+    {
+      "id": "mixed_bn_en",
+      "audio_s": 7.64,
+      "synth_s": 9.89,
+      "rtf": 1.295,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_neutral",
+      "audio_s": 5.74,
+      "synth_s": 8.647,
+      "rtf": 1.507,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_hidden_sadness",
+      "audio_s": 2.79,
+      "synth_s": 5.16,
+      "rtf": 1.846,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_sarcasm",
+      "audio_s": 6.34,
+      "synth_s": 7.99,
+      "rtf": 1.261,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_anger",
+      "audio_s": 5.7,
+      "synth_s": 9.46,
+      "rtf": 1.661,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_suspense",
+      "audio_s": 6.12,
+      "synth_s": 7.597,
+      "rtf": 1.241,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_joy",
+      "audio_s": 5.44,
+      "synth_s": 7.33,
+      "rtf": 1.347,
+      "sample_rate": 24000
+    },
+    {
+      "id": "en_long_progression",
+      "audio_s": 15.23,
+      "synth_s": 17.391,
+      "rtf": 1.142,
+      "sample_rate": 24000
+    }
+  ]
+}

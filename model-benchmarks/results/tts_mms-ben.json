@@ -1,0 +1,44 @@
+{
+  "engine": "mms-ben",
+  "device": "cpu",
+  "load_s": 40.05,
+  "rss_mb": 553,
+  "peak_working_set_mb": 628,
+  "passages": [
+    {
+      "id": "bn_neutral",
+      "audio_s": 9.02,
+      "synth_s": 7.389,
+      "rtf": 0.819,
+      "sample_rate": 16000
+    },
+    {
+      "id": "bn_emotional",
+      "audio_s": 7.33,
+      "synth_s": 6.238,
+      "rtf": 0.851,
+      "sample_rate": 16000
+    },
+    {
+      "id": "bn_dialogue",
+      "audio_s": 8.4,
+      "synth_s": 9.783,
+      "rtf": 1.165,
+      "sample_rate": 16000
+    },
+    {
+      "id": "mixed_bn_en",
+      "audio_s": 5.55,
+      "synth_s": 7.61,
+      "rtf": 1.371,
+      "sample_rate": 16000
+    },
+    {
+      "id": "bn_names",
+      "audio_s": 8.34,
+      "synth_s": 8.961,
+      "rtf": 1.075,
+      "sample_rate": 16000
+    }
+  ]
+}
