@@ -25,5 +25,7 @@ foreach ($id in ($candidates | Sort-Object -Unique)) {
 
 $stop = @($stop | Sort-Object -Unique)
 foreach ($id in $stop) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
+# Saved audio goes when the Companion stops, even if it was killed rather than shut down.
+Remove-Item -Recurse -Force (Join-Path $dataDir "cache") -ErrorAction SilentlyContinue
 if ($stop.Count -gt 0) { "Companion stopped." } else { "Companion was not running." }
 if (Test-Path $pidFile) { Remove-Item $pidFile }

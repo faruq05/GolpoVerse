@@ -17,6 +17,7 @@ from . import __version__
 from .api import capabilities, control, health, jobs, narration, speech
 from .config import EXTENSION_ORIGIN, HOST, Settings, get_settings
 from .intelligence.narration_planner import create_plan
+from .jobs.cache import clear_cache, reset_cache
 from .jobs.manager import JobManager
 from .logging_config import configure_logging
 from .ollama_client import OllamaClient, OllamaError
@@ -64,9 +65,11 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
             return await create_plan(app.state.ollama, settings.llm_model, text,
                                      on_progress=on_progress, on_segments=on_segments)
 
+        reset_cache(settings.cache_dir)
         app.state.jobs = job_manager or JobManager(
             app.state.voices, plan, app.state.llm_lock,
-            cache_samples=settings.job_cache_minutes * 60 * 24_000, ttl_seconds=settings.job_ttl_minutes * 60)
+            cache_samples=settings.job_cache_minutes * 60 * 24_000, ttl_seconds=settings.job_ttl_minutes * 60,
+            cache_dir=settings.cache_dir)
         await app.state.jobs.start()
         try:
             log.info("Ollama %s reachable", await app.state.ollama.version())
@@ -75,6 +78,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
         log.info("Companion %s ready", __version__)
         yield
         await app.state.jobs.stop()
+        clear_cache(settings.cache_dir)
         await app.state.ollama.aclose()
         log.info("Companion stopped")
 

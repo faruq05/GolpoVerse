@@ -12,6 +12,7 @@ import contextlib
 import logging
 import time
 import uuid
+from pathlib import Path
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -19,6 +20,7 @@ from typing import Any
 import numpy as np
 
 from ..audio.processor import trim_silence
+from .cache import forget_job, save_line
 from ..ollama_client import OllamaError
 from ..schemas.narration import Character, NarrationPlan, NarrationSegment, StoryAnalysis
 from ..speech.adapters.base import SpeechError, SpeechRequest
@@ -79,8 +81,10 @@ class Job:
 
 class JobManager:
     def __init__(self, voices: VoiceRouter, plan: PlanFn, lock: asyncio.Lock, cache_samples: int,
-                 ttl_seconds: float, retry_delay: float = 1.0, clock: Callable[[], float] = time.monotonic) -> None:
+                 ttl_seconds: float, retry_delay: float = 1.0, clock: Callable[[], float] = time.monotonic,
+                 cache_dir: Path | None = None) -> None:
         self.voices = voices
+        self.cache_dir = cache_dir  # finished audio is also saved here while the Companion runs
         self.plan = plan
         self.lock = lock  # shared with the other LLM endpoints: one model call at a time
         self.cache_samples = cache_samples
@@ -209,6 +213,7 @@ class JobManager:
             line.rate = result.sample_rate
             line.status, line.reason = "ready", ""
             self._touch(job)
+            self._save(job, line)
             return
         line.status = "failed"
         self._touch(job)
@@ -223,6 +228,15 @@ class JobManager:
                 line.status, line.reason = "failed", "Stopped before this line was made"
         self._touch(job)
 
+    def _save(self, job: Job, line: Line) -> None:
+        if self.cache_dir is None or line.pcm is None:
+            return
+        index = next(i for i, candidate in enumerate(job.lines) if candidate is line)
+        try:
+            save_line(self.cache_dir, job.id, index, line.pcm, line.rate)
+        except OSError as error:
+            log.warning("Could not save line %d of job %s: %s", index, job.id, error)
+
     def _touch(self, job: Job) -> None:
         job.updated = self.clock()
 
@@ -232,6 +246,8 @@ class JobManager:
         for job_id, job in list(self.jobs.items()):
             if job.status in FINISHED and now - job.updated > self.ttl:
                 del self.jobs[job_id]
+                if self.cache_dir is not None:
+                    forget_job(self.cache_dir, job_id)
         held = sum(line.pcm.size for job in self.jobs.values() for line in job.lines if line.pcm is not None)
         for job in sorted((j for j in self.jobs.values() if j.status in FINISHED), key=lambda j: j.updated):
             for line in job.lines:

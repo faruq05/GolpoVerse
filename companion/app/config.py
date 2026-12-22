@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     job_ttl_minutes: int = Field(120, ge=5, le=1440)  # finished jobs are forgotten after this
 
     @property
+    def cache_dir(self) -> Path:
+        return self.data_dir / "cache"
+
+    @property
     def decoder_path(self) -> Path:
         return (self.model_dir or self.data_dir / "models") / "snac" / "decoder_model.onnx"
 

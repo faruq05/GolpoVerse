@@ -10,6 +10,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const params = new URLSearchParams(location.search);
 const audio = new Audio();
 const clips = new Map<number, Clip>();
+const buffers = new Map<number, ArrayBuffer>(); // the same audio as WAV bytes, for the download
 const fetching = new Set<number>();
 const PROBLEMS: Record<string, string> = {
   offline: "The StoryVoice Companion is not running. Start it with scripts\\start-app.ps1, then press Retry.",
@@ -66,6 +67,11 @@ function render(): void {
   $("status").textContent = trouble || versionWarning || statusText(lines.length, ready);
   $("play").textContent = audio.paused ? "Play" : "Pause";
   $<HTMLButtonElement>("stop").disabled = !running();
+  $<HTMLButtonElement>("download").disabled = ready === 0;
+  const pill = $("state");
+  pill.dataset.state = view?.status ?? (trouble ? "error" : "idle");
+  pill.textContent = view ? { queued: "Queued", running: "Making audio", completed: "Ready", cancelled: "Stopped", failed: "Failed" }[view.status] ?? view.status : trouble ? "Problem" : "Connecting";
+  $("bar").style.width = `${total ? Math.min(100, (position / total) * 100) : 0}%`;
   $<HTMLButtonElement>("retry").hidden = !trouble;
   seek.max = String(total || 1);
   seek.value = String(Math.min(position, total));
@@ -81,6 +87,7 @@ function fetchClips(token: string): void {
       const padded = padWav(wav, line.pause_before_ms, line.pause_after_ms);
       const url = URL.createObjectURL(new Blob([padded.data], { type: "audio/wav" }));
       clips.set(index, { url, seconds: padded.seconds });
+      buffers.set(index, padded.data);
       render();
     }, () => fetching.delete(index));
   });
@@ -196,6 +203,30 @@ $("stop").onclick = async () => {
   render();
 };
 $("retry").onclick = () => location.reload();
+$<HTMLButtonElement>("download").onclick = () => {
+  // Only what the user asks for is saved: one WAV of the lines ready so far, with the planned pauses.
+  const parts = linesOf().map((_, index) => buffers.get(index)).filter((part): part is ArrayBuffer => !!part);
+  if (!parts.length) return;
+  const bodies = parts.map((part) => new Uint8Array(part, 44));
+  const size = bodies.reduce((sum, body) => sum + body.length, 0);
+  const wav = new ArrayBuffer(44 + size);
+  const bytes = new Uint8Array(wav);
+  bytes.set(new Uint8Array(parts[0], 0, 44));
+  let offset = 44;
+  for (const body of bodies) {
+    bytes.set(body, offset);
+    offset += body.length;
+  }
+  const view = new DataView(wav);
+  view.setUint32(4, wav.byteLength - 8, true);
+  view.setUint32(40, size, true);
+  const url = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `storyvoice-${(jobId || "story").slice(0, 8)}.wav`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+};
 $("options").onclick = () => void chrome.runtime.openOptionsPage();
 $("close").onclick = () => window.close();
 
