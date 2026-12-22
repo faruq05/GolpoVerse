@@ -4,7 +4,7 @@ Last updated: 2026-12-22
 
 ## Current phase
 
-Phase 0 and Phase 1 are done, apart from the human listening test. Phase 2 has not started.
+Phase 0 and Phase 1 are done. Phase 2 has not started.
 
 ## Completed
 
@@ -22,8 +22,8 @@ Phase 0 and Phase 1 are done, apart from the human listening test. Phase 2 has n
 
 ## Remaining
 
-- **Owner:** listen to the samples and pick the Bengali voice; confirm Kokoro for English.
-- **Owner:** decide whether commercial use matters (it rules out MMS and affects Piper).
+- **Owner:** listen to the two male voice samples.
+- Voice choice (language, male or female): adapters and router in Phase 3, controls in Phase 4.
 - Phase 2 onwards.
 
 ## Files
@@ -58,7 +58,7 @@ Phase 0 and Phase 1 are done, apart from the human listening test. Phase 2 has n
 
 - No story analysis, speech integration, web UI or extension.
 - No request size limit or rate limit yet (there are no POST endpoints).
-- Speech quality has not been judged by a person.
+- Only one short line per female voice has been judged by ear.
 - Kokoro is slower than real time on this CPU.
 - The LLM labels mixed Bengali-English text as Bengali.
 - A first model load can take over 4 minutes; Phase 2 needs long timeouts and a loading state.

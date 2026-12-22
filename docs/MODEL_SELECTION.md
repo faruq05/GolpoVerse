@@ -8,8 +8,8 @@ Measured 2026-12-22 on the PC in [HARDWARE_REPORT.md](HARDWARE_REPORT.md). Raw n
 | Role | Choice | Status |
 | --- | --- | --- |
 | Story analysis LLM | `qwen3.5:4b` (Apache-2.0) | Selected |
-| Bengali speech | tiny-swara or Piper `bn_BD-google-medium` | **Provisional: needs a listening test** |
-| English speech | Kokoro-82M (Apache-2.0) | **Provisional: needs a listening test** |
+| Bengali speech | tiny-swara: female `BF`, male `BM` | Selected; owner approved the female voice by ear |
+| English speech | Kokoro-82M: female `af_heart`, male `am_michael` | Selected; owner approved the female voice by ear |
 
 No speech engine is integrated into the Companion yet. That is Phase 3.
 
@@ -58,8 +58,9 @@ RTF is synthesis time divided by audio length; below 1 is faster than real time.
 
 Memory is the resident-set increase of the benchmark process.
 
-- Speech was generated without errors. **Nobody has listened to it yet**, so pronunciation,
-  naturalness and code-switching are not judged. Samples are in `model-benchmarks/results/audio/`.
+- On 2026-12-22 the owner listened to one line each and accepted tiny-swara `BF` and Kokoro
+  `af_heart`. The male voices have not been judged yet, and neither have longer passages or
+  code-switching. Samples are in `model-benchmarks/results/audio/`.
 - None of the four offers emotion control. tiny-swara exposes speed, pitch shift and pitch
   range; those are the only expressive knobs tested candidates appear to offer beyond speed.
 - Kokoro needs a faster path before long stories work: the int8 model or GPU execution are

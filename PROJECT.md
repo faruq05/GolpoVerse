@@ -96,6 +96,8 @@ The first working milestone is a local web application:
 -   Split the text into logical narration segments.
 -   Produce structured narration instructions per segment.
 -   Route each segment to an appropriate local voice model.
+-   Let the user choose the language (automatic, Bangla or English) and a
+    male or female voice.
 -   Generate audio locally.
 -   Play the audio in a web player.
 -   Support play, pause, resume, stop, seek, speed, and segment
