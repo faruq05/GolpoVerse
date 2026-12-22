@@ -12,6 +12,7 @@
       input, select { width: 100%; box-sizing: border-box; }
       .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
       p { margin: 0.6rem 0; }
+      .hint { font-size: 0.9rem; opacity: 0.8; }
       #report { white-space: pre-wrap; }
     </style>
   </head>
@@ -19,7 +20,8 @@
     <h1>StoryVoice</h1>
     <p>Start the Companion with <code>scripts\start-app.ps1</code>, then copy its token from <code>%LOCALAPPDATA%\StoryVoice\auth_token</code> into the box below.</p>
     <label for="token">Companion token</label>
-    <input id="token" type="password" autocomplete="off" />
+    <p class="hint">Open <code>%LOCALAPPDATA%\StoryVoice\auth_token</code> in Notepad, press Ctrl+A and Ctrl+C, then click the box below, press Ctrl+A and Ctrl+V.</p>
+    <input id="token" type="text" autocomplete="off" spellcheck="false" />
     <label for="narrator">Narrator</label>
     <select id="narrator"><option value="female">Female</option><option value="male">Male</option></select>
     <label for="language">Language</label>

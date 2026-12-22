@@ -1,4 +1,4 @@
-import { checkToken, EXTENSION_VERSION, health, loadSettings, versionProblem } from "../services/companion-client";
+import { EXTENSION_VERSION, health, loadSettings, versionProblem } from "../services/companion-client";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const token = $<HTMLInputElement>("token");
@@ -22,13 +22,22 @@ $("save").onclick = async () => {
 };
 
 $("test").onclick = async () => {
+  const typed = token.value.trim();
+  if (!typed) return report("The Companion token box is empty. Paste the token from the file, then click Save.");
   try {
+    // A direct request, so the report says exactly what was sent and what came back.
+    const response = await fetch("http://127.0.0.1:8765/api/v1/capabilities", {
+      headers: { Authorization: `Bearer ${typed}` },
+    });
+    if (response.status === 401) {
+      return report(`The Companion refused this token (401). The box holds ${typed.length} characters. The token file must hold the same value: copy it again from %LOCALAPPDATA%\\StoryVoice\\auth_token.`);
+    }
+    if (!response.ok) return report(`The Companion answered ${response.status}.`);
     const status = await health();
-    await checkToken(token.value.trim());
     const problem = versionProblem(status.version);
     report(`Connected. Companion ${status.version}, extension ${EXTENSION_VERSION}.${problem ? `\n${problem}` : ""}`);
   } catch (error) {
-    report(message(error));
+    report(`Could not reach the Companion on 127.0.0.1:8765. Start it with scripts\\start-app.ps1. (${message(error)})`);
   }
 };
 
