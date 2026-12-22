@@ -71,6 +71,12 @@ function render(): void {
   const pill = $("state");
   pill.dataset.state = view?.status ?? (trouble ? "error" : "idle");
   pill.textContent = view ? { queued: "Queued", running: "Making audio", completed: "Ready", cancelled: "Stopped", failed: "Failed" }[view.status] ?? view.status : trouble ? "Problem" : "Connecting";
+  const lineTotal = view?.lines.length ?? 0;
+  $("lineCount").textContent = `${ready} of ${lineTotal}`;
+  const lineBar = document.querySelector<HTMLElement>(".lines")!;
+  lineBar.setAttribute("aria-valuemax", String(lineTotal));
+  lineBar.setAttribute("aria-valuenow", String(ready));
+  $("lineBar").style.width = `${lineTotal ? (ready / lineTotal) * 100 : 0}%`;
   $("bar").style.width = `${total ? Math.min(100, (position / total) * 100) : 0}%`;
   $<HTMLButtonElement>("retry").hidden = !trouble;
   seek.max = String(total || 1);

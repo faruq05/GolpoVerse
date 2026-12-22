@@ -87,6 +87,9 @@
       #foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
       #foot button { font-size: 13px; padding: 7px 12px; }
       .danger { color: #a12626; }
+      .lines-head { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .lines { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 4px; }
+      #lineBar { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2fb67c, #5fd3a0); transition: width 0.4s ease; }
     </style>
   </head>
   <body>
@@ -97,6 +100,11 @@
       </header>
       <p id="now"></p>
       <p id="status" role="status"></p>
+
+      <div class="lines-head"><span>Lines finished</span><span id="lineCount">0 of 0</span></div>
+      <div class="lines" role="progressbar" aria-label="Lines finished" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+        <div id="lineBar"></div>
+      </div>
 
       <div class="progress" aria-hidden="true"><div id="bar"></div>
         <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position in the story" />
