@@ -29,7 +29,9 @@ class Settings(BaseSettings):
     llm_model: str = "qwen3.5:4b"
     speech_model: str = "storyvoice-svara"
     model_dir: Path | None = None  # speech model files; defaults to <data_dir>/models
-    # Browser origins that may call the API. The Vite dev server for the future web UI.
+    web_dir: Path = Path(__file__).resolve().parents[2] / "web-ui" / "dist"  # the built page
+    # Extra browser origins that may call the API (the Vite dev server). The Companion's own
+    # page is always allowed.
     allowed_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
     log_level: str = "INFO"
 

@@ -25,3 +25,13 @@
   accepted for now.
 - Ollama has its own port (11434) that the Companion does not control. Do not set
   `OLLAMA_HOST` or `OLLAMA_ORIGINS` to widen it.
+
+## Web page (Phase 4)
+
+- The Companion serves the built page from `web-ui/dist` on the same loopback address, with a
+  Content-Security-Policy that allows only its own files and connections, and no framing.
+- The page itself is public to local programs; every API call that does work still needs the token.
+- `start-app.ps1` passes the token after `#` in the link. The browser does not send that part to
+  any server; the page stores it in local storage and removes it from the address bar. It can
+  still be seen by someone with access to your Windows account, as the token file can.
+- Story text is shown with React's escaping and is never stored by the page.

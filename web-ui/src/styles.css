@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --line: color-mix(in srgb, CanvasText 18%, transparent);
+  --soft: color-mix(in srgb, CanvasText 6%, transparent);
+  --accent: light-dark(#6b3fc9, #b59bff);
+  font-family: system-ui, "Segoe UI", "Nirmala UI", sans-serif;
+  line-height: 1.5;
+}
+body { margin: 0; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { margin: 0; color: var(--accent); }
+h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
+header p { margin: 0 0 1rem; }
+section { border-top: 1px solid var(--line); padding: 1rem 0; }
+textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 0.7rem; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+label { display: inline-flex; align-items: center; gap: 0.35rem; }
+#story { display: block; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.6rem; }
+.count { margin-left: auto; opacity: 0.6; font-size: 0.85rem; }
+button, select, input[type="password"] { font: inherit; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 8px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+button.primary { background: var(--accent); border-color: var(--accent); color: Canvas; font-weight: 600; }
+input[type="range"] { accent-color: var(--accent); }
+.seek input { flex: 1; min-width: 10rem; }
+.alert { border: 1px solid #c9772f; background: color-mix(in srgb, #c9772f 12%, transparent); border-radius: 8px; padding: 0.6rem 0.8rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0; }
+dt { opacity: 0.65; }
+dd { margin: 0; }
+.plan { padding: 0; list-style: none; }
+.plan li { border-left: 3px solid transparent; padding: 0.4rem 0.6rem; border-radius: 4px; }
+.plan li.current { border-left-color: var(--accent); background: var(--soft); }
+button.line { display: block; width: 100%; text-align: start; border: 0; background: none; color: inherit; padding: 0; opacity: 1; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.8rem; opacity: 0.75; }
+.tag { font-weight: 600; color: var(--accent); }
+.state.ready { color: light-dark(#1d7a43, #6fd59a); }
+.state.failed, .reason { color: light-dark(#b3261e, #ff9a92); }

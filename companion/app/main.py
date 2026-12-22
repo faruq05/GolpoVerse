@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
@@ -25,6 +26,22 @@ from .speech.voice_router import VoiceRouter
 log = logging.getLogger(__name__)
 # A JSON-escaped character takes at most 6 bytes.
 MAX_BODY_BYTES = MAX_STORY_CHARS * 6 + 1000
+# The page may only run its own files and talk to this server.
+PAGE_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; media-src 'self' blob:; object-src 'none'; "
+                               "base-uri 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+}
+
+
+class PageFiles(StaticFiles):
+    """The built web page, with browser security headers."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers.update(PAGE_HEADERS)
+        return response
 
 
 def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None,
@@ -56,12 +73,15 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app.include_router(capabilities.router, prefix="/api/v1")
     app.include_router(narration.router, prefix="/api/v1")
     app.include_router(speech.router, prefix="/api/v1")
+    if (settings.web_dir / "index.html").is_file():
+        app.mount("/", PageFiles(directory=settings.web_dir, html=True), name="web")
+    origins = settings.allowed_origins + [f"http://{name}:{settings.port}" for name in ("127.0.0.1", "localhost")]
     # Added last runs first: Host check, Origin check, CORS, then the size limit.
     app.add_middleware(BodyLimit, max_bytes=MAX_BODY_BYTES)
-    app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
+    app.add_middleware(CORSMiddleware, allow_origins=origins,
                        allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"],
                        expose_headers=["X-StoryVoice-Voice", "X-StoryVoice-Ignored"])
-    app.add_middleware(OriginGuard, allowed_origins=settings.allowed_origins)
+    app.add_middleware(OriginGuard, allowed_origins=origins)
     # An unexpected Host header means DNS rebinding.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     return app

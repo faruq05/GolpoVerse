@@ -4,8 +4,8 @@ A local-first AI story reader that narrates Bengali and English text with contex
 delivery. Everything runs on your own PC. See [PROJECT.md](PROJECT.md) for the blueprint and
 [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for progress.
 
-**Current state:** Phases 0 to 3: the Companion plans a narration and speaks single lines.
-There is no web UI or browser extension yet.
+**Current state:** Phases 0 to 4: paste a story into the local web page and listen to it.
+There is no browser extension or installer yet.
 
 ## Run the Companion
 
@@ -14,6 +14,7 @@ Needs Windows 11, Python 3.12, and [Ollama](https://ollama.com/download) with a 
 ```powershell
 ollama pull qwen3.5:4b
 .\scripts\setup-speech.ps1
+.\scripts\start-app.ps1
 .\scripts\check-environment.ps1
 .\scripts\dev-start.ps1
 .\scripts\dev-stop.ps1
@@ -46,3 +47,13 @@ cd companion
 .venv\Scripts\python -m pytest              # no Ollama needed
 .venv\Scripts\python -m pytest -m ollama -s # sends one Bengali and one English passage to the model
 ```
+
+## The web page
+
+`scripts\start-app.ps1` builds it (Node.js 22 or newer), starts the Companion and opens it.
+Paste a story, press **Analyze**, then **Generate and play**. Playback starts with the first
+line while the rest is still being made. Speed, volume, pause, seek and previous or next line
+work at any time. Stop the Companion with `scripts\dev-stop.ps1`.
+
+For UI development: `cd web-ui`, `npm run dev` (with the Companion running), `npm test`. The dev
+server is a separate origin, so paste the token from the `auth_token` file when it asks.
