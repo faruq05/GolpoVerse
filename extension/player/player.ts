@@ -59,19 +59,21 @@ function statusText(lineCount: number, ready: number): string {
 
 function render(): void {
   const lines = linesOf();
+  const lineTotal = view?.total_lines || view?.lines.length || 0;
+  const words = view?.words ?? 0;
+  $("summary").textContent = lineTotal ? `This selection: ${lineTotal} ${lineTotal === 1 ? "line" : "lines"}, ${words} ${words === 1 ? "word" : "words"}.` : "";
   const total = totalSeconds(lines);
   const ready = lines.filter((line) => line.status === "ready").length;
   const seek = $<HTMLInputElement>("seek");
   const position = current >= 0 ? startOf(lines, current) + (audio.currentTime || 0) : 0;
   $("now").textContent = view && current >= 0 ? view.lines[current]?.source_text ?? "" : "";
-  $("status").textContent = trouble || versionWarning || statusText(lines.length, ready);
+  $("status").textContent = trouble || versionWarning || statusText(lineTotal, ready);
   $("play").textContent = audio.paused ? "Play" : "Pause";
   $<HTMLButtonElement>("stop").disabled = !running();
   $<HTMLButtonElement>("download").disabled = ready === 0;
   const pill = $("state");
   pill.dataset.state = view?.status ?? (trouble ? "error" : "idle");
   pill.textContent = view ? { queued: "Queued", running: "Making audio", completed: "Ready", cancelled: "Stopped", failed: "Failed" }[view.status] ?? view.status : trouble ? "Problem" : "Connecting";
-  const lineTotal = view?.lines.length ?? 0;
   $("lineCount").textContent = `${ready} of ${lineTotal}`;
   const lineBar = document.querySelector<HTMLElement>(".lines")!;
   lineBar.setAttribute("aria-valuemax", String(lineTotal));

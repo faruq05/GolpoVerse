@@ -157,3 +157,24 @@ def test_http_job_flow(tmp_path):
         assert client.get("/api/v1/jobs/nope", headers=headers).status_code == 404
         assert client.post("/api/v1/jobs", json={"text": "   "}, headers=headers).status_code == 422
         assert client.post("/api/v1/jobs", json={"text": "x"}).status_code == 401
+
+
+def test_selection_size_is_known_before_planning_starts():
+    from app.intelligence.segmenter import segment_text
+    from app.jobs.manager import job_view
+
+    text = "One sentence here.\n\nAnother one follows.\n\nAnd a third."
+
+    async def scenario():
+        manager = manager_with(planner_for([[seg(0, "One sentence here.")]]))
+        await manager.start()
+        try:
+            job = manager.create(text, "en", "female")
+            view = job_view(job)
+            assert view["total_lines"] == len(segment_text(text)) == 3
+            assert view["words"] == len(text.split())
+            await wait_for(manager, job.id, FINISHED)
+        finally:
+            await manager.stop()
+
+    asyncio.run(scenario())

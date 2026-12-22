@@ -20,6 +20,7 @@ from typing import Any
 import numpy as np
 
 from ..audio.processor import change_speed, trim_silence
+from ..intelligence.segmenter import segment_text
 from .cache import forget_job, save_line
 from ..ollama_client import OllamaError
 from ..schemas.narration import Character, NarrationPlan, NarrationSegment, StoryAnalysis
@@ -79,6 +80,8 @@ class Job:
     lines: list[Line] = field(default_factory=list)
     updated: float = 0.0
     task: asyncio.Task[None] | None = None
+    total_lines: int = 0  # lines the whole selection will make, known before planning starts
+    words: int = 0
 
 
 class JobManager:
@@ -113,7 +116,8 @@ class JobManager:
     def create(self, text: str, language: str, gender: str) -> Job:
         assert self._queue is not None, "start() must run first"
         self._evict()
-        job = Job(id=uuid.uuid4().hex, text=text, language=language, gender=gender)
+        job = Job(id=uuid.uuid4().hex, text=text, language=language, gender=gender,
+                  total_lines=len(segment_text(text)), words=len(text.split()))
         self._touch(job)
         self.jobs[job.id] = job
         self._queue.put_nowait(job.id)
@@ -288,6 +292,8 @@ def _line_view(job: Job, index: int, line: Line) -> dict[str, Any]:
 def job_view(job: Job) -> dict[str, Any]:
     return {
         "id": job.id,
+        "total_lines": job.total_lines,
+        "words": job.words,
         "status": job.status,
         "stage": job.stage,
         "done": job.done,

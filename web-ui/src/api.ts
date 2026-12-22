@@ -42,6 +42,8 @@ export interface JobView {
   warnings: string[];
   analysis: Analysis | null;
   lines: JobLine[];
+  total_lines?: number; // every line the selection will make
+  words?: number;
 }
 
 export class ApiError extends Error {
