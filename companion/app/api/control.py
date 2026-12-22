@@ -12,9 +12,10 @@ router = APIRouter(dependencies=[Depends(require_token)])
 
 @router.post("/cancel")
 async def cancel(request: Request) -> dict[str, bool]:
+    stopped_jobs = request.app.state.jobs.cancel_all()
     task = request.app.state.busy_task
-    if task is None or task.done():
-        request.app.state.busy_task = None
-        return {"cancelled": False}
-    task.cancel()
-    return {"cancelled": True}
+    if task is not None and not task.done():
+        task.cancel()
+        return {"cancelled": True}
+    request.app.state.busy_task = None
+    return {"cancelled": stopped_jobs > 0}

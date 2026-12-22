@@ -1,133 +1,133 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, type Capabilities, getCapabilities, getPlan, saveToken, speak, takeToken } from "./api";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  formatTime, type Gender, genderOf, LANGUAGE_NAMES, languageFor, type Line, padWav, type Plan, totalSeconds,
-} from "./story";
+  ApiError, type Analysis, type Capabilities, cancelJob, createJob, fetchAudio, getCapabilities, getJob, type JobView,
+  saveToken, takeToken,
+} from "./api";
+import { type Clip, type Gender, formatTime, LANGUAGE_NAMES, type Line, padWav, totalSeconds } from "./story";
 import { SPEEDS, usePlayer } from "./usePlayer";
 
 const MAX_CHARS = 20_000;
+const JOB_KEY = "storyvoice.job";
+const ACTIVE = new Set(["queued", "running"]);
 takeToken();
 
 export default function App() {
   const [text, setText] = useState("");
-  const [plan, setPlan] = useState<Plan | null>(null);
-  const [lines, setLines] = useState<Line[]>([]);
   const [language, setLanguage] = useState<"auto" | "bn" | "en">("auto");
   const [gender, setGender] = useState<Gender>("female");
-  const [busy, setBusy] = useState<"analysing" | "generating" | null>(null);
-  const [elapsed, setElapsed] = useState(0);
+  const [job, setJob] = useState<JobView | null>(null);
+  const [clips, setClips] = useState<Record<number, Clip>>({});
   const [error, setError] = useState("");
   const [status, setStatus] = useState<Capabilities | ApiError | null>(null);
   const [token, setToken] = useState("");
-  const task = useRef<AbortController | null>(null);
-  const linesRef = useRef<Line[]>([]);
-  const player = usePlayer(lines, busy === "generating");
+  const fetching = useRef(new Set<number>());
+  const current = useRef("");
 
-  const refresh = useCallback(() => {
-    getCapabilities().then(setStatus, (e: ApiError) => setStatus(e));
-  }, []);
+  const running = job !== null && ACTIVE.has(job.status);
+
+  const fail = (e: unknown) => setError(e instanceof Error ? e.message : String(e));
+
+  const forget = () => {
+    Object.values(clips).forEach((clip) => URL.revokeObjectURL(clip.url));
+    setClips({});
+    fetching.current.clear();
+  };
+
+  const refresh = () => getCapabilities().then(setStatus, (e: ApiError) => setStatus(e));
 
   useEffect(() => {
     refresh();
     const timer = setInterval(refresh, 8000);
     return () => clearInterval(timer);
-  }, [refresh]);
+  }, []);
 
+  // After a refresh, pick up the job this browser started.
   useEffect(() => {
-    if (!busy) return;
-    setElapsed(0);
-    const timer = setInterval(() => setElapsed((s) => s + 1), 1000);
-    return () => clearInterval(timer);
-  }, [busy]);
-
-  const put = (next: Line[]) => {
-    linesRef.current = next;
-    setLines(next);
-  };
-  const putLine = (at: number, line: Line) => put(linesRef.current.map((old, i) => (i === at ? line : old)));
-
-  const stop = () => {
-    task.current?.abort();
-    task.current = null;
-    setBusy(null);
-    put(linesRef.current.map((l) => (l.status === "generating" ? { status: "waiting" } : l)));
-  };
-
-  const discardAudio = () => {
-    stop();
-    player.reset();
-    linesRef.current.forEach((l) => l.status === "ready" && URL.revokeObjectURL(l.clip.url));
-    put(linesRef.current.map(() => ({ status: "waiting" })));
-  };
-
-  const editText = (value: string) => {
-    setText(value);
-    if (plan) {
-      discardAudio();
-      setPlan(null);
-      put([]);
+    const saved = localStorage.getItem(JOB_KEY);
+    if (saved) {
+      getJob(saved).then(setJob, (e) => {
+        if (e instanceof ApiError && e.status === 404) localStorage.removeItem(JOB_KEY);
+        else fail(e);
+      });
     }
-  };
+  }, []);
 
-  const fail = (e: unknown) => setError(e instanceof Error ? e.message : String(e));
+  // While the job runs, ask for its progress once a second.
+  useEffect(() => {
+    if (!job || !ACTIVE.has(job.status)) return;
+    const timer = window.setTimeout(() => {
+      getJob(job.id).then(setJob, (e) => {
+        if (e instanceof ApiError && e.status === 404) {
+          localStorage.removeItem(JOB_KEY);
+          setJob(null);
+        } else fail(e);
+      });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [job]);
+
+  // Download each line's audio once, as soon as the Companion has made it.
+  useEffect(() => {
+    if (!job) return;
+    const jobId = job.id;
+    current.current = jobId;
+    job.lines.forEach((line, index) => {
+      if (line.status !== "ready" || !line.audio_url || fetching.current.has(index)) return;
+      fetching.current.add(index);
+      fetchAudio(line.audio_url).then((wav) => {
+        if (current.current !== jobId) return;
+        const padded = padWav(wav, line.pause_before_ms, line.pause_after_ms);
+        const url = URL.createObjectURL(new Blob([padded.data], { type: "audio/wav" }));
+        setClips((previous) => ({ ...previous, [index]: { url, seconds: padded.seconds } }));
+      }, () => fetching.current.delete(index));
+    });
+  }, [job]);
+
+  const lines: Line[] = useMemo(() => (job?.lines ?? []).map((line, index): Line => {
+    if (line.status === "ready") {
+      const clip = clips[index];
+      if (clip) return { status: "ready", clip };
+      if (!line.audio_url) return { status: "failed", reason: "Audio was cleared from memory. Analyze the story again." };
+      return { status: "generating" };
+    }
+    if (line.status === "generating") return { status: "generating" };
+    if (line.status === "waiting") return { status: "waiting" };
+    return { status: line.status, reason: line.reason };
+  }), [job, clips]);
+
+  const player = usePlayer(lines, running);
+  const ready = lines.filter((line) => line.status === "ready").length;
+  const total = totalSeconds(lines);
 
   const analyse = async () => {
-    discardAudio();
     setError("");
-    setPlan(null);
-    put([]);
-    const controller = new AbortController();
-    task.current = controller;
-    setBusy("analysing");
     try {
-      const result = await getPlan(text, controller.signal);
-      put(result.segments.map(() => ({ status: "waiting" })));
-      setPlan(result);
+      if (job && running) await cancelJob(job.id);
+      forget();
+      player.reset();
+      const created = await createJob(text, language, gender);
+      localStorage.setItem(JOB_KEY, created.id);
+      setJob(created);
     } catch (e) {
-      if (!controller.signal.aborted) fail(e);
-    } finally {
-      if (task.current === controller) setBusy(null);
+      fail(e);
     }
   };
 
-  /** Make the audio that is still missing, in story order, and start playing with the first line. */
-  const generate = async () => {
-    if (!plan) return;
-    setError("");
-    const controller = new AbortController();
-    task.current = controller;
-    setBusy("generating");
-    player.setPlaying(true);
-    for (let i = 0; i < plan.segments.length && !controller.signal.aborted; i++) {
-      if (linesRef.current[i].status === "ready") continue;
-      const segment = plan.segments[i];
-      const spoken = languageFor(language, segment.language);
-      if (!spoken) {
-        putLine(i, { status: "skipped", reason: "Not Bangla or English. Choose a language to read it anyway." });
-        continue;
-      }
-      putLine(i, { status: "generating" });
-      try {
-        const wav = await speak({
-          text: segment.source_text,
-          language: spoken,
-          gender: genderOf(segment.speaker, plan.analysis.characters, gender),
-          emotion: segment.emotion,
-        }, controller.signal);
-        const padded = padWav(wav, segment.pause_before_ms, segment.pause_after_ms);
-        const url = URL.createObjectURL(new Blob([padded.data], { type: "audio/wav" }));
-        putLine(i, { status: "ready", clip: { url, seconds: padded.seconds } });
-      } catch (e) {
-        if (controller.signal.aborted) break;
-        putLine(i, { status: "failed", reason: e instanceof Error ? e.message : String(e) });
-        // Without a connection or a token every other line would fail the same way.
-        if (e instanceof ApiError && (e.status === 0 || e.status === 401)) {
-          fail(e);
-          break;
-        }
-      }
+  const stop = async () => {
+    if (!job) return;
+    try {
+      setJob(await cancelJob(job.id));
+    } catch (e) {
+      fail(e);
     }
-    if (task.current === controller) setBusy(null);
+  };
+
+  const startOver = async () => {
+    if (job && running) await cancelJob(job.id).catch(() => undefined);
+    forget();
+    player.reset();
+    localStorage.removeItem(JOB_KEY);
+    setJob(null);
   };
 
   const caps = status instanceof ApiError || status === null ? null : status;
@@ -141,9 +141,16 @@ export default function App() {
   }
   if (caps && !voice) problems.push(...caps.speech_engines.map((e) => `Voice not ready: ${e.problem}`));
 
-  const ready = lines.filter((l) => l.status === "ready").length;
-  const missing = lines.some((l) => l.status === "waiting" || l.status === "failed");
-  const total = totalSeconds(lines);
+  const statusText = (view: JobView): string => {
+    if (view.status === "queued") return "Waiting for the Companion to finish another story.";
+    if (view.status === "running") {
+      const parts = view.total ? ` (part ${view.done} of ${view.total})` : "";
+      return `${view.stage}${parts}. ${ready} of ${lines.length} lines ready.`;
+    }
+    if (view.status === "completed") return `Finished. ${ready} of ${lines.length} lines ready.`;
+    if (view.status === "cancelled") return `Stopped. ${ready} of ${lines.length} lines ready.`;
+    return `Failed: ${view.error}`;
+  };
 
   return (
     <main>
@@ -164,47 +171,48 @@ export default function App() {
       <section>
         <label htmlFor="story">Story</label>
         <textarea id="story" rows={10} maxLength={MAX_CHARS} value={text} dir="auto"
-          onChange={(e) => editText(e.target.value)} placeholder="Paste your story here" />
+          onChange={(e) => setText(e.target.value)} placeholder="Paste your story here" />
         <div className="row">
-          <button onClick={() => navigator.clipboard.readText().then(editText, () => setError("The browser did not allow reading the clipboard. Press Ctrl+V in the box."))}>Paste</button>
-          <button className="primary" onClick={analyse} disabled={!text.trim() || busy !== null || !caps}>Analyze</button>
-          {busy === "analysing" && <><span role="status">Reading the story… {formatTime(elapsed)}</span><button onClick={stop}>Cancel</button></>}
+          <button onClick={() => navigator.clipboard.readText().then(setText, () => setError("The browser did not allow reading the clipboard. Press Ctrl+V in the box."))}>Paste</button>
+          <label>Language
+            <select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)}>
+              <option value="auto">Automatic</option><option value="bn">Bangla</option><option value="en">English</option>
+            </select>
+          </label>
+          <label>Narrator
+            <select value={gender} onChange={(e) => setGender(e.target.value as Gender)}>
+              <option value="female">Female</option><option value="male">Male</option>
+            </select>
+          </label>
+          <button className="primary" onClick={analyse} disabled={!text.trim() || !caps}>Analyze</button>
           <span className="count">{text.length} / {MAX_CHARS}</span>
         </div>
+        <p className="hint">Language and narrator apply to the next Analyze.</p>
         {error && <p className="alert" role="alert">{error}</p>}
       </section>
 
-      {plan && (
+      {job && (
         <>
           <section>
             <h2>What the story is</h2>
-            <dl>
-              <dt>Language</dt><dd>{LANGUAGE_NAMES[plan.language]}</dd>
-              <dt>Premise</dt><dd dir="auto">{plan.analysis.premise || "Not found"}</dd>
-              <dt>Mood</dt><dd dir="auto">{plan.analysis.atmosphere || "Not found"}</dd>
-              <dt>Characters</dt>
-              <dd dir="auto">{plan.analysis.characters.map((c) => `${c.name} (${c.gender})`).join(", ") || "None found"}</dd>
-            </dl>
-            {plan.warnings.map((w) => <p key={w} className="alert">{w}</p>)}
+            {job.analysis ? (
+              <dl>
+                <dt>Language</dt><dd>{LANGUAGE_NAMES[languageOf(job)]}</dd>
+                <dt>Premise</dt><dd dir="auto">{job.analysis.premise || "Not found"}</dd>
+                <dt>Mood</dt><dd dir="auto">{job.analysis.atmosphere || "Not found"}</dd>
+                <dt>Characters</dt>
+                <dd dir="auto">{characterList(job.analysis)}</dd>
+              </dl>
+            ) : <p>Reading the story…</p>}
+            {job.warnings.map((w) => <p key={w} className="alert">{w}</p>)}
           </section>
 
           <section className="controls">
             <h2>Listen</h2>
             <div className="row">
-              <label>Language
-                <select value={language} onChange={(e) => { discardAudio(); setLanguage(e.target.value as typeof language); }}>
-                  <option value="auto">Automatic</option><option value="bn">Bangla</option><option value="en">English</option>
-                </select>
-              </label>
-              <label>Narrator
-                <select value={gender} onChange={(e) => { discardAudio(); setGender(e.target.value as Gender); }}>
-                  <option value="female">Female</option><option value="male">Male</option>
-                </select>
-              </label>
               <span>Voice: {voice?.name ?? "not ready"}</span>
-              {busy === "generating"
-                ? <button onClick={stop}>Stop generating</button>
-                : missing && <button className="primary" onClick={generate} disabled={!voice}>{ready ? "Generate the rest" : "Generate and play"}</button>}
+              {running && <button onClick={stop}>Stop</button>}
+              <button onClick={startOver}>Start over</button>
             </div>
 
             <audio ref={player.audio} onEnded={player.onEnded} onTimeUpdate={player.onTimeUpdate} />
@@ -231,8 +239,7 @@ export default function App() {
               <span>{formatTime(total / player.speed)}</span>
             </div>
             <p role="status">
-              {ready} of {lines.length} lines ready.
-              {busy === "generating" && ` Making audio, ${formatTime(elapsed)} so far.`}
+              {statusText(job)}
               {player.waiting && " Waiting for the next line."}
             </p>
           </section>
@@ -240,9 +247,8 @@ export default function App() {
           <section>
             <h2>Narration plan</h2>
             <ol className="plan">
-              {plan.segments.map((segment, i) => {
+              {job.lines.map((segment, i) => {
                 const line = lines[i];
-                if (!line) return null;
                 return (
                   <li key={segment.segment_id} className={i === player.index && ready ? "current" : ""}>
                     <button className="line" disabled={line.status !== "ready"} dir="auto"
@@ -265,4 +271,14 @@ export default function App() {
       )}
     </main>
   );
+}
+
+function languageOf(job: JobView): "bn" | "en" | "mixed" | "und" {
+  const detected = job.lines.map((line) => line.language);
+  if (detected.length === 0) return "und";
+  return detected.every((l) => l === detected[0]) ? detected[0] : "mixed";
+}
+
+function characterList(analysis: Analysis): string {
+  return analysis.characters.map((c) => `${c.name} (${c.gender})`).join(", ") || "None found";
 }

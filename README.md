@@ -4,7 +4,8 @@ A local-first AI story reader that narrates Bengali and English text with contex
 delivery. Everything runs on your own PC. See [PROJECT.md](PROJECT.md) for the blueprint and
 [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md) for progress.
 
-**Current state:** Phases 0 to 4: paste a story into the local web page and listen to it.
+**Current state:** Phases 0 to 5: paste a story into the local web page and listen to it. Work runs as
+background jobs that survive a page refresh (until the Companion restarts).
 There is no browser extension or installer yet.
 
 ## Run the Companion
@@ -27,6 +28,11 @@ ollama pull qwen3.5:4b
 | `POST http://127.0.0.1:8765/api/v1/analysis` | Bearer token | premise, characters, scene, emotional arc |
 | `POST http://127.0.0.1:8765/api/v1/plan` | Bearer token | the narration plan, line by line |
 | `POST http://127.0.0.1:8765/api/v1/speech` | Bearer token | one line spoken, as WAV |
+| `POST http://127.0.0.1:8765/api/v1/jobs` | Bearer token | start a story job (202) |
+| `GET http://127.0.0.1:8765/api/v1/jobs/{id}` | Bearer token | progress, plan and line states |
+| `POST http://127.0.0.1:8765/api/v1/jobs/{id}/cancel` | Bearer token | stop a job |
+| `GET http://127.0.0.1:8765/api/v1/jobs/{id}/lines/{n}/audio` | Bearer token | one line's audio, as WAV |
+| `POST http://127.0.0.1:8765/api/v1/cancel` | Bearer token | stop every job and the running request |
 
 ```powershell
 $token = Get-Content "$env:LOCALAPPDATA\StoryVoice\auth_token"

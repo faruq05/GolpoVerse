@@ -35,3 +35,9 @@
   any server; the page stores it in local storage and removes it from the address bar. It can
   still be seen by someone with access to your Windows account, as the token file can.
 - Story text is shown with React's escaping and is never stored by the page.
+
+## Jobs (Phase 5)
+
+- Job text is held only until planning starts, then dropped. Audio stays in memory only, never on disk.
+- Job ids are random 128-bit values; every job endpoint needs the token.
+- A story job runs one at a time, so the GPU is never shared between two stories.

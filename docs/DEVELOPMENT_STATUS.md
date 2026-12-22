@@ -4,7 +4,7 @@ Last updated: 2026-12-22
 
 ## Current phase
 
-Phases 0 to 4 are done. Phase 5 (streaming and audio pipeline) has not started.
+Phases 0 to 5 are done. Phase 6 (Chrome extension) has not started.
 
 ## Completed
 
@@ -29,11 +29,19 @@ narration plan, language and narrator choice, line-by-line generation with playb
 rest is made, speed, volume, pause, seek, previous and next line, stop, retry, model-readiness
 messages, `scripts/start-app.ps1`.
 
+**Phase 5:** background jobs (`app/jobs/manager.py`): one job at a time, planning and speech
+interleaved so the first line is ready after the first planned batch, per-line retry (3 attempts)
+with a failed line not stopping the job, cancel for queued and running jobs, audio kept in memory
+within a budget (`STORYVOICE_JOB_CACHE_MINUTES`, default 60) and finished jobs forgotten after
+`STORYVOICE_JOB_TTL_MINUTES` (default 120). The page starts a job, polls it once a second, downloads
+each line's audio as it is made, and resumes after a refresh. Progress is polled, not pushed:
+no WebSocket yet, which the blueprint allowed as an alternative.
+
 ## Remaining
 
-- **Owner:** try the page and judge the voices and controls.
-- Phase 5: background jobs, audio cache, progress events, cancellation on the server.
-- Phases 6 onwards (Chrome extension, installer, release).
+- **Owner:** try a long story and judge the wait and the voices.
+- Jobs are lost when the Companion restarts; no audio cache on disk yet.
+- Phase 6 (Chrome extension), then Phase 7 (installer) and Phase 8 (release).
 
 ## Files
 
@@ -72,7 +80,7 @@ messages, `scripts/start-app.ps1`.
 - One voice engine; speaker attribution and emotion choice are still weak (EVALUATION.md).
 - The Paste button and the dev server's page were not tried by hand.
 
-## Next exact task
+## Next exact task (after Phase 5)
 
 Phase 5, step 1: `POST /api/v1/jobs` with a background queue for planning and speech, then job
 status and segment audio endpoints.

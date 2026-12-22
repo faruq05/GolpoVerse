@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
+
 from pydantic import BaseModel
 
 from ..ollama_client import OllamaClient
-from ..schemas.narration import NarrationPlan, NarrationSegment, SegmentDirection
+from ..schemas.narration import NarrationPlan, NarrationSegment, SegmentDirection, StoryAnalysis
 from ..speech.language_detector import Detection, LanguageDetector, ScriptAndLangidDetector, document_language
 from .context_manager import StoryContext
 from .llm import InvalidReply, ask_json
@@ -52,7 +54,10 @@ async def _direct(client: OllamaClient, model: str, batch: list[tuple[int, Segme
 
 
 async def create_plan(client: OllamaClient, model: str, text: str,
-                      detector: LanguageDetector | None = None) -> NarrationPlan:
+                      detector: LanguageDetector | None = None,
+                      on_progress: Callable[[int, int], Awaitable[None]] | None = None,
+                      on_segments: Callable[[list[NarrationSegment], StoryAnalysis], Awaitable[None]] | None = None,
+) -> NarrationPlan:
     detector = detector or ScriptAndLangidDetector()
     segments = segment_text(text)
     detections = [detector.detect(s.text) for s in segments]
@@ -60,10 +65,13 @@ async def create_plan(client: OllamaClient, model: str, text: str,
     warnings: list[str] = []
     planned: list[NarrationSegment] = []
     index = 0
-    for section in split_sections(text, segments):
+    sections = split_sections(text, segments)
+    for section_no, section in enumerate(sections, 1):
         warning = await analyse_section(client, model, text[section[0].start:section[-1].end], context)
         if warning:
             warnings.append(warning)
+        if on_progress:
+            await on_progress(section_no, len(sections))
         numbered = [(index + i, segment) for i, segment in enumerate(section)]
         index += len(section)
         for at in range(0, len(numbered), BATCH):
@@ -74,6 +82,8 @@ async def create_plan(client: OllamaClient, model: str, text: str,
                 direction = directions.get(number) or SegmentDirection(index=number, confidence=0.0)
                 context.remember(direction)
                 planned.append(_to_segment(number, segment, direction, detections[number]))
+            if on_segments:
+                await on_segments(planned[-len(batch):], context.analysis)
     if any(d.language == "und" for d in detections):
         warnings.append("Some lines are not recognisably Bengali or English; no voice should be assumed for them")
     return NarrationPlan(language=document_language(detections), analysis=context.analysis,

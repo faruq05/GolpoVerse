@@ -1,39 +1,7 @@
-// Pure logic for the page: no React, no network.
+// Pure helpers for the page: timing and padding. No React, no network.
 
 export type Language = "bn" | "en" | "mixed" | "und";
 export type Gender = "female" | "male";
-
-export interface Character {
-  name: string;
-  gender: Gender | "unknown";
-  description: string;
-}
-
-export interface Segment {
-  segment_id: string;
-  source_text: string;
-  paragraph: number;
-  language: Language;
-  speaker: string;
-  emotion: string;
-  subtext: string;
-  delivery: string;
-  pause_before_ms: number;
-  pause_after_ms: number;
-}
-
-export interface Plan {
-  language: Language;
-  analysis: {
-    premise: string;
-    atmosphere: string;
-    scene: string;
-    emotional_arc: string;
-    characters: Character[];
-  };
-  segments: Segment[];
-  warnings: string[];
-}
 
 export const LANGUAGE_NAMES: Record<Language, string> = {
   bn: "Bangla",
@@ -44,28 +12,15 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 export const MAX_PAUSE_MS = 700;
 
-/** Characters speak in their own gender when the analysis knows it, else in the narrator's. */
-export function genderOf(speaker: string, characters: Character[], narrator: Gender): Gender {
-  const wanted = speaker.trim().toLowerCase();
-  if (!wanted || wanted === "narrator") return narrator;
-  // The planner may say "brother" where the analysis says "her brother".
-  const found = characters.find((c) => {
-    const name = c.name.trim().toLowerCase();
-    return name !== "" && c.gender !== "unknown" && (name.includes(wanted) || wanted.includes(name));
-  });
-  return found && found.gender !== "unknown" ? found.gender : narrator;
-}
-
-/** The language to speak a line in, or null when no voice may be assumed. */
-export function languageFor(choice: "auto" | "bn" | "en", detected: Language): Language | null {
-  if (choice !== "auto") return choice;
-  return detected === "und" ? null : detected;
-}
-
 export interface Clip {
   url: string;
   seconds: number;
 }
+
+export type Line =
+  | { status: "waiting" | "generating" }
+  | { status: "ready"; clip: Clip }
+  | { status: "failed" | "skipped"; reason: string };
 
 /** Add the planned silence around a 16-bit mono WAV, so playback needs no timers. */
 export function padWav(wav: ArrayBuffer, beforeMs: number, afterMs: number): { data: ArrayBuffer; seconds: number } {
@@ -84,11 +39,6 @@ export function padWav(wav: ArrayBuffer, beforeMs: number, afterMs: number): { d
   view.setUint32(40, data.byteLength - 44, true);
   return { data, seconds: (data.byteLength - 44) / 2 / rate };
 }
-
-export type Line =
-  | { status: "waiting" | "generating" }
-  | { status: "ready"; clip: Clip }
-  | { status: "failed" | "skipped"; reason: string };
 
 export const secondsOf = (line: Line) => (line.status === "ready" ? line.clip.seconds : 0);
 

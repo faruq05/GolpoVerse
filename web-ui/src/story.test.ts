@@ -1,27 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { genderOf, languageFor, type Line, locate, padWav, startOf, step, totalSeconds } from "./story";
+import { type Line, locate, padWav, startOf, step, totalSeconds } from "./story";
 
 const ready = (seconds: number): Line => ({ status: "ready", clip: { url: "blob:x", seconds } });
 const failed: Line = { status: "failed", reason: "no" };
 const waiting: Line = { status: "waiting" };
-
-describe("voices", () => {
-  const characters = [
-    { name: "her brother", gender: "male" as const, description: "" },
-    { name: "Rina", gender: "unknown" as const, description: "" },
-  ];
-  it("uses a character's gender when known, else the narrator's", () => {
-    expect(genderOf("brother", characters, "female")).toBe("male");
-    expect(genderOf("Rina", characters, "female")).toBe("female");
-    expect(genderOf("narrator", characters, "male")).toBe("male");
-    expect(genderOf("", characters, "female")).toBe("female");
-  });
-  it("never guesses a language for unsupported text", () => {
-    expect(languageFor("auto", "und")).toBeNull();
-    expect(languageFor("bn", "und")).toBe("bn");
-    expect(languageFor("auto", "mixed")).toBe("mixed");
-  });
-});
 
 describe("timeline", () => {
   const lines = [ready(2), failed, ready(3), waiting];

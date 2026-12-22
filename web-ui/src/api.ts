@@ -1,11 +1,47 @@
 // Calls to the Companion on the same origin. Story text never leaves this computer.
-import type { Gender, Language, Plan } from "./story";
+import type { Gender, Language } from "./story";
 
 const TOKEN_KEY = "storyvoice.token";
 
 export interface Capabilities {
   ollama: { reachable: boolean; configured_model: string; configured_model_available: boolean };
   speech_engines: { name: string; ready: boolean; problem: string | null }[];
+}
+
+export interface Analysis {
+  premise: string;
+  atmosphere: string;
+  scene: string;
+  emotional_arc: string;
+  characters: { name: string; gender: string; description: string }[];
+}
+
+export interface JobLine {
+  segment_id: string;
+  source_text: string;
+  language: Language;
+  speaker: string;
+  emotion: string;
+  delivery: string;
+  pause_before_ms: number;
+  pause_after_ms: number;
+  status: "waiting" | "generating" | "ready" | "failed" | "skipped";
+  reason: string;
+  audio_url: string | null;
+}
+
+export interface JobView {
+  id: string;
+  status: "queued" | "running" | "completed" | "failed" | "cancelled";
+  stage: string;
+  done: number;
+  total: number;
+  language: string;
+  gender: string;
+  error: string;
+  warnings: string[];
+  analysis: Analysis | null;
+  lines: JobLine[];
 }
 
 export class ApiError extends Error {
@@ -28,20 +64,14 @@ export function saveToken(token: string): void {
   localStorage.setItem(TOKEN_KEY, token.trim());
 }
 
-async function call(path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
+async function request(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response;
   try {
-    response = await fetch(`/api/v1${path}`, {
-      method: body === undefined ? "GET" : "POST",
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY) ?? ""}`,
-        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal,
+    response = await fetch(path, {
+      ...init,
+      headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY) ?? ""}`, ...(init.headers ?? {}) },
     });
-  } catch (error) {
-    if (signal?.aborted) throw error;
+  } catch {
     throw new ApiError(0, "Cannot reach the Companion. Is it running?");
   }
   if (!response.ok) {
@@ -51,29 +81,22 @@ async function call(path: string, body?: unknown, signal?: AbortSignal): Promise
   return response;
 }
 
-export const getCapabilities = async (): Promise<Capabilities> => (await call("/capabilities")).json();
+const api = (path: string, init?: RequestInit) => request(`/api/v1${path}`, init);
+const postJson = (body: unknown): RequestInit => ({
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
 
-export const getPlan = async (text: string, signal: AbortSignal): Promise<Plan> =>
-  (await call("/plan", { text }, signal)).json();
+export const getCapabilities = async (): Promise<Capabilities> => (await api("/capabilities")).json();
 
-export interface SpeechInput {
-  text: string;
-  language: Language;
-  gender: Gender;
-  emotion: string;
-}
+export const createJob = async (text: string, language: string, gender: Gender): Promise<JobView> =>
+  (await api("/jobs", postJson({ text, language, gender }))).json();
 
-/** One line at a time: while the Companion is busy (429), wait and try again. */
-export async function speak(input: SpeechInput, signal: AbortSignal): Promise<ArrayBuffer> {
-  // The speech endpoint takes "auto" for mixed text and works it out itself.
-  const language = input.language === "mixed" ? "auto" : input.language;
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await (await call("/speech", { ...input, language }, signal)).arrayBuffer();
-    } catch (error) {
-      if (!(error instanceof ApiError && error.status === 429) || attempt >= 60) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      signal.throwIfAborted();
-    }
-  }
-}
+export const getJob = async (id: string): Promise<JobView> => (await api(`/jobs/${id}`)).json();
+
+export const cancelJob = async (id: string): Promise<JobView> =>
+  (await api(`/jobs/${id}/cancel`, { method: "POST" })).json();
+
+/** audio_url is the full path the Companion gave for one line. */
+export const fetchAudio = async (url: string): Promise<ArrayBuffer> => (await request(url)).arrayBuffer();

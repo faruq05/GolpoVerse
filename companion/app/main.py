@@ -14,8 +14,10 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .api import capabilities, control, health, narration, speech
+from .api import capabilities, control, health, jobs, narration, speech
 from .config import HOST, Settings, get_settings
+from .intelligence.narration_planner import create_plan
+from .jobs.manager import JobManager
 from .logging_config import configure_logging
 from .ollama_client import OllamaClient, OllamaError
 from .schemas.requests import MAX_STORY_CHARS
@@ -45,7 +47,7 @@ class PageFiles(StaticFiles):
 
 
 def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None,
-               voices: VoiceRouter | None = None) -> FastAPI:
+               voices: VoiceRouter | None = None, job_manager: JobManager | None = None) -> FastAPI:
     settings = settings or get_settings()
 
     @asynccontextmanager
@@ -57,12 +59,22 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
         app.state.ollama = ollama or OllamaClient(settings.ollama_url)
         app.state.voices = voices or VoiceRouter(
             [SvaraAdapter(app.state.ollama, settings.speech_model, settings.decoder_path)])
+
+        async def plan(text, on_progress, on_segments):
+            return await create_plan(app.state.ollama, settings.llm_model, text,
+                                     on_progress=on_progress, on_segments=on_segments)
+
+        app.state.jobs = job_manager or JobManager(
+            app.state.voices, plan, app.state.llm_lock,
+            cache_samples=settings.job_cache_minutes * 60 * 24_000, ttl_seconds=settings.job_ttl_minutes * 60)
+        await app.state.jobs.start()
         try:
             log.info("Ollama %s reachable", await app.state.ollama.version())
         except OllamaError as error:
             log.warning("Starting without Ollama: %s", error)
         log.info("Companion %s ready", __version__)
         yield
+        await app.state.jobs.stop()
         await app.state.ollama.aclose()
         log.info("Companion stopped")
 
@@ -74,6 +86,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app.include_router(capabilities.router, prefix="/api/v1")
     app.include_router(narration.router, prefix="/api/v1")
     app.include_router(speech.router, prefix="/api/v1")
+    app.include_router(jobs.router, prefix="/api/v1")
     app.include_router(control.router, prefix="/api/v1")
     if (settings.web_dir / "index.html").is_file():
         app.mount("/", PageFiles(directory=settings.web_dir, html=True), name="web")

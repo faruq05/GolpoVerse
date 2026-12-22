@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     # page is always allowed.
     allowed_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
     log_level: str = "INFO"
+    job_cache_minutes: int = Field(60, ge=1, le=600)  # audio kept in memory, across all jobs
+    job_ttl_minutes: int = Field(120, ge=5, le=1440)  # finished jobs are forgotten after this
 
     @property
     def decoder_path(self) -> Path:
