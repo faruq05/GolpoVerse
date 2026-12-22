@@ -22,6 +22,7 @@ from app.audio.processor import change_speed, pause, to_wav, trim_silence  # noq
 from app.config import get_settings  # noqa: E402
 from app.ollama_client import OllamaClient  # noqa: E402
 from app.speech.adapters.base import SpeechRequest  # noqa: E402
+from app.speech.delivery import speaking_speed, voiced_emotion  # noqa: E402
 from app.speech.adapters.svara import SvaraAdapter  # noqa: E402
 
 
@@ -49,9 +50,11 @@ async def main(plan_path: str, narrator: str = "female", speed: str = "1.0") -> 
                 continue
             gender = gender_of(segment["speaker"], genders, narrator)
             result = await adapter.synthesize(SpeechRequest(
-                segment["source_text"], segment["language"], gender, segment["emotion"]))
+                segment["source_text"], segment["language"], gender,
+                voiced_emotion(segment["emotion"], segment["intensity"])))
             rate = result.sample_rate
-            audio = change_speed(trim_silence(result.audio, rate), rate, factor)
+            own = speaking_speed(segment["pace"], segment["emotion"], segment["intensity"])
+            audio = change_speed(trim_silence(result.audio, rate), rate, factor * own)
             pieces += [pause(rate, segment["pause_before_ms"], factor), audio,
                        pause(rate, segment["pause_after_ms"], factor)]
             print(f"{segment['segment_id']} {result.voice} {segment['emotion']} {audio.size / rate:.1f}s", flush=True)

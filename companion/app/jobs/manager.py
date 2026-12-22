@@ -19,11 +19,13 @@ from typing import Any
 
 import numpy as np
 
-from ..audio.processor import trim_silence
+from ..audio.processor import change_speed, trim_silence
 from .cache import forget_job, save_line
 from ..ollama_client import OllamaError
 from ..schemas.narration import Character, NarrationPlan, NarrationSegment, StoryAnalysis
 from ..speech.adapters.base import SpeechError, SpeechRequest
+from ..speech.delivery import speaking_speed, voiced_emotion
+from ..speech.text import speakable
 from ..speech.voice_router import UnsupportedLanguage, VoiceRouter
 
 log = logging.getLogger(__name__)
@@ -194,13 +196,19 @@ class JobManager:
             line.status = "skipped"
             line.reason = "Not Bangla or English. Choose a language to read it anyway."
             return
+        if not speakable(segment.source_text, spoken):
+            line.status, line.reason = "skipped", "Nothing to read aloud in this line"
+            self._touch(job)
+            return
         gender = gender_for(segment.speaker, analysis.characters, job.gender)
+        emotion = voiced_emotion(segment.emotion, segment.intensity)
+        speed = speaking_speed(segment.pace, segment.emotion, segment.intensity)
         line.status = "generating"
         self._touch(job)
         for attempt in range(1, SEGMENT_ATTEMPTS + 1):
             try:
                 adapter = await self.voices.route(spoken)
-                result = await adapter.synthesize(SpeechRequest(segment.source_text, spoken, gender, segment.emotion))
+                result = await adapter.synthesize(SpeechRequest(segment.source_text, spoken, gender, emotion))
             except UnsupportedLanguage as error:
                 line.status, line.reason = "skipped", str(error)
                 return
@@ -209,7 +217,8 @@ class JobManager:
                 log.warning("Line %s, attempt %d failed: %s", segment.segment_id, attempt, error)
                 await asyncio.sleep(self.retry_delay * attempt)
                 continue
-            line.pcm = _to_pcm(trim_silence(result.audio, result.sample_rate))
+            audio = trim_silence(result.audio, result.sample_rate)
+            line.pcm = _to_pcm(change_speed(audio, result.sample_rate, speed))
             line.rate = result.sample_rate
             line.status, line.reason = "ready", ""
             self._touch(job)

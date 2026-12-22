@@ -53,6 +53,27 @@ the real Companion (job of two lines finished, Play moved the time forward, Test
 reported a match). Not done: loading the unpacked extension in Chrome itself, which this machine
 could not do (see Known limitations).
 
+## Expressive narration (added during Phase 6)
+
+Done:
+
+- Speech-ready text (`app/speech/text.py`, `numbers.py`), separate from the displayed text: markup,
+  links, citation marks and decorative lines are left out; Dr., Mr., e.g. and similar, money, percent,
+  clock times and years after "in/since/by" are spelled for English; currency, percent and times get
+  Bengali words. Colons, semicolons, dashes and ellipses become pauses.
+- Delivery (`app/speech/delivery.py`): emotion tag only at intensity 0.35 or more, pace applied to the
+  audio (0.9 to 1.1), pauses adjusted to how each line ends and to paragraph ends.
+- The planner prompt asks for emotion from context, subtext and sarcasm.
+
+What svara cannot do: pitch, emphasis, style, more than four emotion tags (happy, sad, anger, fear),
+or distinct voices per character beyond male and female. Tense, sarcastic and tender lines get no tag.
+
+Remaining: Bengali numbers in words, word-level handling of mixed Bengali and English, a softer
+delivery for thoughts, a longer expressive test set (long stories with changing emotions).
+
+Tests: 91 Python tests pass. Two sample stories were planned and rendered with the local models.
+Nobody has judged the audio by ear yet.
+
 ## Remaining
 
 - **Owner:** try a long story and judge the wait and the voices.

@@ -11,8 +11,8 @@ from typing import Any, Protocol
 import numpy as np
 
 from ...ollama_client import OllamaClient, OllamaError, has_model
-from .base import SpeechError, SpeechRequest, SpeechResult
 from ..text import speakable
+from .base import SpeechError, SpeechRequest, SpeechResult
 
 log = logging.getLogger(__name__)
 
@@ -87,10 +87,13 @@ class SvaraAdapter:
     async def synthesize(self, request: SpeechRequest) -> SpeechResult:
         voice = f"{VOICE_LANGUAGES[request.language]} ({request.gender.title()})"
         tag = TAGS.get(request.emotion, "")
-        text = f"{speakable(request.text)} {tag}".strip()
+        spoken = speakable(request.text, request.language)
+        if not spoken:
+            raise SpeechError("There is nothing to read aloud in this line")
+        text = f"{spoken} {tag}".strip()
         prompt = f"<custom_token_3><|audio|>{voice}: {text}<custom_token_4><|eot_id|><custom_token_5><custom_token_1>"
         ignored = () if tag or request.emotion == "neutral" else (f"emotion:{request.emotion}",)
-        audio = await self._best_take(prompt, len(request.text))
+        audio = await self._best_take(prompt, len(spoken))
         return SpeechResult(audio, SAMPLE_RATE, voice, ignored)
 
     async def _best_take(self, prompt: str, characters: int) -> np.ndarray:
