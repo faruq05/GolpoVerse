@@ -82,5 +82,5 @@ no WebSocket yet, which the blueprint allowed as an alternative.
 
 ## Next exact task (after Phase 5)
 
-Phase 5, step 1: `POST /api/v1/jobs` with a background queue for planning and speech, then job
-status and segment audio endpoints.
+Phase 6, step 1: a Chrome Manifest V3 extension that sends selected text to the Companion
+with the token and plays the result.
