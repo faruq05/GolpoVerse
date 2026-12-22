@@ -4,7 +4,7 @@ Last updated: 2026-12-22
 
 ## Current phase
 
-Phases 0, 1 and 2 are done. Phase 3 (speech adapters and voice router) has not started.
+Phases 0 to 3 are done. Phase 4 (web UI) has not started.
 
 ## Completed
 
@@ -19,14 +19,17 @@ planning with validation and at most 3 attempts, `POST /api/v1/analysis` and
 `POST /api/v1/plan`, request size limit, one story at a time, sample plans and
 [evaluation notes](EVALUATION.md).
 
-**Voice:** the owner chose svara-TTS as the main voice. It is not integrated into the
-Companion yet; `model-benchmarks/render_plan.py` reads a plan aloud for evaluation.
+**Phase 3:** speech adapter interface, svara adapter (Ollama plus ONNX decoder on the GPU,
+emotion tags, retry for over-long takes), voice router, language and male/female choice,
+speed control, silence trimming, `POST /api/v1/speech`, speech status in capabilities,
+`scripts/setup-speech.ps1`.
 
 ## Remaining
 
-- **Owner:** listen to the two story recordings.
-- Phase 3: svara adapter, fallback voices, voice router, language and male/female choice.
-- Phases 4 onwards.
+- **Owner:** check the speed samples.
+- Phase 4: web UI. The owner asked for audio controls: speed, volume, pause and resume,
+  seek and line skipping.
+- Phases 5 onwards.
 
 ## Files
 
@@ -37,38 +40,33 @@ Companion yet; `model-benchmarks/render_plan.py` reads a plan aloud for evaluati
 
 ## Commands run
 
-- `python -m pytest`, `python -m pytest -m ollama -s`
-- `python plan_samples.py`, `python render_plan.py ../docs/samples/plan_{bn,en}.json`
-- `scripts\dev-start.ps1`, `dev-stop.ps1`; Phase 0 benchmark commands as before
+- `scripts\setup-speech.ps1`, `dev-start.ps1`, `dev-stop.ps1`
+- `python -m pytest`, `python render_plan.py PLAN.json female 1.25`
 
 ## Tests passed
 
-- 58 unit and API tests.
-- `POST /api/v1/plan` against the running Companion and the real model.
+- 69 unit and API tests.
+- `POST /api/v1/speech` against the running Companion, decoder on DirectML.
 
 ## Tests failed
 
-- None of the automated tests. Model misses are in [EVALUATION.md](EVALUATION.md).
+- None of the automated tests.
 
 ## Bugs found and solved
 
-- The model left optional plan fields empty, so every speaker was `narrator`: all fields are
-  now required in the schema sent to it.
-- The emotion was chosen before the subtext was written: field order changed.
-- Sentences inside one quote were split apart: quotes are now kept whole.
-- svara ran away on one line: retry guard in `render_plan.py`.
+- Audio decoding on the CPU took about half as long as the audio itself: moved to the GPU.
+- Long planned pauses and silent clip ends made narration drag: capped and trimmed.
 
 ## Known limitations
 
-- No speech in the Companion, web UI or extension yet.
-- Stories are limited to 20,000 characters and the request blocks until the plan is ready
-  (about 35 s for a short story once the model is loaded). Background jobs are Phase 5.
-- No rate limit beyond one story at a time.
-- Speaker attribution is weak; see EVALUATION.md.
-- svara is slower than real time on this GPU.
-- A first model load can take over 4 minutes.
+- svara is still slower than real time; only one line at a time through the API.
+- svara has emotion tags for happy, sad, anger and fear only; pace, intensity and emphasis
+  from the plan are not applied.
+- One voice engine. If it is missing there is no fallback, and the API says why.
+- Speaker attribution in plans is weak; see EVALUATION.md.
+- No web UI or extension yet.
 
 ## Next exact task
 
-Phase 3, step 1: the TTS adapter interface in `companion/app/speech/adapters/`, then the svara
-adapter (Ollama plus SNAC) with the too-long-take guard from `model-benchmarks/render_plan.py`.
+Phase 4, step 1: create `web-ui/` with React and Vite, decide how it receives the API token,
+then the story box and Analyze button against `POST /api/v1/plan`.

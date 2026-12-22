@@ -17,10 +17,10 @@ def fake_ollama(request: httpx.Request) -> httpx.Response:
     return httpx.Response(404)
 
 
-def make_client(tmp_path, handler=fake_ollama) -> TestClient:
+def make_client(tmp_path, handler=fake_ollama, voices=None) -> TestClient:
     settings = Settings(data_dir=tmp_path)
     ollama = OllamaClient(settings.ollama_url, transport=httpx.MockTransport(handler))
-    return TestClient(create_app(settings, ollama), base_url="http://127.0.0.1:8765")
+    return TestClient(create_app(settings, ollama, voices), base_url="http://127.0.0.1:8765")
 
 
 @pytest.fixture

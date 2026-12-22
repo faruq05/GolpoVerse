@@ -13,19 +13,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .api import capabilities, health, narration
+from .api import capabilities, health, narration, speech
 from .config import HOST, Settings, get_settings
 from .logging_config import configure_logging
 from .ollama_client import OllamaClient, OllamaError
 from .schemas.requests import MAX_STORY_CHARS
 from .security import BodyLimit, OriginGuard, load_or_create_token
+from .speech.adapters.svara import SvaraAdapter
+from .speech.voice_router import VoiceRouter
 
 log = logging.getLogger(__name__)
 # A JSON-escaped character takes at most 6 bytes.
 MAX_BODY_BYTES = MAX_STORY_CHARS * 6 + 1000
 
 
-def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, ollama: OllamaClient | None = None,
+               voices: VoiceRouter | None = None) -> FastAPI:
     settings = settings or get_settings()
 
     @asynccontextmanager
@@ -34,6 +37,8 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
         app.state.llm_lock = asyncio.Lock()
         app.state.auth_token = load_or_create_token(settings.data_dir)
         app.state.ollama = ollama or OllamaClient(settings.ollama_url)
+        app.state.voices = voices or VoiceRouter(
+            [SvaraAdapter(app.state.ollama, settings.speech_model, settings.decoder_path)])
         try:
             log.info("Ollama %s reachable", await app.state.ollama.version())
         except OllamaError as error:
@@ -50,10 +55,12 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(capabilities.router, prefix="/api/v1")
     app.include_router(narration.router, prefix="/api/v1")
+    app.include_router(speech.router, prefix="/api/v1")
     # Added last runs first: Host check, Origin check, CORS, then the size limit.
     app.add_middleware(BodyLimit, max_bytes=MAX_BODY_BYTES)
     app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
-                       allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
+                       allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"],
+                       expose_headers=["X-StoryVoice-Voice", "X-StoryVoice-Ignored"])
     app.add_middleware(OriginGuard, allowed_origins=settings.allowed_origins)
     # An unexpected Host header means DNS rebinding.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])

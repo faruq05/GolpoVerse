@@ -22,6 +22,6 @@ over the 12 corpus passages is in `model-benchmarks/results/plan_corpus.json`.
 - `tense` is over-used in the English sample.
 - Character gender comes from the model's analysis and can be `unknown`.
 - svara sometimes drags: one short English line came out 24.9 s long. `render_plan.py` retries
-  with another seed when a take is far too long. The Phase 3 adapter needs the same guard.
+  with another seed when a take is far too long. The svara adapter now has that guard.
 - svara has tags only for happy, sad, anger and fear. `tense`, `tender` and `sarcastic` are read
   untagged, and pace, intensity and emphasis are not applied.

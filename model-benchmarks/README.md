@@ -28,5 +28,5 @@ eSpeak NG can be unpacked without installing it:
 
 - `svara-tts-v1.Q4_K_M.gguf` from `mradermacher/svara-tts-v1-GGUF`, registered with a Modelfile
   holding `FROM <file>`, `TEMPLATE {{ .Prompt }}` and `PARAMETER stop <custom_token_2>`:
-  `ollama create svara-v1-test -f Modelfile`.
+  `ollama create storyvoice-svara -f Modelfile`.
 - `config.json` and `pytorch_model.bin` from `hubertsiuzdak/snac_24khz` in `.models/expressive/snac/`.

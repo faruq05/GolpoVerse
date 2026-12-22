@@ -86,6 +86,24 @@ Indic Parler-TTS was not tested: its download needs a Hugging Face login and acc
 terms. Orpheus Bangla (`asif00`) was not tested: its card calls it a proof of concept trained on
 955 clips and not for production.
 
+## Speed (Phase 3)
+
+Where the time went for svara, per second of audio:
+
+| Step | Before | After |
+| --- | --- | --- |
+| Speech tokens (Ollama, GPU, 63 to 69 tokens/s; 82 needed for real time) | about 1.25 s | unchanged |
+| Audio decoding | 0.4 to 0.65 s (PyTorch, CPU) | about 0.03 s (ONNX, DirectML) |
+
+Synthesis is now about 1.5 times the audio length on the two sample stories, including pauses
+and retries. It is still slower than real time, so playback needs a head start (Phase 5).
+Listening time also shrank: silence at clip ends is trimmed and planned pauses are capped at
+0.7 s (the Bengali sample went from 48 s to 34 s). Speed 0.6x to 1.8x is applied afterwards
+without changing pitch.
+
+tiny-swara and Kokoro are not wired in as backups: they cannot express emotion, and Kokoro is
+no faster than svara here (its ONNX model does not run on DirectML).
+
 ## Candidates not run
 
 | Candidate | Why |

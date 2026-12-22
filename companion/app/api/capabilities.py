@@ -2,8 +2,9 @@ import logging
 
 from fastapi import APIRouter, Depends, Request
 
+from ..audio.processor import MAX_SPEED, MIN_SPEED
 from ..ollama_client import OllamaClient, OllamaError, has_model
-from ..schemas.responses import CapabilitiesResponse, OllamaStatus
+from ..schemas.responses import CapabilitiesResponse, OllamaStatus, SpeechEngine
 from ..security import require_token
 
 router = APIRouter(dependencies=[Depends(require_token)])
@@ -27,5 +28,14 @@ async def capabilities(request: Request) -> CapabilitiesResponse:
     except OllamaError as error:
         log.warning("%s", error)
         ollama = OllamaStatus(reachable=False, configured_model=model)
-    # Report only what exists: speech engines arrive in Phase 3.
-    return CapabilitiesResponse(ollama=ollama, target_languages=["bn", "en"], story_analysis=ollama.configured_model_available, speech_engines=[])
+    engines = []
+    for adapter in request.app.state.voices.adapters:
+        problem = await adapter.problem()
+        engines.append(SpeechEngine(
+            name=adapter.name, ready=problem is None, problem=problem, languages=sorted(adapter.languages),
+            genders=list(adapter.genders), emotions=list(adapter.emotions),
+        ))
+    return CapabilitiesResponse(
+        ollama=ollama, target_languages=["bn", "en"], story_analysis=ollama.configured_model_available,
+        speech_engines=engines, speed_range=(MIN_SPEED, MAX_SPEED),
+    )

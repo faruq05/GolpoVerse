@@ -22,6 +22,9 @@ if (-not (Test-Path $python)) {
 }
 
 New-Item -ItemType Directory -Force $dataDir | Out-Null
+# Use the repository's git-ignored model folder when it is there.
+$repoModels = Join-Path (Split-Path $PSScriptRoot -Parent) ".models"
+if (-not $env:STORYVOICE_MODEL_DIR -and (Test-Path (Join-Path $repoModels "snac"))) { $env:STORYVOICE_MODEL_DIR = $repoModels }
 $process = Start-Process $python -ArgumentList "-m", "app.main" -WorkingDirectory $companion -WindowStyle Hidden -PassThru
 Set-Content -Path $pidFile -Value $process.Id -Encoding ascii
 

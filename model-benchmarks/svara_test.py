@@ -1,6 +1,6 @@
 """Feasibility test for svara-TTS v1: Orpheus-style speech tokens from Ollama, decoded with SNAC.
 
-Setup: `ollama create svara-v1-test` from the svara-tts-v1 Q4_K_M GGUF, and the
+Setup: `ollama create storyvoice-svara` from the svara-tts-v1 Q4_K_M GGUF, and the
 hubertsiuzdak/snac_24khz files in ../.models/expressive/snac/.
 Usage: python svara_test.py
 """
@@ -19,7 +19,7 @@ from snac import SNAC
 
 from tts_benchmark import AUDIO, HERE, MODELS, write_wav
 
-MODEL = "svara-v1-test"
+MODEL = "storyvoice-svara"
 RATE = 24000
 
 

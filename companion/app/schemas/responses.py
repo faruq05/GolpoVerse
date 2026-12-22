@@ -19,8 +19,18 @@ class OllamaStatus(BaseModel):
     configured_model_available: bool = False
 
 
+class SpeechEngine(BaseModel):
+    name: str
+    ready: bool
+    problem: str | None = None
+    languages: list[str]
+    genders: list[str]
+    emotions: list[str]
+
+
 class CapabilitiesResponse(BaseModel):
     ollama: OllamaStatus
     target_languages: list[str]
     story_analysis: bool
-    speech_engines: list[str]
+    speech_engines: list[SpeechEngine]
+    speed_range: tuple[float, float]

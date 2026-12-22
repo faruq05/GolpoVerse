@@ -27,9 +27,15 @@ class Settings(BaseSettings):
     data_dir: Path = Field(default_factory=default_data_dir)
     ollama_url: str = "http://127.0.0.1:11434"
     llm_model: str = "qwen3.5:4b"
+    speech_model: str = "storyvoice-svara"
+    model_dir: Path | None = None  # speech model files; defaults to <data_dir>/models
     # Browser origins that may call the API. The Vite dev server for the future web UI.
     allowed_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
     log_level: str = "INFO"
+
+    @property
+    def decoder_path(self) -> Path:
+        return (self.model_dir or self.data_dir / "models") / "snac" / "decoder_model.onnx"
 
     @field_validator("ollama_url")
     @classmethod

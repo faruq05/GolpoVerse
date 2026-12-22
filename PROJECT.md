@@ -102,6 +102,8 @@ The first working milestone is a local web application:
 -   Play the audio in a web player.
 -   Support play, pause, resume, stop, seek, speed, and segment
     navigation.
+-   Audio controls (owner request): speaking speed, volume, pause and
+    resume, seek and line skipping.
 -   Display the narration plan for inspection and debugging.
 
 The MVP should initially support Bengali and English. It should identify

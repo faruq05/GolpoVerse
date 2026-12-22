@@ -20,7 +20,8 @@ def test_capabilities_reports_ollama(client, auth):
     assert body["ollama"]["reachable"] is True
     assert body["ollama"]["configured_model_available"] is True
     assert body["story_analysis"] is True
-    assert body["speech_engines"] == []
+    assert [e["ready"] for e in body["speech_engines"]] == [False]
+    assert body["speed_range"] == [0.6, 1.8]
 
 
 def test_capabilities_when_ollama_is_down(tmp_path):

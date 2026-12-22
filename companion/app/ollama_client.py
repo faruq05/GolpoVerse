@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
 import httpx
@@ -9,6 +10,12 @@ import httpx
 
 class OllamaError(RuntimeError):
     """Ollama is unreachable or returned something unusable."""
+
+
+@dataclass(frozen=True)
+class RawReply:
+    text: str
+    cut_off: bool  # stopped by the token limit, not by the model
 
 
 class OllamaClient:
@@ -76,6 +83,17 @@ class OllamaClient:
             return str(body["message"]["content"])
         except (KeyError, TypeError) as error:
             raise OllamaError("Ollama chat reply had no content") from error
+
+    async def generate_raw(self, model: str, prompt: str, options: dict[str, Any],
+                           timeout: float = 600.0) -> RawReply:
+        """Complete a prompt exactly as written, without a chat template (used by speech models)."""
+        body = await self._request(
+            "POST",
+            "/api/generate",
+            json={"model": model, "prompt": prompt, "raw": True, "stream": False, "options": options},
+            timeout=timeout,
+        )
+        return RawReply(str(body.get("response", "")), body.get("done_reason") == "length")
 
 
 def has_model(installed: list[str], wanted: str) -> bool:
