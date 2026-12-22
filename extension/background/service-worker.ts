@@ -39,7 +39,7 @@ export async function listen(selection: string): Promise<void> {
 async function openPlayer(values: Record<string, string>): Promise<void> {
   const params = new URLSearchParams(values);
   await chrome.windows.create({
-    url: chrome.runtime.getURL(`player.html?${params}`),
+    url: chrome.runtime.getURL(`player/player.html?${params}`),
     type: "popup",
     width: 460,
     height: 400,
