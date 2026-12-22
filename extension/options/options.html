@@ -20,8 +20,11 @@
     <h1>StoryVoice</h1>
     <p>Start the Companion with <code>scripts\start-app.ps1</code>, then copy its token from <code>%LOCALAPPDATA%\StoryVoice\auth_token</code> into the box below.</p>
     <label for="token">Companion token</label>
-    <p class="hint">Open <code>%LOCALAPPDATA%\StoryVoice\auth_token</code> in Notepad, press Ctrl+A and Ctrl+C, then click the box below, press Ctrl+A and Ctrl+V.</p>
+    <p class="hint"><strong>Easiest:</strong> click <em>Choose token file</em> and pick <code>auth_token</code> from <code>%LOCALAPPDATA%\StoryVoice</code>. The page reads the token from the file, so nothing is copied by hand.</p>
+    <input id="tokenFile" type="file" accept="*" />
+    <p class="hint">Or paste it: copy the file's contents, then paste into the box.</p>
     <input id="token" type="text" autocomplete="off" spellcheck="false" />
+    <p id="fingerprint" class="hint"></p>
     <label for="narrator">Narrator</label>
     <select id="narrator"><option value="female">Female</option><option value="male">Male</option></select>
     <label for="language">Language</label>

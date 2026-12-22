@@ -4,6 +4,21 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const token = $<HTMLInputElement>("token");
 const narrator = $<HTMLSelectElement>("narrator");
 const language = $<HTMLSelectElement>("language");
+const fingerprint = $<HTMLParagraphElement>("fingerprint");
+const tokenFile = $<HTMLInputElement>("tokenFile");
+async function showFingerprint(value: string): Promise<void> {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value.trim())));
+  const hex = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
+  fingerprint.textContent = `The box holds ${value.trim().length} characters (fingerprint ${hex}).`;
+}
+tokenFile.onchange = async () => {
+  const file = tokenFile.files?.[0];
+  if (!file) return;
+  token.value = (await file.text()).trim();
+  await showFingerprint(token.value);
+  report("Token read from the file. Click Save, then Test connection.");
+};
+token.oninput = () => void showFingerprint(token.value);
 const report = (text: string) => { $("report").textContent = text; };
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
