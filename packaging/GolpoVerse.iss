@@ -29,7 +29,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "models"; Description: "Set up the language model and the voice now (downloads about 5 GB and needs Ollama)"; Flags: checkedonce
 Name: "autostart"; Description: "Start GolpoVerse when I sign in to Windows"; Flags: unchecked
-Name: "extension"; Description: "Open Chrome's extensions page after install, so you can load the GolpoVerse extension (one click, see below)"; Flags: checkedonce
+Name: "extension"; Description: "Help me add the GolpoVerse extension to Chrome (opens Chrome and the extension folder)"; Flags: checkedonce
 
 [Files]
 Source: "out\StoryVoiceCompanion\*"; DestDir: "{app}\companion"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -62,12 +62,12 @@ procedure OpenExtensionPage();
 var
   ResultCode: Integer;
 begin
-  // Opens Chrome's extensions page and the extension folder. Chrome only loads an unpacked extension
+  // Opens Chrome and the extension folder. Chrome does not accept chrome:// pages from outside. Chrome only loads an unpacked extension
   // after the user chooses "Load unpacked" once, so the instructions are shown too.
-  Exec('cmd.exe', '/c start "" chrome://extensions', '', SW_HIDE, ewNoWait, ResultCode);
+  Exec('cmd.exe', '/c start "" chrome.exe', '', SW_HIDE, ewNoWait, ResultCode);
   Exec('explorer.exe', ExpandConstant('{app}') + '\extension', '', SW_SHOWNORMAL, ewNoWait, ResultCode);
   MsgBox('To add GolpoVerse to Chrome:' + #13#10 +
-    '1. Turn on "Developer mode" (top right of the extensions page).' + #13#10 +
+    '1. In Chrome, type chrome://extensions and turn on "Developer mode" (top right).' + #13#10 +
     '2. Click "Load unpacked" and choose the folder that just opened:' + #13#10 +
     '   ' + ExpandConstant('{app}') + '\extension' + #13#10 +
     '3. Select some text on any page, right-click, and choose "Listen with GolpoVerse".',

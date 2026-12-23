@@ -24,9 +24,9 @@ the GolpoVerse Start menu folder.
 ## Chrome extension
 
 The installer copies the extension into `{app}\extension` (the program folder, `%LOCALAPPDATA%\Programs\GolpoVerse\extension`).
-At the end of setup, Chrome's extensions page and that folder open. Then:
+At the end of setup, Chrome and that folder open. Then:
 
-1. Turn on **Developer mode** (top right of `chrome://extensions`).
+1. Type `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and choose the `extension` folder.
 3. Set the token once: on the extension's options page, click **Choose token file** and pick
    `%LOCALAPPDATA%\StoryVoice\auth_token`.
