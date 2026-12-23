@@ -1,0 +1,18 @@
+# Builds the Companion folder, then the Windows installer (Inno Setup 6).
+# Output: packaging\out-installer\StoryVoice-Setup-<version>.exe
+param(
+    [string]$Version = "0.1.0",
+    [string]$Tools = (Join-Path $PSScriptRoot "tools-venv")
+)
+$ErrorActionPreference = "Stop"
+& (Join-Path $PSScriptRoot "build-companion.ps1") -Tools $Tools
+
+$iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") |
+    Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $iscc) { throw "Inno Setup 6 is not installed. Install it with: winget install JRSoftware.InnoSetup" }
+
+Push-Location $PSScriptRoot
+& $iscc "/DAppVersion=$Version" "StoryVoice.iss"
+Pop-Location
+if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+"Installer: " + (Join-Path $PSScriptRoot "out-installer\StoryVoice-Setup-$Version.exe")

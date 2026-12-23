@@ -21,3 +21,7 @@ auth_token
 *.pid
 .env
 .env.*
+packaging/tools-venv/
+packaging/out/
+packaging/out-installer/
+packaging/build/

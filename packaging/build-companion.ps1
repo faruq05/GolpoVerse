@@ -1,9 +1,9 @@
 # Builds the Companion as a folder that runs without Python installed (PyInstaller, one folder).
 # Output: packaging\out\StoryVoiceCompanion\ with the program and a web\ folder for the page.
 # Needs Python 3.12 and internet access for the build tools only. The build itself is local.
+param([string]$Tools = (Join-Path $PSScriptRoot "tools-venv"))
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-$tools = Join-Path $PSScriptRoot "tools-venv"
 $out = Join-Path $PSScriptRoot "out"
 
 if (-not (Test-Path "$tools\Scripts\python.exe")) {

@@ -74,6 +74,34 @@ delivery for thoughts, a longer expressive test set (long stories with changing 
 Tests: 91 Python tests pass. Two sample stories were planned and rendered with the local models.
 Nobody has judged the audio by ear yet.
 
+## Phase 7: installer (built and tested on this PC)
+
+Done:
+
+- Companion packaged with PyInstaller (`packaging/build-companion.ps1`).
+- Inno Setup installer (`packaging/StoryVoice.iss`, built by `packaging/build-installer.ps1`): per-user,
+  no administrator rights; optional voice setup (on by default); optional start at sign-in (off by default);
+  Start menu items for Open, Start, Stop and Set up again; uninstall asks before removing models and data
+  (default No).
+- Scripts installed with the app: `start.ps1`, `stop.ps1` (stops only the installed program), `open.ps1`,
+  `setup.ps1` (finds Ollama, starts it, pulls the language model, runs `setup-speech.ps1`).
+- Tested on this PC: silent install; start, second start, stop; setup reports Ollama, the language model and
+  the voice ready; the installed Companion reports speech ready and serves the page; start-at-sign-in
+  added and removed; uninstall with No keeps the models; upgrade 0.1.0 to 0.1.1 keeps user files.
+- Guide: `docs/INSTALL.md`.
+
+Not tested: a clean Windows PC with no Ollama, no earlier StoryVoice, and the uninstall answer Yes.
+During testing one link in `%LOCALAPPDATA%\StoryVoice\models` broke and could not be removed; the
+models in the repository were not affected. The cause of that one link was not found, so the uninstall
+path to delete data needs a clean-PC test before release.
+
+Decisions from the owner: no start at login by default; models kept on uninstall, with an optional removal.
+
+## Remaining
+
+- Clean-PC test of install, setup and uninstall (answer Yes to removing data).
+- Phase 8: release and publishing.
+
 ## Phase 7 (started): model verification
 
 Done:
@@ -143,7 +171,7 @@ Setup installer that runs the dependency checks and the model setup.
   context menu, service worker and selection capture are untested in a real browser.
 - Extension: the player polls, so a Companion restart shows an error rather than resuming.
 
-## Next exact task (Phase 7)
+## Next exact task (Phase 8)
 
 Load `extension/dist` as an unpacked extension in Chrome (or Edge), run the Companion with
 `scripts\start-app.ps1`, paste the token on the options page, select a sentence on a web page and
