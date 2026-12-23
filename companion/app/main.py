@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .api import capabilities, control, health, jobs, narration, speech
+from .api import capabilities, control, health, jobs, narration, pair, speech
 from .config import EXTENSION_ORIGIN, HOST, Settings, get_settings
 from .intelligence.narration_planner import create_plan
 from .jobs.cache import clear_cache, reset_cache
@@ -86,12 +86,14 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
     app = FastAPI(title="GolpoVerse Companion", version=__version__, lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
+    app.state.pairing = pair.PairingDesk()
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(capabilities.router, prefix="/api/v1")
     app.include_router(narration.router, prefix="/api/v1")
     app.include_router(speech.router, prefix="/api/v1")
     app.include_router(jobs.router, prefix="/api/v1")
     app.include_router(control.router, prefix="/api/v1")
+    app.include_router(pair.router, prefix="/api/v1")
     if (settings.web_dir / "index.html").is_file():
         app.mount("/", PageFiles(directory=settings.web_dir, html=True), name="web")
     origins = settings.allowed_origins + [f"http://{name}:{settings.port}" for name in ("127.0.0.1", "localhost")]

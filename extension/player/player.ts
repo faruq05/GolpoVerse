@@ -14,7 +14,7 @@ const buffers = new Map<number, ArrayBuffer>(); // the same audio as WAV bytes, 
 const fetching = new Set<number>();
 const PROBLEMS: Record<string, string> = {
   offline: "The GolpoVerse Companion is not running. Start it from the GolpoVerse Start menu, then press Retry.",
-  token: "The Companion token is missing or wrong. Paste it on the options page, then select the text again.",
+  token: "GolpoVerse is not connected. Open the options page, click Connect, then select the text again.",
   empty: "The selection was empty.",
   long: "The selection is longer than 20,000 characters. Select a shorter part.",
   server: "The Companion could not start the job.",

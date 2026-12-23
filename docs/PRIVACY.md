@@ -9,6 +9,8 @@ it. The app has no accounts, no analytics and no advertising.
   from other computers on your network.
 - Every request needs a token from `%LOCALAPPDATA%\StoryVoice\auth_token`. Other programs on the PC can
   read that file; keep your Windows account private.
+- The extension can get the token without a file: you click Connect and then Yes in a Windows window
+  on this computer. Nothing is handed over without that Yes.
 - Sends story text only to Ollama on this computer. The Companion accepts only a loopback (`http://127.0.0.1`)
   address for Ollama.
 

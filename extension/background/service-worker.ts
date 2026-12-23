@@ -7,6 +7,8 @@ const MAX_CHARS = 20_000;
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({ id: MENU_ID, title: "Listen with GolpoVerse", contexts: ["selection"] });
+  // First run: take the user straight to the Connect button.
+  void loadSettings().then((settings) => { if (!settings.token) void chrome.runtime.openOptionsPage(); });
 });
 
 chrome.contextMenus.onClicked.addListener((info) => {
@@ -27,8 +29,10 @@ export async function listen(selection: string): Promise<void> {
   const text = selection.trim();
   if (!text) return openPlayer({ problem: "empty" });
   if (text.length > MAX_CHARS) return openPlayer({ problem: "long" });
+  const settings = await loadSettings();
+  if (!settings.token) return chrome.runtime.openOptionsPage();
   try {
-    const job = await createJob(text, await loadSettings());
+    const job = await createJob(text, settings);
     await openPlayer({ job: job.id });
   } catch (error) {
     if (error instanceof CompanionError) return openPlayer({ problem: error.kind, message: error.message });

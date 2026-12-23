@@ -1,5 +1,5 @@
 // The extension's only connection to the Companion. Every call goes to 127.0.0.1, and story text
-// is sent nowhere else. The token is the one the user pasted on the options page.
+// is sent nowhere else. The token comes from pairing (the user clicks Allow) or from the token file.
 import type { JobView } from "../../web-ui/src/api";
 
 export const COMPANION = "http://127.0.0.1:8765";
@@ -29,10 +29,10 @@ async function request(path: string, init: RequestInit = {}, token = ""): Promis
       headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(init.headers ?? {}) },
     });
   } catch {
-    throw new CompanionError("offline", "The StoryVoice Companion is not running on this computer.");
+    throw new CompanionError("offline", "GolpoVerse is not running on this computer. Start it from the GolpoVerse Start menu.");
   }
   if (response.status === 401) {
-    throw new CompanionError("token", "The Companion token is missing or wrong. Paste it on the StoryVoice options page.");
+    throw new CompanionError("token", "The Companion token is missing or wrong. Open the GolpoVerse options page and click Connect.");
   }
   if (!response.ok) {
     const detail = await response.json().then((data) => data.detail, () => null);
@@ -74,4 +74,27 @@ export async function cancelJob(id: string, token: string): Promise<JobView> {
 /** The Companion gives audio paths that start with /api/v1. */
 export async function fetchAudio(path: string, token: string): Promise<ArrayBuffer> {
   return (await request(path.replace(/^\/api\/v1/, ""), {}, token)).arrayBuffer();
+}
+
+export interface Pairing {
+  id: string;
+  secret: string;
+  code: string;
+  expires_in: number;
+}
+
+export async function requestPairing(): Promise<Pairing> {
+  return (await request("/pair/request", { method: "POST" })).json();
+}
+
+/** Waits for the user to answer the question on this computer, then returns the token. */
+export async function claimToken(pairing: Pairing): Promise<string> {
+  const body = JSON.stringify({ id: pairing.id, secret: pairing.secret });
+  const deadline = Date.now() + pairing.expires_in * 1000;
+  while (Date.now() < deadline) {
+    const response = await request("/pair/claim", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    if (response.status === 200) return (await response.json()).token;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  throw new CompanionError("server", "No answer in time. Click Connect again.");
 }

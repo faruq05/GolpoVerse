@@ -28,8 +28,8 @@ At the end of setup, Chrome and that folder open. Then:
 
 1. Type `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and choose the `extension` folder.
-3. Set the token once: on the extension's options page, click **Choose token file** and pick
-   `%LOCALAPPDATA%\StoryVoice\auth_token`.
+3. The options page opens. Click **Connect**, check that the code matches, and choose **Yes** in the
+   GolpoVerse window. (The token file still works as a fallback, under the same page.)
 
 After that, select text on any page, right-click, and choose **Listen with GolpoVerse**.
 

@@ -1,4 +1,6 @@
-import { EXTENSION_VERSION, health, loadSettings, versionProblem } from "../services/companion-client";
+import {
+  claimToken, EXTENSION_VERSION, health, loadSettings, requestPairing, versionProblem,
+} from "../services/companion-client";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const token = $<HTMLInputElement>("token");
@@ -31,6 +33,22 @@ void loadSettings().then((settings) => {
   language.value = settings.language;
 });
 
+$("connect").onclick = async () => {
+  const button = $<HTMLButtonElement>("connect");
+  button.disabled = true;
+  try {
+    const pairing = await requestPairing();
+    report(`A GolpoVerse window opened on this computer. Check that it shows code ${pairing.code}, then choose Yes.`);
+    token.value = await claimToken(pairing);
+    await chrome.storage.local.set({ token: token.value, narrator: narrator.value, language: language.value });
+    report("Connected. Select text on any page, right-click and choose Listen with GolpoVerse.");
+  } catch (error) {
+    report(message(error));
+  } finally {
+    button.disabled = false;
+  }
+};
+
 $("save").onclick = async () => {
   await chrome.storage.local.set({ token: token.value.trim(), narrator: narrator.value, language: language.value });
   report("Saved.");
@@ -52,7 +70,7 @@ $("test").onclick = async () => {
     const problem = versionProblem(status.version);
     report(`Connected. Companion ${status.version}, extension ${EXTENSION_VERSION}.${problem ? `\n${problem}` : ""}`);
   } catch (error) {
-    report(`Could not reach the Companion on 127.0.0.1:8765. Start it with scripts\\start-app.ps1. (${message(error)})`);
+    report(`Could not reach the Companion on 127.0.0.1:8765. Start it from the GolpoVerse Start menu. (${message(error)})`);
   }
 };
 
