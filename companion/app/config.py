@@ -25,6 +25,13 @@ def default_web_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "web-ui" / "dist"
 
 
+def default_allowed_origins() -> list[str]:
+    """The Vite dev server, when run from the repository only. The installed program allows no extras."""
+    if getattr(sys, "frozen", False):
+        return []
+    return ["http://127.0.0.1:5173", "http://localhost:5173"]
+
+
 def default_data_dir() -> Path:
     base = os.environ.get("LOCALAPPDATA")
     return Path(base) / "StoryVoice" if base else Path.home() / ".storyvoice"
@@ -40,9 +47,8 @@ class Settings(BaseSettings):
     speech_model: str = "storyvoice-svara"
     model_dir: Path | None = None  # speech model files; defaults to <data_dir>/models
     web_dir: Path = Field(default_factory=lambda: default_web_dir())  # the built page
-    # Extra browser origins that may call the API (the Vite dev server). The Companion's own
-    # page is always allowed.
-    allowed_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
+    # Extra browser origins that may call the API. The Companion's own page is always allowed.
+    allowed_origins: list[str] = Field(default_factory=default_allowed_origins)
     log_level: str = "INFO"
     job_cache_minutes: int = Field(60, ge=1, le=600)  # audio kept in memory, across all jobs
     job_ttl_minutes: int = Field(120, ge=5, le=1440)  # finished jobs are forgotten after this

@@ -37,8 +37,8 @@ deletes that file.
 
 ## Internet use
 
-- **Setup only** (when you choose it): downloads the audio decoder and the voice model from
-  Hugging Face, and the language model through Ollama.
+- **Setup only** (when you choose it): downloads Ollama from ollama.com if it is missing, the audio decoder
+  and the voice model from Hugging Face, and the language model through Ollama.
 - **Chrome Web Store** (when you install the extension from it): Chrome's own update checks.
 - Nothing else. Reading and listening need no internet.
 

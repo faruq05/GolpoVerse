@@ -6,7 +6,7 @@ GolpoVerse runs on your PC. The story text and the voice never leave it.
 
 - Windows 10 or 11, 64-bit.
 - About 6 GB free: the language model (about 3 GB), the voice (about 2 GB) and the app.
-- Ollama, from <https://ollama.com/download>. Install it first and open it once.
+- Ollama. Setup downloads and installs it if it is missing.
 - Internet access for the first setup only.
 
 ## Install
@@ -18,8 +18,7 @@ GolpoVerse runs on your PC. The story text and the voice never leave it.
    - **Start GolpoVerse when I sign in to Windows** (off by default).
 3. When setup finishes, open **GolpoVerse** from the Start menu.
 
-If Ollama is missing, setup says so and stops. Install Ollama, then open **Set up models again** from
-the GolpoVerse Start menu folder.
+If setup fails, the window says why. Fix it, then open **Set up GolpoVerse again** from the Start menu.
 
 ## Chrome extension
 
@@ -57,8 +56,7 @@ Saved line audio is deleted when the Companion stops, as is the audio held in me
 
 Use **Uninstall GolpoVerse** in the Start menu, or Apps & features. The uninstaller asks whether to
 delete the models and your data. Choose **No** to keep them, so a reinstall does not download them
-again. Choose **Yes** to remove everything GolpoVerse put on your PC. Ollama and its models are not
-removed; remove them in Ollama if you want.
+again. Choose **Yes** to remove everything GolpoVerse put on your PC. Ollama itself stays.
 
 ## Troubleshooting
 
@@ -67,5 +65,5 @@ removed; remove them in Ollama if you want.
 - **Port 8765 is in use**: stop the other program using it, or run `Get-NetTCPConnection -LocalPort 8765`
   to see which process holds it.
 - **"GolpoVerse could not start"**: read the log in `%LOCALAPPDATA%\StoryVoice\logs`.
-- **Setup stopped partway**: run **Set up models again**. Files that are already complete and correct are
+- **Setup stopped partway**: run **Set up GolpoVerse again**. Files that are already complete and correct are
   kept, and damaged ones are downloaded again.

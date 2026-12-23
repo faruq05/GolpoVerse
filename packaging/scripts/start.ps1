@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 $app = Split-Path $PSScriptRoot -Parent
 $exe = Join-Path $app "companion\StoryVoiceCompanion.exe"
 $port = if ($env:STORYVOICE_PORT) { [int]$env:STORYVOICE_PORT } else { 8765 }
-$data = Join-Path $env:LOCALAPPDATA "GolpoVerse"
+$data = Join-Path $env:LOCALAPPDATA "StoryVoice"
 $health = "http://127.0.0.1:$port/api/v1/health"
 New-Item -ItemType Directory -Force $data | Out-Null
 

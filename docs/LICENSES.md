@@ -7,8 +7,8 @@ Checked on 2026-12-23 for the 0.1.0 release. Re-check when a model or a dependen
 | Model | Used for | Licence | Notes |
 |---|---|---|---|
 | qwen3.5:4b (Ollama) | Story analysis and narration plans | Apache-2.0 (from `ollama show`) | Keep the licence text with any copy you redistribute |
-| svara-tts-v1, Q4_K_M GGUF (mradermacher conversion) | Voice | Apache-2.0 (as stated in `scripts/setup-speech.ps1`, not yet checked against the model card) | Confirm on the upstream model card before the store listing |
-| SNAC 24 kHz decoder (onnx-community/snac_24khz-ONNX) | Turns the voice's tokens into audio | MIT (as stated in `scripts/setup-speech.ps1`, not yet checked against the model card) | |
+| svara-tts-v1, Q4_K_M GGUF (mradermacher conversion) | Voice | Apache-2.0 (checked on the Hugging Face model page of this conversion, 2026-12-23) | The original svara model's page was not checked |
+| SNAC 24 kHz decoder (onnx-community/snac_24khz-ONNX) | Turns the voice's tokens into audio | MIT (checked on the Hugging Face model page, 2026-12-23) | |
 
 ## Runtime dependencies (`companion/requirements.txt`, pinned)
 

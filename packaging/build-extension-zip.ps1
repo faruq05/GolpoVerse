@@ -5,6 +5,7 @@ $ext = Join-Path (Split-Path $PSScriptRoot -Parent) "extension"
 Push-Location $ext
 npm ci --no-audit --no-fund
 npm run build
+if ($LASTEXITCODE -ne 0) { throw "The extension did not build" }
 Pop-Location
 $version = (Get-Content (Join-Path $ext "manifest.json") -Raw | ConvertFrom-Json).version
 $out = Join-Path $PSScriptRoot "out"

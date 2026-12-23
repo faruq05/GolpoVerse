@@ -24,14 +24,15 @@ function Get-ModelFile($url, $path, $sha256) {
     Move-Item "$path.part" $path -Force
 }
 
-Get-ModelFile "https://huggingface.co/onnx-community/snac_24khz-ONNX/resolve/main/onnx/decoder_model.onnx" (Join-Path $modelDir "snac\decoder_model.onnx") "9E2991FCE96C3B49C508304E656052F4F6B860FE8432164FCD976EEE195FD4F0"
+Get-ModelFile "https://huggingface.co/onnx-community/snac_24khz-ONNX/resolve/f317cdff7efb7b2a63148c9e68bbb0320fe629a1/onnx/decoder_model.onnx" (Join-Path $modelDir "snac\decoder_model.onnx") "9E2991FCE96C3B49C508304E656052F4F6B860FE8432164FCD976EEE195FD4F0"
 
 if ((ollama list | Select-String -SimpleMatch "${name}:") -eq $null) {
     $voiceDir = Join-Path $modelDir "svara"
     $gguf = Join-Path $voiceDir "svara-v1.Q4_K_M.gguf"
-    Get-ModelFile "https://huggingface.co/mradermacher/svara-tts-v1-GGUF/resolve/main/svara-tts-v1.Q4_K_M.gguf" $gguf "1326A7EA31DC44AC85BCD3726405D715B72619496E23D5D031A1DE6FF2A6A496"
+    Get-ModelFile "https://huggingface.co/mradermacher/svara-tts-v1-GGUF/resolve/97a29a804ce4e369efa7a16bb4cf9e309300aa3e/svara-tts-v1.Q4_K_M.gguf" $gguf "1326A7EA31DC44AC85BCD3726405D715B72619496E23D5D031A1DE6FF2A6A496"
     $modelfile = Join-Path $voiceDir "Modelfile"
-    Set-Content $modelfile -Encoding ascii -Value @("FROM $gguf", "TEMPLATE {{ .Prompt }}", "PARAMETER stop <custom_token_2>")
+    # A relative path, so a user name with non-English letters cannot break it.
+    Set-Content $modelfile -Encoding ascii -Value @("FROM ./svara-v1.Q4_K_M.gguf", "TEMPLATE {{ .Prompt }}", "PARAMETER stop <custom_token_2>")
     $ErrorActionPreference = "Continue"  # ollama writes progress to stderr
     ollama create $name -f $modelfile
     if ($LASTEXITCODE -ne 0) { throw "ollama create failed" }

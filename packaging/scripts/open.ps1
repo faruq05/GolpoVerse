@@ -1,7 +1,7 @@
 # Starts the Companion if needed, then opens the GolpoVerse page with this computer's token.
 $ErrorActionPreference = "Stop"
 $port = if ($env:STORYVOICE_PORT) { [int]$env:STORYVOICE_PORT } else { 8765 }
-$data = Join-Path $env:LOCALAPPDATA "GolpoVerse"
+$data = Join-Path $env:LOCALAPPDATA "StoryVoice"
 & (Join-Path $PSScriptRoot "start.ps1")
 if ($LASTEXITCODE -ne 0) {
     Add-Type -AssemblyName System.Windows.Forms

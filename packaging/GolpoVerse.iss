@@ -27,9 +27,14 @@ SetupLogging=yes
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
-Name: "models"; Description: "Set up the language model and the voice now (downloads about 5 GB and needs Ollama)"; Flags: checkedonce
+Name: "models"; Description: "Set up Ollama, the language model and the voice now (installs Ollama if missing, downloads about 6 GB)"; Flags: checkedonce
 Name: "autostart"; Description: "Start GolpoVerse when I sign in to Windows"; Flags: unchecked
 Name: "extension"; Description: "Help me add the GolpoVerse extension to Chrome (opens Chrome and the extension folder)"; Flags: checkedonce
+
+[InstallDelete]
+; Nothing from an older version is left behind.
+Type: filesandordirs; Name: "{app}\companion"
+Type: filesandordirs; Name: "{app}\extension"
 
 [Files]
 Source: "out\StoryVoiceCompanion\*"; DestDir: "{app}\companion"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -37,6 +42,7 @@ Source: "scripts\start.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\stop.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\open.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\setup.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
+Source: "scripts\remove-data.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\scripts\setup-speech.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\extension\dist\*"; DestDir: "{app}\extension"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE*"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
@@ -45,14 +51,15 @@ Source: "..\LICENSE*"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesnt
 Name: "{group}\Open GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\open.ps1"""
 Name: "{group}\Start GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\start.ps1"""
 Name: "{group}\Stop GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\stop.ps1"""
-Name: "{group}\Set up GolpoVerse again"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"""
+Name: "{group}\Set up GolpoVerse again"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"" -PauseOnError"
 Name: "{group}\Uninstall GolpoVerse"; Filename: "{uninstallexe}"
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GolpoVerse"; ValueData: "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\start.ps1"""; Flags: uninsdeletevalue; Tasks: autostart
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"""; StatusMsg: "Setting up the language model and the voice..."; Flags: waituntilterminated; Tasks: models
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"" -PauseOnError"; StatusMsg: "Setting up Ollama, the language model and the voice..."; Flags: waituntilterminated skipifsilent; Tasks: models
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"""; Flags: waituntilterminated skipifnotsilent runhidden; Tasks: models
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\start.ps1"""; Flags: runhidden nowait skipifsilent
 
 [UninstallRun]
@@ -97,15 +104,14 @@ end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
-  Answer: Integer;
+  ResultCode: Integer;
 begin
-  if CurUninstallStep = usPostUninstall then
-  begin
-    // Models and the user's data are kept unless the user asks for them to go.
-    Answer := MsgBox('Also delete the downloaded models and GolpoVerse data (about 5 GB)?' + #13#10 + #13#10 +
+  // Asked before the files go, because the removal script is one of them.
+  // Models and data are kept unless the user says Yes; a silent uninstall keeps them.
+  if CurUninstallStep = usUninstall then
+    if SuppressibleMsgBox('Also delete the downloaded voice, the models GolpoVerse installed and its data (about 5 GB)? Ollama itself stays.' + #13#10 + #13#10 +
       'Choose No to keep them, so a reinstall does not download them again.',
-      mbConfirmation, MB_YESNO or MB_DEFBUTTON2);
-    if Answer = IDYES then
-      DelTree(ExpandConstant('{localappdata}\StoryVoice'), True, True, True);
-  end;
+      mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
+      Exec('powershell.exe', '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' +
+        ExpandConstant('{app}') + '\scripts\remove-data.ps1"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;

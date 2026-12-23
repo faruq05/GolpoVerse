@@ -34,3 +34,8 @@ def test_has_model():
     assert has_model(["qwen3.5:4b"], "qwen3.5:4b")
     assert has_model(["phi:latest"], "phi")
     assert not has_model(["qwen3.5:4b"], "qwen3.5:9b")
+
+
+def test_installed_program_allows_no_dev_server_origin(monkeypatch):
+    monkeypatch.setattr("sys.frozen", True, raising=False)
+    assert Settings().allowed_origins == []

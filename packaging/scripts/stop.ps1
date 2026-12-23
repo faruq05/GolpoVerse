@@ -4,7 +4,7 @@ $ErrorActionPreference = "Continue"
 $app = Split-Path $PSScriptRoot -Parent
 $exe = Join-Path $app "companion\StoryVoiceCompanion.exe"
 $port = if ($env:STORYVOICE_PORT) { [int]$env:STORYVOICE_PORT } else { 8765 }
-$data = Join-Path $env:LOCALAPPDATA "GolpoVerse"
+$data = Join-Path $env:LOCALAPPDATA "StoryVoice"
 $pidFile = Join-Path $data "companion.pid"
 
 $ids = @()
