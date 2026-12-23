@@ -1,4 +1,4 @@
-# GolpoVerse (StoryVoice)
+# GolpoVerse (GolpoVerse)
 
 A local-first AI story reader that narrates Bengali and English text with context-aware
 delivery. Everything runs on your own PC. See [PROJECT.md](PROJECT.md) for the blueprint and
@@ -69,4 +69,4 @@ server is a separate origin, so paste the token from the `auth_token` file when 
 `extension/` is a Chrome Manifest V3 extension. Build it with `npm install && npm run build` in
 `extension/`, then in Chrome open `chrome://extensions`, turn on Developer mode, choose "Load
 unpacked" and pick `extension/dist`. Paste the Companion token on the options page. Select text on
-a page and choose "Listen with StoryVoice". The Companion must be running.
+a page and choose "Listen with GolpoVerse". The Companion must be running.

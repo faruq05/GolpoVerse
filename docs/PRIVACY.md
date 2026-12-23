@@ -1,6 +1,6 @@
-# StoryVoice privacy
+# GolpoVerse privacy
 
-StoryVoice works on your computer. Your story text, the narration plan and the generated audio stay on
+GolpoVerse works on your computer. Your story text, the narration plan and the generated audio stay on
 it. The app has no accounts, no analytics and no advertising.
 
 ## What the Companion does
@@ -14,9 +14,9 @@ it. The app has no accounts, no analytics and no advertising.
 
 ## What the Chrome extension does
 
-- Asks for two Chrome permissions: **context menus** (the "Listen with StoryVoice" item) and **storage**
+- Asks for two Chrome permissions: **context menus** (the "Listen with GolpoVerse" item) and **storage**
   (your token, narrator and language). It can talk only to `http://127.0.0.1:8765`.
-- Reads the text you select, and only when you choose "Listen with StoryVoice". It does not read pages
+- Reads the text you select, and only when you choose "Listen with GolpoVerse". It does not read pages
   in the background.
 - Stores the token in Chrome's extension storage on this computer.
 
@@ -30,7 +30,7 @@ it. The app has no accounts, no analytics and no advertising.
 | Logs | `%LOCALAPPDATA%\StoryVoice\logs` | kept until you delete them |
 | Models | `%LOCALAPPDATA%\StoryVoice\models` and Ollama's folder | until you uninstall or delete them |
 
-Audio you download from the player is saved wherever your browser puts downloads. StoryVoice never
+Audio you download from the player is saved wherever your browser puts downloads. GolpoVerse never
 deletes that file.
 
 ## Internet use

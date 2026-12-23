@@ -6,7 +6,7 @@ const MENU_ID = "storyvoice-listen";
 const MAX_CHARS = 20_000;
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({ id: MENU_ID, title: "Listen with StoryVoice", contexts: ["selection"] });
+  chrome.contextMenus.create({ id: MENU_ID, title: "Listen with GolpoVerse", contexts: ["selection"] });
 });
 
 chrome.contextMenus.onClicked.addListener((info) => {

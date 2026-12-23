@@ -1,4 +1,4 @@
-# Licences of what StoryVoice distributes
+# Licences of what GolpoVerse distributes
 
 Checked on 2026-12-23 for the 0.1.0 release. Re-check when a model or a dependency changes.
 
@@ -19,7 +19,7 @@ All permissive: MIT, BSD-3-Clause, Apache-2.0 or PSF-2.0, plus `certifi` (MPL-2.
 
 - **PyInstaller** (used to build the Companion folder) is GPL-2.0-or-later with a bootloader exception
   that allows distributing programs built with it under any licence. The packaged Companion therefore
-  does not impose the GPL on StoryVoice.
+  does not impose the GPL on GolpoVerse.
 - **Inno Setup** (builds the installer) is free to use; the installer carries no Inno code beyond its
   runtime.
 
@@ -30,5 +30,5 @@ All permissive: MIT, BSD-3-Clause, Apache-2.0 or PSF-2.0, plus `certifi` (MPL-2.
 
 ## Open item
 
-**The project itself has no LICENSE file yet.** Choose a licence for StoryVoice before publishing.
+**The project itself has no LICENSE file yet.** Choose a licence for GolpoVerse before publishing.
 Without one, others have no permission to reuse the code.

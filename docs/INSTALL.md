@@ -1,6 +1,6 @@
-# Installing StoryVoice on Windows
+# Installing GolpoVerse on Windows
 
-StoryVoice runs on your PC. The story text and the voice never leave it.
+GolpoVerse runs on your PC. The story text and the voice never leave it.
 
 ## What you need
 
@@ -11,28 +11,42 @@ StoryVoice runs on your PC. The story text and the voice never leave it.
 
 ## Install
 
-1. Run `StoryVoice-Setup-<version>.exe`. No administrator rights are needed; it installs for your user.
+1. Run `GolpoVerse-Setup-<version>.exe`. No administrator rights are needed; it installs for your user.
 2. Choose the options on the pages:
    - **Set up the language model and the voice now** (on by default). This downloads about 5 GB and
      checks each file. Turn it off to do it later from the Start menu.
-   - **Start StoryVoice when I sign in to Windows** (off by default).
-3. When setup finishes, open **StoryVoice** from the Start menu.
+   - **Start GolpoVerse when I sign in to Windows** (off by default).
+3. When setup finishes, open **GolpoVerse** from the Start menu.
 
 If Ollama is missing, setup says so and stops. Install Ollama, then open **Set up models again** from
-the StoryVoice Start menu folder.
+the GolpoVerse Start menu folder.
+
+## Chrome extension
+
+The installer copies the extension into `{app}\extension` (the program folder, `%LOCALAPPDATA%\Programs\GolpoVerse\extension`).
+At the end of setup, Chrome's extensions page and that folder open. Then:
+
+1. Turn on **Developer mode** (top right of `chrome://extensions`).
+2. Click **Load unpacked** and choose the `extension` folder.
+3. Set the token once: on the extension's options page, click **Choose token file** and pick
+   `%LOCALAPPDATA%\StoryVoice\auth_token`.
+
+After that, select text on any page, right-click, and choose **Listen with GolpoVerse**.
+
+Chrome only loads an unpacked extension after these clicks. To remove them, the extension must be published
+to the Chrome Web Store (see `docs/RELEASE.md`).
 
 ## Using it
 
-- **Open StoryVoice** starts the Companion if needed and opens the page.
+- **Open GolpoVerse** starts the Companion if needed and opens the page.
 - **Start the Companion** and **Stop the Companion** control it without opening the page.
-- The Chrome extension (in `extension`) needs the Companion running. Paste the token from
-  `%LOCALAPPDATA%\StoryVoice\auth_token` on the extension's options page.
+- The Chrome extension needs the Companion running.
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| The app | `%LOCALAPPDATA%\Programs\StoryVoice` |
+| The app | `%LOCALAPPDATA%\Programs\GolpoVerse` |
 | Models (voice and decoder) | `%LOCALAPPDATA%\StoryVoice\models` |
 | Token, logs, saved line audio | `%LOCALAPPDATA%\StoryVoice` |
 | The language model | Ollama's own folder |
@@ -41,9 +55,9 @@ Saved line audio is deleted when the Companion stops, as is the audio held in me
 
 ## Uninstall
 
-Use **Uninstall StoryVoice** in the Start menu, or Apps & features. The uninstaller asks whether to
+Use **Uninstall GolpoVerse** in the Start menu, or Apps & features. The uninstaller asks whether to
 delete the models and your data. Choose **No** to keep them, so a reinstall does not download them
-again. Choose **Yes** to remove everything StoryVoice put on your PC. Ollama and its models are not
+again. Choose **Yes** to remove everything GolpoVerse put on your PC. Ollama and its models are not
 removed; remove them in Ollama if you want.
 
 ## Troubleshooting
@@ -52,6 +66,6 @@ removed; remove them in Ollama if you want.
   above, or use Choose token file on the options page.
 - **Port 8765 is in use**: stop the other program using it, or run `Get-NetTCPConnection -LocalPort 8765`
   to see which process holds it.
-- **"StoryVoice could not start"**: read the log in `%LOCALAPPDATA%\StoryVoice\logs`.
+- **"GolpoVerse could not start"**: read the log in `%LOCALAPPDATA%\StoryVoice\logs`.
 - **Setup stopped partway**: run **Set up models again**. Files that are already complete and correct are
   kept, and damaged ones are downloaded again.

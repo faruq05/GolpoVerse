@@ -13,7 +13,7 @@ const clips = new Map<number, Clip>();
 const buffers = new Map<number, ArrayBuffer>(); // the same audio as WAV bytes, for the download
 const fetching = new Set<number>();
 const PROBLEMS: Record<string, string> = {
-  offline: "The StoryVoice Companion is not running. Start it with scripts\\start-app.ps1, then press Retry.",
+  offline: "The GolpoVerse Companion is not running. Start it from the GolpoVerse Start menu, then press Retry.",
   token: "The Companion token is missing or wrong. Paste it on the options page, then select the text again.",
   empty: "The selection was empty.",
   long: "The selection is longer than 20,000 characters. Select a shorter part.",

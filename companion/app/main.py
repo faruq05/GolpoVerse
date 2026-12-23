@@ -83,7 +83,7 @@ def create_app(settings: Settings | None = None, ollama: OllamaClient | None = N
         log.info("Companion stopped")
 
     # Interactive docs are off: they load scripts from a CDN.
-    app = FastAPI(title="StoryVoice Companion", version=__version__, lifespan=lifespan,
+    app = FastAPI(title="GolpoVerse Companion", version=__version__, lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.include_router(health.router, prefix="/api/v1")

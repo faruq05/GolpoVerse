@@ -6,7 +6,7 @@ $language = "qwen3.5:4b"
 $ollama = (Get-Command ollama -ErrorAction SilentlyContinue).Source
 if (-not $ollama) { $ollama = Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe" }
 if (-not (Test-Path $ollama)) {
-    "Ollama is not installed. Install it from https://ollama.com/download, then run StoryVoice setup again."
+    "Ollama is not installed. Install it from https://ollama.com/download, then run GolpoVerse setup again."
     exit 2
 }
 $env:Path = "$(Split-Path $ollama);$env:Path"
@@ -31,5 +31,5 @@ if (-not ((& $ollama list | Out-String) -match [regex]::Escape($language))) {
 
 & (Join-Path $PSScriptRoot "setup-speech.ps1")
 if ($LASTEXITCODE -ne 0) { "The voice could not be set up. Run setup again."; exit 5 }
-"StoryVoice is ready."
+"GolpoVerse is ready."
 exit 0

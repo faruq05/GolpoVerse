@@ -1,10 +1,10 @@
-# Starts the StoryVoice Companion hidden, unless it is already answering. Used by the Start menu,
+# Starts the GolpoVerse Companion hidden, unless it is already answering. Used by the Start menu,
 # the sign-in option and the installer. Exit code 0 when the Companion answers, 1 when it does not.
 $ErrorActionPreference = "Stop"
 $app = Split-Path $PSScriptRoot -Parent
 $exe = Join-Path $app "companion\StoryVoiceCompanion.exe"
 $port = if ($env:STORYVOICE_PORT) { [int]$env:STORYVOICE_PORT } else { 8765 }
-$data = Join-Path $env:LOCALAPPDATA "StoryVoice"
+$data = Join-Path $env:LOCALAPPDATA "GolpoVerse"
 $health = "http://127.0.0.1:$port/api/v1/health"
 New-Item -ItemType Directory -Force $data | Out-Null
 

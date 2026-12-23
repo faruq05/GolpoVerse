@@ -8,8 +8,8 @@
 
 ## Build
 
-1. `packaging\build-installer.ps1 -Version <x.y.z>`: Companion folder, then `StoryVoice-Setup-<x.y.z>.exe`.
-2. `packaging\build-extension-zip.ps1`: `StoryVoice-extension-<x.y.z>.zip` for the store.
+1. `packaging\build-installer.ps1 -Version <x.y.z>`: Companion folder, then `GolpoVerse-Setup-<x.y.z>.exe`.
+2. `packaging\build-extension-zip.ps1`: `GolpoVerse-extension-<x.y.z>.zip` for the store.
 3. `cd companion; .venv\Scripts\python.exe -m pytest` and `cd web-ui; npm test` must pass.
 
 ## Test before publishing
