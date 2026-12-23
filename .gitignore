@@ -25,3 +25,4 @@ packaging/tools-venv/
 packaging/out/
 packaging/out-installer/
 packaging/build/
+packaging/out/
