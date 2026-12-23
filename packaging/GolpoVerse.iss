@@ -45,7 +45,8 @@ Source: "scripts\setup.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\remove-data.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\scripts\setup-speech.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\extension\dist\*"; DestDir: "{app}\extension"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\LICENSE*"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\Open GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\open.ps1"""

@@ -1,34 +1,55 @@
-# Licences of what GolpoVerse distributes
+# Licences
 
-Checked on 2026-12-23 for the 0.1.0 release. Re-check when a model or a dependency changes.
+Audited 2026-12-23 for 0.1.0. Re-check when a model or a dependency changes. The full texts and
+attributions shipped to users are in [`THIRD_PARTY_NOTICES.txt`](../THIRD_PARTY_NOTICES.txt), which
+`packaging/make-notices.py` rebuilds with every installer.
 
-## Models (downloaded during setup)
+GolpoVerse's own code is **MIT** ([`LICENSE`](../LICENSE), copyright 2026 Omor Faruq).
 
-| Model | Used for | Licence | Notes |
-|---|---|---|---|
-| qwen3.5:4b (Ollama) | Story analysis and narration plans | Apache-2.0 (from `ollama show`) | Keep the licence text with any copy you redistribute |
-| svara-tts-v1, Q4_K_M GGUF (mradermacher conversion) | Voice | Apache-2.0 (checked on the Hugging Face model page of this conversion, 2026-12-23) | The original svara model's page was not checked |
-| SNAC 24 kHz decoder (onnx-community/snac_24khz-ONNX) | Turns the voice's tokens into audio | MIT (checked on the Hugging Face model page, 2026-12-23) | |
+## The voice and its lineage (downloaded by setup, not redistributed by us)
 
-## Runtime dependencies (`companion/requirements.txt`, pinned)
+| Layer | Licence as published | Where checked |
+|---|---|---|
+| Llama 3.2 3B Instruct (Meta) | Llama 3.2 Community License | Hugging Face model API |
+| Orpheus 3B pretrained and `3b-hi-ft-research_release` (Canopy Labs) | Apache-2.0 | Hugging Face model API (files are gated; only the metadata was read) |
+| Svara-TTS v1 (Kenpath) | Apache-2.0 | Model card; confirmed by the owner |
+| GGUF conversion (mradermacher) | Apache-2.0 | Model card |
+| SNAC 24 kHz decoder | MIT | Model card and the repository's LICENSE |
 
-All permissive: MIT, BSD-3-Clause, Apache-2.0 or PSF-2.0, plus `certifi` (MPL-2.0, unchanged) and
-`numpy` (BSD and bundled licences). `onnxruntime-directml` is MIT.
+Canopy labels its models Apache-2.0 although they are fine-tuned from Llama 3.2. We do not assume that
+label replaces Meta's terms. We treat both as applying:
 
-## Packaging tools (not shipped as code)
+- "Built with Llama" is shown on the extension's options page, in the README and in the notices.
+- The notices include the Llama 3.2 licence, its Acceptable Use Policy and Meta's attribution line.
+- If GolpoVerse ever **redistributes** the voice or a model trained from it, the Llama licence also
+  requires the model's name to begin with "Llama" and a copy of the licence to travel with it. Keep
+  downloading from Hugging Face instead.
+- The policy's EU restriction is about Llama 3.2's multimodal models. This voice is text-only.
+- The speech datasets behind Svara (SYSPIN, SPICOR, RASA, IndicTTS) are credited. Their licences were not
+  audited; we do not distribute them.
 
-- **PyInstaller** (used to build the Companion folder) is GPL-2.0-or-later with a bootloader exception
-  that allows distributing programs built with it under any licence. The packaged Companion therefore
-  does not impose the GPL on GolpoVerse.
-- **Inno Setup** (builds the installer) is free to use; the installer carries no Inno code beyond its
-  runtime.
+This is an engineering reading of the licences, not legal advice.
 
-## Not used by default
+## Other downloads
 
-- Llama 3.2 (Community licence) and the other speech engines from `docs/MODEL_SELECTION.md`
-  (tiny-swara, Piper, MMS-TTS, Kokoro). MMS-TTS is non-commercial only and must not ship.
+| Item | Licence |
+|---|---|
+| Ollama | MIT |
+| qwen3.5:4b | Apache-2.0 (`ollama show`) |
 
-## Open item
+## In the installer
 
-**The project itself has no LICENSE file yet.** Choose a licence for GolpoVerse before publishing.
-Without one, others have no permission to reuse the code.
+| Component | Licence |
+|---|---|
+| Python 3.12 and its libraries | PSF-2.0 and others |
+| Python packages (`companion/requirements.txt`) | MIT, BSD, Apache-2.0, PSF-2.0; `certifi` is MPL-2.0, unchanged |
+| numpy (with OpenBLAS) | BSD and bundled licences |
+| onnxruntime-directml | MIT |
+| `DirectML.dll`, Visual C++ runtime | Microsoft redistributable terms (not open source) |
+| React, react-dom, scheduler | MIT |
+| PyInstaller bootloader | GPL-2.0-or-later with an exception that lets the packaged program use any licence |
+| Inno Setup | Free, including for commercial use, under the Inno Setup licence |
+
+## Must not ship
+
+MMS-TTS (non-commercial only). The other engines in `docs/MODEL_SELECTION.md` are not used.

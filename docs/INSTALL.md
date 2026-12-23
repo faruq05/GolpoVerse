@@ -11,6 +11,10 @@ GolpoVerse runs on your PC. The story text and the voice never leave it.
 
 ## Install
 
+The installer is not code-signed. If Windows SmartScreen says "Windows protected your PC", choose
+**More info**, then **Run anyway**, only for a file from this project's GitHub releases page
+(`docs/CODE_SIGNING.md`).
+
 1. Run `GolpoVerse-Setup-<version>.exe`. No administrator rights are needed; it installs for your user.
 2. Choose the options on the pages:
    - **Set up the language model and the voice now** (on by default). This downloads about 5 GB and

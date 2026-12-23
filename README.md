@@ -1,4 +1,4 @@
-# GolpoVerse (GolpoVerse)
+# GolpoVerse
 
 A local-first AI story reader that narrates Bengali and English text with context-aware
 delivery. Everything runs on your own PC. See [PROJECT.md](PROJECT.md) for the blueprint and
@@ -70,3 +70,16 @@ server is a separate origin, so paste the token from the `auth_token` file when 
 `extension/`, then in Chrome open `chrome://extensions`, turn on Developer mode, choose "Load
 unpacked" and pick `extension/dist`. Paste the Companion token on the options page. Select text on
 a page and choose "Listen with GolpoVerse". The Companion must be running.
+
+## Code signing policy
+
+The installer is currently **unsigned**, so Windows SmartScreen warns about it. See
+[docs/CODE_SIGNING.md](docs/CODE_SIGNING.md). Committer, reviewer and approver: the repository owner.
+Privacy: [docs/PRIVACY.md](docs/PRIVACY.md). Nothing is sent to other computers, except the downloads you
+ask setup to make.
+
+## Licence
+
+GolpoVerse's code is [MIT](LICENSE). Third-party components keep their own licences:
+[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Built with Llama.
+

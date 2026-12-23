@@ -1,0 +1,48 @@
+# Builds the Windows installer and the extension zip from source, on GitHub's free runners.
+# SignPath Foundation requires signed files to come from a build like this.
+# It only uploads the results as workflow artifacts. It does not publish a release or sign anything.
+name: release-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, phase-6]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Tests
+        shell: pwsh
+        working-directory: companion
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install -q -r requirements-dev.txt
+          .venv\Scripts\python.exe -m pytest -q
+      - name: Build
+        shell: pwsh
+        run: |
+          $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.1.0" }
+          .\packaging\build-installer.ps1 -Version $version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: golpoverse-windows
+          path: |
+            packaging/out-installer/*.exe
+            packaging/out/*.zip
+          if-no-files-found: error

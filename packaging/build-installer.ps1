@@ -7,6 +7,8 @@ param(
 $ErrorActionPreference = "Stop"
 & (Join-Path $PSScriptRoot "build-companion.ps1") -Tools $Tools
 & (Join-Path $PSScriptRoot "build-extension-zip.ps1") | Out-Null  # builds extension\dist
+& "$Tools\Scripts\python.exe" -I (Join-Path $PSScriptRoot "make-notices.py")
+if ($LASTEXITCODE -ne 0) { throw "Third-party notices could not be written" }
 
 $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") |
     Where-Object { Test-Path $_ } | Select-Object -First 1

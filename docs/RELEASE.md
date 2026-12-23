@@ -21,7 +21,7 @@ Status for 0.1.0, reviewed 2026-12-23 on the development PC.
 | Dependencies included or installed | The Companion, page and extension are bundled. Setup installs Ollama if missing (only if signed by Ollama), then the language model and voice. The Ollama install step has not been run, because this PC already has it. |
 | No development-machine paths or settings | None found in the built files. The dev server origin is off in the installed program. |
 | Models and checksums | Decoder and voice are checked by SHA-256 and downloaded from fixed revisions. |
-| Startup and extension communication | Installed build: setup, start, and speech made through the extension's origin. The Connect button is covered by tests; its Yes click has not been tried in Chrome. |
+| Startup and extension communication | Installed build: setup, start, and speech made through the extension's origin. Connect with Yes, speech and playback passed in Chrome 116 and 159 (`docs/CHROME_COMPATIBILITY.md`). The right-click menu itself was not clicked. |
 | Uninstall | Keeps models and data by default. Yes removes the voice from Ollama, the language model only if GolpoVerse downloaded it, and the data folder without following links. Ollama stays. The script is tested on a temporary folder; the Yes button itself has not been clicked. |
 | No unnecessary files | Build tools (pip, setuptools) excluded; no source maps, tests or node_modules. |
 
@@ -33,12 +33,20 @@ use and uninstallation worked on their PC.
 - Silent install, start, stop and upgrade on this PC.
 - Extension: load unpacked, Connect, select text, play, stop, close the window, and offline behaviour.
 
-## Not done yet (needs the owner)
+## Owner decisions (2026-12-23)
 
-- Code signing certificate for the installer and the Companion. Without it, Windows SmartScreen warns.
-- Chrome Web Store account, store listing, privacy policy URL, and submission.
-- Choice of project licence (see `docs/LICENSES.md`).
-- Testing on Chrome versions other than the one installed here.
-- Before a store upload: the store rejects the manifest `key` field on a new item. The extension id then
-  changes, so the Companion's allowed id (`EXTENSION_ORIGIN`) must be updated to the store's id.
-- A third-party licence notices file in the installer.
+Everything stays free to develop, distribute and use: no paid services, APIs, subscriptions or certificates.
+
+| Item | Decision | State |
+|---|---|---|
+| Project licence | MIT | Done (`LICENSE`) |
+| Voice licence | Apache-2.0 confirmed; audit its components | Done (`docs/LICENSES.md`, `THIRD_PARTY_NOTICES.txt`) |
+| Chrome Web Store | Deferred; do not register or pay now. The owner will publish. | Extension kept production-ready; `docs/CHROME_COMPATIBILITY.md` |
+| Code signing | SignPath Foundation free programme, else unsigned | Not yet eligible: nothing is released (`docs/CODE_SIGNING.md`) |
+
+## Open
+
+- [ ] Merge to `main` and publish the first GitHub release with the installer, extension zip and SHA-256 sums.
+- [ ] Owner: turn on two-factor authentication, then submit the SignPath application.
+- [ ] Owner, later: Chrome Web Store publication. The store rejects the manifest `key` field on a new item;
+  the extension id then changes, so update `EXTENSION_ORIGIN` in the Companion to the store's id.

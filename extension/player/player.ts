@@ -231,7 +231,7 @@ $<HTMLButtonElement>("download").onclick = () => {
   const url = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `storyvoice-${(jobId || "story").slice(0, 8)}.wav`;
+  link.download = `golpoverse-${(jobId || "story").slice(0, 8)}.wav`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 };
