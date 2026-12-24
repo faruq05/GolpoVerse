@@ -14,10 +14,21 @@
       p { margin: 0.6rem 0; }
       .hint { font-size: 0.9rem; opacity: 0.8; }
       #report { white-space: pre-wrap; }
+      :root { color-scheme: light dark; --deep: #4b1d96; --royal: #7c3aed; --amber: #f6b73c; --cream: #fff7e6; --indigo: #1f1b4d; --lavender: #d8c4ff; }
+      body { background: light-dark(#fff7e6, #1f1b4d); color: light-dark(#1f1b4d, #fff7e6); }
+      h1.brand { display: flex; align-items: center; gap: 0.6rem; font-family: Georgia, "Times New Roman", serif; color: light-dark(#4b1d96, #fff7e6); font-size: 1.7rem; }
+      h1.brand img { border-radius: 10px; }
+      .tagline { margin: 0 0 1rem; color: light-dark(#7c3aed, #f6b73c); font-weight: 600; letter-spacing: 0.04em; }
+      button { background: var(--royal); color: #fff; border: 0; border-radius: 8px; }
+      button:hover:not(:disabled) { background: var(--deep); }
+      button:disabled { opacity: 0.5; }
+      input, select { border: 1px solid light-dark(#d8c4ff, #4b1d96); border-radius: 8px; background: light-dark(#fff, #2a2660); color: inherit; }
+      summary { cursor: pointer; color: light-dark(#7c3aed, #d8c4ff); }
     </style>
   </head>
   <body>
-    <h1>GolpoVerse</h1>
+    <h1 class="brand"><img src="../icons/icon48.png" alt="" width="40" height="40" />GolpoVerse</h1>
+    <p class="tagline">Read · Listen · Feel</p>
     <p>Click <strong>Connect</strong>, then choose <strong>Yes</strong> in the window that opens on your computer.</p>
     <div class="row"><button id="connect">Connect</button></div>
     <details>

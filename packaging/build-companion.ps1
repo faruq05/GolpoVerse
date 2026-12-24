@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { throw "The page did not build" }
 Pop-Location
 
 Push-Location (Join-Path $root "companion")
-& "$tools\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --name StoryVoiceCompanion `
+& "$tools\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --name StoryVoiceCompanion --icon (Join-Path $PSScriptRoot "GolpoVerse.ico") `
     --distpath $out --workpath (Join-Path $PSScriptRoot "build") --specpath (Join-Path $PSScriptRoot "build") `
     --exclude-module setuptools --exclude-module pkg_resources --exclude-module pip `
     --paths . --collect-all py3langid launch.py

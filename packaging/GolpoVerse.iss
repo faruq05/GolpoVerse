@@ -15,6 +15,8 @@ DefaultGroupName=GolpoVerse
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=out-installer
+SetupIconFile=GolpoVerse.ico
+UninstallDisplayIcon={app}\companion\StoryVoiceCompanion.exe
 OutputBaseFilename=GolpoVerse-Setup-{#AppVersion}
 Compression=lzma2/max
 SolidCompression=yes
@@ -38,6 +40,7 @@ Type: filesandordirs; Name: "{app}\extension"
 
 [Files]
 Source: "out\StoryVoiceCompanion\*"; DestDir: "{app}\companion"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "GolpoVerse.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "scripts\start.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\stop.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "scripts\open.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
@@ -49,7 +52,7 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Open GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\open.ps1"""
+Name: "{group}\Open GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\open.ps1"""; IconFilename: "{app}\companion\StoryVoiceCompanion.exe"
 Name: "{group}\Start GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\start.ps1"""
 Name: "{group}\Stop GolpoVerse"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\scripts\stop.ps1"""
 Name: "{group}\Set up GolpoVerse again"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\setup.ps1"" -PauseOnError"

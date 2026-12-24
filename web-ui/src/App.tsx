@@ -155,7 +155,13 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>StoryVoice</h1>
+        <div className="brand">
+          <img src="/logo.png" alt="" width="56" height="56" />
+          <div>
+            <h1>GolpoVerse</h1>
+            <p className="tagline">Read · Listen · Feel</p>
+          </div>
+        </div>
         <p>Paste a Bangla or English story and listen to it. Everything runs on your computer.</p>
       </header>
 

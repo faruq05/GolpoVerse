@@ -2,13 +2,28 @@
   color-scheme: light dark;
   --line: color-mix(in srgb, CanvasText 18%, transparent);
   --soft: color-mix(in srgb, CanvasText 6%, transparent);
-  --accent: light-dark(#6b3fc9, #b59bff);
+  /* GolpoVerse brand palette (docs/BRAND.md) */
+  --deep-purple: #4b1d96;
+  --royal-purple: #7c3aed;
+  --amber: #f6b73c;
+  --cream: #fff7e6;
+  --indigo: #1f1b4d;
+  --lavender: #d8c4ff;
+  --accent: light-dark(#7c3aed, #d8c4ff);
+  --on-accent: light-dark(#ffffff, #1f1b4d);
+  color: light-dark(#1f1b4d, #fff7e6);
+  background: light-dark(#fff7e6, #1f1b4d);
+  min-height: 100vh;
   font-family: system-ui, "Segoe UI", "Nirmala UI", sans-serif;
   line-height: 1.5;
 }
 body { margin: 0; }
 main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-h1 { margin: 0; color: var(--accent); }
+h1 { margin: 0; color: light-dark(#4b1d96, #fff7e6); font-family: Georgia, "Times New Roman", serif; font-size: 2rem; letter-spacing: 0.01em; }
+.brand { display: flex; align-items: center; gap: 0.9rem; }
+.brand img { border-radius: 14px; box-shadow: 0 6px 16px rgba(75, 29, 150, 0.25); }
+.tagline { margin: 0; color: var(--royal-purple); font-weight: 600; letter-spacing: 0.04em; }
+.tagline { color: light-dark(#7c3aed, #f6b73c); }
 h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
 header p { margin: 0 0 1rem; }
 section { border-top: 1px solid var(--line); padding: 1rem 0; }
@@ -20,18 +35,20 @@ label { display: inline-flex; align-items: center; gap: 0.35rem; }
 button, select, input[type="password"] { font: inherit; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 8px; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.45; }
-button.primary { background: var(--accent); border-color: var(--accent); color: Canvas; font-weight: 600; }
-input[type="range"] { accent-color: var(--accent); }
-.seek input { flex: 1; min-width: 10rem; }
-.alert { border: 1px solid #c9772f; background: color-mix(in srgb, #c9772f 12%, transparent); border-radius: 8px; padding: 0.6rem 0.8rem; }
+button.primary { background: var(--royal-purple); border-color: var(--royal-purple); color: #ffffff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--deep-purple); border-color: var(--deep-purple); }
+input[type="range"] { accent-color: var(--amber); }
+.seek input { accent-color: var(--amber); flex: 1; min-width: 10rem; }
+.alert { border: 1px solid var(--amber); background: color-mix(in srgb, var(--amber) 18%, transparent); border-radius: 8px; padding: 0.6rem 0.8rem; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0; }
 dt { opacity: 0.65; }
 dd { margin: 0; }
 .plan { padding: 0; list-style: none; }
 .plan li { border-left: 3px solid transparent; padding: 0.4rem 0.6rem; border-radius: 4px; }
-.plan li.current { border-left-color: var(--accent); background: var(--soft); }
+.plan li.current { border-left-color: var(--amber); background: light-dark(#d8c4ff55, #4b1d9655); }
+button.line:focus-visible { outline: 3px solid var(--amber); }
 button.line { display: block; width: 100%; text-align: start; border: 0; background: none; color: inherit; padding: 0; opacity: 1; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.8rem; opacity: 0.75; }
-.tag { font-weight: 600; color: var(--accent); }
+.tag { font-weight: 600; color: var(--royal-purple); }
 .state.ready { color: light-dark(#1d7a43, #6fd59a); }
 .state.failed, .reason { color: light-dark(#b3261e, #ff9a92); }
