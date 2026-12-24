@@ -21,20 +21,21 @@
         --card: #4b1d96;
         color-scheme: dark;
       }
+      /* Matches the uploaded player design: deep purple card, round purple play button, amber progress with a knob. */
       * { box-sizing: border-box; }
       body {
         margin: 0;
         font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
         color: var(--ink);
-        background: var(--indigo);
+        background: radial-gradient(420px 200px at 15% 0%, rgba(246, 183, 60, 0.20), transparent 70%), var(--indigo);
         min-height: 100vh;
       }
       .card {
         margin: 12px;
-        padding: 16px 16px 14px;
-        border-radius: 16px;
-        background: var(--card);
-        box-shadow: 0 8px 24px rgba(10, 5, 40, 0.35);
+        padding: 14px 16px 14px;
+        border-radius: 20px;
+        background: linear-gradient(160deg, #5b2bb0 0%, #3a1679 100%);
+        box-shadow: 0 14px 34px rgba(10, 5, 40, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
       header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       h1 {
@@ -54,16 +55,21 @@
       #state[data-state="completed"] { background: var(--lavender); color: var(--indigo); }
       #state[data-state="failed"], #state[data-state="error"] { background: #ffd6d6; color: #7a1010; }
       #now {
+        color: var(--cream);
         min-height: 3.2em; margin: 12px 0 6px; font-size: 15px; line-height: 1.5;
         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
       }
       #status { margin: 0; min-height: 1.4em; font-size: 12.5px; color: var(--muted); }
       .progress {
-        position: relative; height: 6px; margin: 12px 0 4px; border-radius: 999px; background: var(--line);
+        position: relative; height: 6px; margin: 14px 0 6px; border-radius: 999px; background: rgba(216, 196, 255, 0.35);
       }
       #bar {
         position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px;
         background: var(--amber);
+      }
+      #bar::after {
+        content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+        border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(246, 183, 60, 0.45);
       }
       #seek {
         position: absolute; inset: -8px 0; width: 100%; height: 22px; margin: 0; opacity: 0; cursor: pointer;
@@ -71,14 +77,15 @@
       .times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
       .transport { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 6px; }
       .round {
-        width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; color: #fff;
+        width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; color: #fff;
         background: var(--royal-purple);
         box-shadow: 0 6px 16px rgba(124, 58, 237, 0.45); font-size: 15px; font-weight: 700;
       }
       .ghost {
-        border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+        border: 1px solid rgba(216, 196, 255, 0.35); background: rgba(255, 255, 255, 0.06); color: var(--ink); cursor: pointer;
         border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600;
       }
+      .ghost:hover:not(:disabled) { background: rgba(246, 183, 60, 0.2); border-color: var(--amber); }
       button:disabled { opacity: 0.45; cursor: default; }
       .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 10px; }
       select {

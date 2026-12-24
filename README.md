@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/logo-full.png" alt="GolpoVerse: Read · Listen · Feel" width="520" /></p>
+
 # GolpoVerse
 
 A local-first AI story reader that narrates Bengali and English text with context-aware
