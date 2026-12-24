@@ -41,12 +41,12 @@ Everything stays free to develop, distribute and use: no paid services, APIs, su
 |---|---|---|
 | Project licence | MIT | Done (`LICENSE`) |
 | Voice licence | Apache-2.0 confirmed; audit its components | Done (`docs/LICENSES.md`, `THIRD_PARTY_NOTICES.txt`) |
-| Chrome Web Store | Deferred; do not register or pay now. The owner will publish. | Extension kept production-ready; `docs/CHROME_COMPATIBILITY.md` |
+| Chrome Web Store | Not planned: its one-time developer fee conflicts with the free-only rule. Users load the extension unpacked from the release. | Extension kept production-ready; `docs/CHROME_COMPATIBILITY.md` |
 | Code signing | SignPath Foundation free programme, else unsigned | Not yet eligible: nothing is released (`docs/CODE_SIGNING.md`) |
 
 ## Open
 
 - [ ] Merge to `main` and publish the first GitHub release with the installer, extension zip and SHA-256 sums.
 - [ ] Owner: turn on two-factor authentication, then submit the SignPath application.
-- [ ] Owner, later: Chrome Web Store publication. The store rejects the manifest `key` field on a new item;
+- [ ] Only if the owner ever accepts a fee: Chrome Web Store publication. The store rejects the manifest `key` field on a new item;
   the extension id then changes, so update `EXTENSION_ORIGIN` in the Companion to the store's id.
