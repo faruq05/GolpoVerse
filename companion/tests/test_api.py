@@ -7,7 +7,7 @@ from conftest import make_client
 def test_health_is_open(client):
     response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "storyvoice-companion", "version": "0.1.0"}
+    assert response.json() == {"status": "ok", "service": "storyvoice-companion", "version": "0.1.1"}
 
 
 @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer wrong"}, {"Authorization": "Basic abc"}])

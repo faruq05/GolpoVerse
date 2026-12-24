@@ -1,7 +1,7 @@
 # Builds the Companion folder, then the Windows installer (Inno Setup 6).
 # Output: packaging\out-installer\GolpoVerse-Setup-<version>.exe
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.1.1",
     [string]$Tools = (Join-Path $PSScriptRoot "tools-venv")
 )
 $ErrorActionPreference = "Stop"

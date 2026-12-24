@@ -37,7 +37,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.1.0" }
+          $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.1.1" }
           .\packaging\build-installer.ps1 -Version $version
       - uses: actions/upload-artifact@v4
         with:

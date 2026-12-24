@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GolpoVerse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Listen to selected text with GolpoVerse, on this computer.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkaRXODu0Ps7QkXKFUPhj7CLiQyMc/ReS+P0eRHO0baBslOdYLxdoM/hcf9qyzHiKkF5SElYVRteRJgKBnuwvo7NU2mBbV+mW8zhbn40PoyXsAfe47qemAHHH0m4zW4m94FavO+60gH1PgjkmtZXlwoOAOOKUAOxZDiqCRGXrUL0v3Z8x63RF63M/4lz5Hunc3gBkEdGyFl5WbolCagwWkMYU3EAXBXn6AN5r420beV/jKW+EYdFJkXArocmCgAcF17CbrOCzQJfFTeXWAWyxP+C0IdlQzDQDFxzV/aX6va2FHFz471nSN+7WaT4L7BBG6LZhFhAH2zFi6KgYRLBUcQIDAQAB",
   "minimum_chrome_version": "116",

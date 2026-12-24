@@ -1,8 +1,8 @@
 ; Inno Setup script for GolpoVerse (Companion, page and Chrome extension) (per-user install, no administrator rights needed).
-; Build with build-installer.ps1, or: ISCC.exe /DAppVersion=0.1.0 GolpoVerse.iss
+; Build with build-installer.ps1, or: ISCC.exe /DAppVersion=0.1.1 GolpoVerse.iss
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.1.1"
 #endif
 
 [Setup]
