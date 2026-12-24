@@ -4,52 +4,145 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GolpoVerse options</title>
+    <link rel="icon" href="../icons/icon48.png" type="image/png" />
     <style>
-      body { font: 15px/1.5 system-ui, "Segoe UI", sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
-      h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
-      label { display: block; margin-top: 1rem; font-weight: 600; }
-      input, select, button { font: inherit; padding: 0.4rem 0.7rem; margin-top: 0.3rem; }
-      input, select { width: 100%; box-sizing: border-box; }
-      .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
-      p { margin: 0.6rem 0; }
-      .hint { font-size: 0.9rem; opacity: 0.8; }
-      #report { white-space: pre-wrap; }
-      :root { color-scheme: light dark; --deep: #4b1d96; --royal: #7c3aed; --amber: #f6b73c; --cream: #fff7e6; --indigo: #1f1b4d; --lavender: #d8c4ff; }
-      body { background: light-dark(#fff7e6, #1f1b4d); color: light-dark(#1f1b4d, #fff7e6); }
-      h1.brand { display: flex; align-items: center; gap: 0.6rem; font-family: Georgia, "Times New Roman", serif; color: light-dark(#4b1d96, #fff7e6); font-size: 1.7rem; }
-      h1.brand img { border-radius: 10px; }
-      .tagline { margin: 0 0 1rem; color: light-dark(#7c3aed, #f6b73c); font-weight: 600; letter-spacing: 0.04em; }
-      button { background: var(--royal); color: #fff; border: 0; border-radius: 8px; }
-      button:hover:not(:disabled) { background: var(--deep); }
-      button:disabled { opacity: 0.5; }
-      input, select { border: 1px solid light-dark(#d8c4ff, #4b1d96); border-radius: 8px; background: light-dark(#fff, #2a2660); color: inherit; }
-      summary { cursor: pointer; color: light-dark(#7c3aed, #d8c4ff); }
+      :root {
+        color-scheme: light dark;
+        --deep: #4b1d96; --royal: #7c3aed; --amber: #f6b73c; --cream: #fff7e6;
+        --indigo: #1f1b4d; --lavender: #d8c4ff;
+        --bg: light-dark(#fff7e6, #1f1b4d);
+        --ink: light-dark(#1f1b4d, #fff7e6);
+        --muted: light-dark(#5c5282, #d8c4ff);
+        --card: light-dark(#ffffff, #2a2466);
+        --line: light-dark(#e6dcff, #3d3587);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; padding: 28px 16px 48px;
+        font: 15px/1.5 system-ui, "Segoe UI", sans-serif; color: var(--ink);
+        background: radial-gradient(900px 500px at 10% -10%, light-dark(#ffe9b8, #3b2a7a) 0%, transparent 60%), var(--bg);
+      }
+      main { max-width: 620px; margin: 0 auto; display: grid; gap: 14px; }
+      header { display: flex; align-items: center; gap: 14px; }
+      header img { width: 58px; height: 58px; border-radius: 16px; box-shadow: 0 8px 22px rgba(75, 29, 150, 0.35); }
+      h1 { margin: 0; font: 700 1.9rem Georgia, "Times New Roman", serif; color: light-dark(#4b1d96, #fff7e6); }
+      .tagline { margin: 0; font-weight: 600; letter-spacing: 0.05em; color: light-dark(#7c3aed, #f6b73c); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(40, 20, 90, 0.10); }
+      .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: light-dark(#4b1d96, #f6b73c); }
+      /* Status pill: a knob slides from "Not connected" to "Connected". */
+      .status { display: flex; align-items: center; gap: 12px; }
+      .pill {
+        position: relative; display: inline-flex; align-items: center; width: 210px; height: 42px; border-radius: 999px;
+        background: light-dark(#ede6ff, #1f1b4d); border: 1px solid var(--line); overflow: hidden; flex: none;
+      }
+      .pill .track { position: absolute; inset: 0; background: linear-gradient(90deg, var(--royal), var(--amber)); transform: translateX(-100%); transition: transform 0.55s cubic-bezier(.2,.8,.2,1); }
+      .pill .knob {
+        position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%;
+        background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+        display: grid; place-items: center; color: var(--royal); font-weight: 800;
+      }
+      .pill .label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--muted); padding: 0 0 0 44px; transition: color 0.4s, padding 0.55s; }
+      .pill[data-state="connected"] .track { transform: translateX(0); }
+      .pill[data-state="connected"] .knob { transform: translateX(168px); color: var(--deep); }
+      .pill[data-state="connected"] .label { color: #fff; padding: 0 44px 0 0; }
+      .pill[data-state="problem"] .track { background: #c0392b; transform: translateX(0); }
+      .pill[data-state="problem"] .knob { transform: translateX(168px); color: #c0392b; }
+      .pill[data-state="problem"] .label { color: #fff; padding: 0 44px 0 0; }
+      .status-text { font-size: 14px; color: var(--muted); }
+      ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
+      ol.steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+      ol.steps li::before {
+        content: counter(step); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--royal); color: #fff; font-weight: 800;
+      }
+      ol.steps li.done::before { content: "✓"; background: var(--amber); color: var(--indigo); }
+      ol.steps code, .hint code { background: light-dark(#f1ebff, #3d3587); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+      kbd { background: var(--cream); color: var(--indigo); border-radius: 6px; padding: 1px 6px; font: 600 13px system-ui; box-shadow: inset 0 -2px 0 #d8c4ff; }
+      .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+      label { display: block; margin: 12px 0 4px; font-weight: 600; }
+      input, select {
+        font: inherit; width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+        background: light-dark(#fff, #1f1b4d); color: var(--ink);
+      }
+      input:focus, select:focus, button:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      button {
+        font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--royal); background: var(--royal); color: #fff; transition: transform 0.15s, background 0.2s;
+      }
+      button:hover:not(:disabled) { background: var(--deep); border-color: var(--deep); transform: translateY(-1px); }
+      button.ghost { background: transparent; color: var(--royal); }
+      button.ghost:hover:not(:disabled) { background: light-dark(#f1ebff, #3d3587); color: var(--deep); }
+      button:disabled { opacity: 0.5; cursor: default; transform: none; }
+      details { margin-top: 12px; }
+      summary { cursor: pointer; font-weight: 600; color: var(--royal); }
+      #report { white-space: pre-wrap; min-height: 1.4em; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+      footer { font-size: 12.5px; color: var(--muted); text-align: center; }
     </style>
   </head>
   <body>
-    <h1 class="brand"><img src="../icons/icon48.png" alt="" width="40" height="40" />GolpoVerse</h1>
-    <p class="tagline">Read · Listen · Feel</p>
-    <p>Click <strong>Connect</strong>, then choose <strong>Yes</strong> in the window that opens on your computer.</p>
-    <div class="row"><button id="connect">Connect</button></div>
-    <details>
-      <summary>Connect with the token file instead</summary>
-      <label for="tokenFile">Companion token</label>
-      <p class="hint">Click <em>Choose file</em> and pick <code>auth_token</code> from <code>%LOCALAPPDATA%\StoryVoice</code>, or paste its contents below. Then click Save.</p>
-      <input id="tokenFile" type="file" accept="*" />
-      <input id="token" type="text" autocomplete="off" spellcheck="false" />
-      <p id="fingerprint" class="hint"></p>
-    </details>
-    <label for="narrator">Narrator</label>
-    <select id="narrator"><option value="female">Female</option><option value="male">Male</option></select>
-    <label for="language">Language</label>
-    <select id="language"><option value="auto">Automatic</option><option value="bn">Bangla</option><option value="en">English</option></select>
-    <div class="row">
-      <button id="save">Save</button>
-      <button id="test">Test connection</button>
-      <button id="sample">Listen to a sample</button>
-    </div>
-    <p id="report" role="status"></p>
-    <p class="hint">Built with Llama. Licences: THIRD_PARTY_NOTICES.txt in the GolpoVerse program folder.</p>
+    <main>
+      <header>
+        <img src="../icons/icon128.png" alt="" width="58" height="58" />
+        <div>
+          <h1>GolpoVerse</h1>
+          <p class="tagline">Read · Listen · Feel</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="status-title">
+        <h2 id="status-title">Connection</h2>
+        <div class="status">
+          <div id="pill" class="pill" data-state="idle" role="status" aria-live="polite">
+            <div class="track"></div>
+            <div class="label" id="pillLabel">Not connected</div>
+            <div class="knob" id="knob" aria-hidden="true">○</div>
+          </div>
+          <span id="statusText" class="status-text">Connect once; it stays connected.</span>
+        </div>
+        <div class="row">
+          <button id="connect">Connect</button>
+          <button id="test" class="ghost">Test connection</button>
+        </div>
+        <p id="report" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="guide-title">
+        <h2 id="guide-title">How to listen</h2>
+        <ol class="steps">
+          <li id="step1"><div><strong>Load the extension.</strong> In Chrome, type <code>chrome://extensions</code>, turn on <kbd>Developer mode</kbd>, click <strong>Load unpacked</strong>, and choose the <code>extension</code> folder from GolpoVerse's install folder.</div></li>
+          <li id="step2"><div><strong>Connect.</strong> Click <strong>Connect</strong> above, check the code in the window that opens on your computer, and choose <strong>Yes</strong>.</div></li>
+          <li id="step3"><div><strong>Select text</strong> on any page, <strong>right-click</strong> it, and choose <strong>Listen with GolpoVerse</strong>.</div></li>
+          <li id="step4"><div><strong>Press Play</strong> in the GolpoVerse window. Lines appear as they are made.</div></li>
+        </ol>
+        <p class="hint">GolpoVerse must be running. Start it from the Start menu if you didn't choose start at sign-in.</p>
+      </section>
+
+      <section class="card" aria-labelledby="options-title">
+        <h2 id="options-title">Voice</h2>
+        <label for="narrator">Narrator</label>
+        <select id="narrator"><option value="female">Female</option><option value="male">Male</option></select>
+        <label for="language">Language</label>
+        <select id="language"><option value="auto">Automatic</option><option value="bn">Bangla</option><option value="en">English</option></select>
+        <div class="row">
+          <button id="save" class="ghost">Save</button>
+          <button id="sample" class="ghost">Listen to a sample</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="token-title">
+        <details>
+          <summary id="token-title">Connect with the token file instead</summary>
+          <label for="tokenFile">Companion token</label>
+          <p class="hint">Click <em>Choose file</em> and pick <code>auth_token</code> from <code>%LOCALAPPDATA%\StoryVoice</code>, or paste its contents below. Then click Save.</p>
+          <input id="tokenFile" type="file" accept="*" />
+          <input id="token" type="text" autocomplete="off" spellcheck="false" aria-label="Companion token" />
+          <p id="fingerprint" class="hint"></p>
+        </details>
+      </section>
+
+      <footer>Built with Llama · MIT licence · Licences: THIRD_PARTY_NOTICES.txt in the program folder</footer>
+    </main>
     <script type="module" src="./options.ts"></script>
   </body>
 </html>

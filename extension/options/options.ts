@@ -22,6 +22,15 @@ tokenFile.onchange = async () => {
 };
 token.oninput = () => void showFingerprint(token.value);
 const report = (text: string) => { $("report").textContent = text; };
+/** The status pill: "idle" (not connected), "connected" (slides to amber), or "problem" (slides to red). */
+function showState(state: "idle" | "connected" | "problem", text: string): void {
+  $("pill").dataset.state = state;
+  $("pillLabel").textContent = state === "connected" ? "Connected" : state === "problem" ? "Problem" : "Not connected";
+  $("knob").textContent = state === "connected" ? "✓" : state === "problem" ? "!" : "○";
+  $("statusText").textContent = text;
+  $("step2").classList.toggle("done", state === "connected");
+  $("step1").classList.toggle("done", state === "connected");
+}
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const SAMPLE = "The clinic had closed an hour ago, but Mara was still sitting in her car with the engine off. " +
@@ -29,6 +38,7 @@ const SAMPLE = "The clinic had closed an hour ago, but Mara was still sitting in
 
 void loadSettings().then((settings) => {
   token.value = settings.token;
+  if (settings.token) showState("connected", "Saved. Test the connection any time.");
   narrator.value = settings.narrator;
   language.value = settings.language;
 });
@@ -41,8 +51,10 @@ $("connect").onclick = async () => {
     report(`A GolpoVerse window opened on this computer. Check that it shows code ${pairing.code}, then choose Yes.`);
     token.value = await claimToken(pairing);
     await chrome.storage.local.set({ token: token.value, narrator: narrator.value, language: language.value });
+    showState("connected", "Connected. Right-click selected text to listen.");
     report("Connected. Select text on any page, right-click and choose Listen with GolpoVerse.");
   } catch (error) {
+    showState("problem", "Could not connect.");
     report(message(error));
   } finally {
     button.disabled = false;
@@ -68,6 +80,7 @@ $("test").onclick = async () => {
     if (!response.ok) return report(`The Companion answered ${response.status}.`);
     const status = await health();
     const problem = versionProblem(status.version);
+    showState("connected", "Connected. The Companion answered the test.");
     report(`Connected. Companion ${status.version}, extension ${EXTENSION_VERSION}.${problem ? `\n${problem}` : ""}`);
   } catch (error) {
     report(`Could not reach the Companion on 127.0.0.1:8765. Start it from the GolpoVerse Start menu. (${message(error)})`);
